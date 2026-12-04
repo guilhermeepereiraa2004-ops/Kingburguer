@@ -116,3 +116,6 @@ Hero móvel: usuário reportou novo corte do CTA na composição anterior. A alt
 
 
 04/12/2026 — Retiradas as assinaturas KING BURGER PETISCARIA e URUÇUCA · BAHIA da hero no PC/mobile. Removidos markup e CSS exclusivos; grid mobile reduzido de cinco para quatro linhas para não reservar espaço vazio. Foto, vapor, títulos, CTA e altura da hero preservados. Gate completo aprovado: tipos, camadas,27 testes e build (work/hero-remove-signatures-gate.log). Produção5190 PID25540 atualizada; screenshot1350×760 e320×568 inspecionados. DOM confirma zero assinaturas e ausência dos dois textos na hero, sem overflow; ações mobile terminam em549px para viewport568px, console sem erros. Documentação e ZIP atualizados. Sem commit/push.
+
+
+04/12/2026 — Enviado o primeiro commit ffd33ab ao GitHub guilhermeepereiraa2004-ops/Kingburguer, branch main, por solicitação expressa do usuário. Código, imagens e vídeo incluídos;309 arquivos,43,24MB antes da compressão. Revisão dos candidatos não encontrou padrões de credenciais; node_modules, .next, .king-local, ambientes e memória local excluídos. README atualizado para a hero vigente. Gate da última alteração já aprovado: tipos, camadas,27 testes e build; não repetido para operação Git/documentação. Push autenticado com a credencial existente do proprietário selecionada explicitamente; sem criação de conta/token ou deploy.
