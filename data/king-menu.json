@@ -1,0 +1,34 @@
+[
+  {
+    "id": "king-duplo",
+    "name": "King Duplo",
+    "category": "Artesanais",
+    "price": 3290,
+    "ingredients": "Pão brioche com gergelim, dois hambúrgueres bovinos, cheddar, bacon crocante, picles, cebola caramelizada e molho da casa.",
+    "image": "/king-burguer/produtos/king-duplo.png"
+  },
+  {
+    "id": "king-bacon",
+    "name": "King Bacon",
+    "category": "Artesanais",
+    "price": 2790,
+    "ingredients": "Pão brioche com gergelim, hambúrguer bovino, cheddar, bacon crocante, alface, tomate e molho da casa.",
+    "image": "/king-burguer/produtos/king-bacon.png"
+  },
+  {
+    "id": "king-classico",
+    "name": "King Clássico",
+    "category": "Clássicos",
+    "price": 2190,
+    "ingredients": "Pão brioche com gergelim, hambúrguer bovino, queijo, alface, tomate, picles e molho da casa.",
+    "image": "/king-burguer/produtos/king-classico.png"
+  },
+  {
+    "id": "batata-king",
+    "name": "Batata King",
+    "category": "Batatas",
+    "price": 1990,
+    "ingredients": "Batatas fritas douradas, cheddar cremoso e bacon crocante.",
+    "image": "/king-burguer/produtos/batata-king.png"
+  }
+]

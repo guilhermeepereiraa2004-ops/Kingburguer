@@ -1,0 +1,50 @@
+[
+  {
+    "id": "KB01",
+    "criterion": "Marca, paleta e Poppins",
+    "status": "verificado",
+    "evidence": "Instagram público, logo local, inspeção e computed fontFamily Poppins"
+  },
+  {
+    "id": "KB02",
+    "criterion": "Fotos geradas e produtos cadastrados",
+    "status": "verificado",
+    "evidence": "4 PNG locais, data/king-menu.json e teste de catálogo"
+  },
+  {
+    "id": "KB03",
+    "criterion": "Busca, filtros, detalhes e sacola",
+    "status": "verificado",
+    "evidence": "UI de detalhes/sacola e testes de seleção"
+  },
+  {
+    "id": "KB04",
+    "criterion": "Pedido com pagamento e troco no admin",
+    "status": "verificado",
+    "evidence": "Pedido UI KB-0001: 3590 total, 1410 troco; painel recebeu"
+  },
+  {
+    "id": "KB05",
+    "criterion": "Admin direto e funções herdadas",
+    "status": "verificado",
+    "evidence": "Admin sem login; formulário editado e salvo; API preço/pausa no catálogo; testes de gestão/estoque/clientes/caixa"
+  },
+  {
+    "id": "KB06",
+    "criterion": "Responsividade e animações leves",
+    "status": "verificado",
+    "evidence": "Desktop 1440x900 hero completa; vitrine 390 e 320px e formulário admin 390px; sem overflow; animações CSS e reduced-motion"
+  },
+  {
+    "id": "KB07",
+    "criterion": "Persistência própria e validações",
+    "status": "verificado",
+    "evidence": ".king-local separado; testes de concorrência, estoque e idempotência"
+  },
+  {
+    "id": "KB08",
+    "criterion": "Gate e build",
+    "status": "verificado",
+    "evidence": "Gate inicial: TypeScript, camadas, 27 testes e Next build aprovados"
+  }
+]

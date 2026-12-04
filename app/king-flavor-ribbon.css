@@ -1,0 +1,15 @@
+/* Approved option 3: a dark diagonal ribbon between the hero and the menu. */
+.kg-site--exact .kg-flavor-ribbon{position:relative;isolation:isolate;height:132px;overflow:hidden;background:#f7f4eb;pointer-events:none}
+.kg-site--exact .kg-flavor-ribbon-inner{position:absolute;left:-1.5%;top:17px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.4vw,46px);width:103%;height:98px;padding:0 24px;border-top:1px solid #a78031;border-bottom:1px solid #a78031;background:#17120c;box-shadow:0 7px 16px #2c230d14;transform:rotate(-1.5deg)}
+.kg-site--exact .kg-ribbon-solid,.kg-site--exact .kg-ribbon-outline{flex-shrink:0;white-space:nowrap;font:800 clamp(22px,2.74vw,37px)/1.15 Poppins,sans-serif;letter-spacing:-.035em}
+.kg-site--exact .kg-ribbon-solid{color:#fff2d9}
+.kg-site--exact .kg-ribbon-outline{color:transparent;-webkit-text-stroke:1px #e9b23c}
+.kg-site--exact .kg-flavor-ribbon-inner>svg{flex-shrink:0;width:36px;height:36px;color:#f3bd37}
+.kg-site--exact .kg-ribbon-star{flex-shrink:0;color:#e9b23c;font:400 26px/1 Poppins,sans-serif}
+@media(max-width:760px){
+ .kg-site--exact .kg-flavor-ribbon{height:98px}
+ .kg-site--exact .kg-flavor-ribbon-inner{top:12px;height:74px;padding-inline:16px;gap:16px}
+ .kg-site--exact .kg-ribbon-solid{font-size:clamp(18px,5.3vw,22px);letter-spacing:-.04em}
+ .kg-site--exact .kg-flavor-ribbon-inner>svg{width:28px;height:28px}
+ .kg-site--exact .kg-ribbon-outline,.kg-site--exact .kg-ribbon-star{display:none}
+}

@@ -1,0 +1,34 @@
+import "server-only";
+import { join } from "node:path";
+import products from "@/data/king-menu.json";
+import { createKingLocalStore } from "./king-local-store";
+
+import { KingOrderError } from "@/domain/king-checkout";
+import { kingRequestPolicy } from './king-request-policy';
+
+
+// A single queue shared by the route bundles of this localhost Node process.
+const localProcess = globalThis as typeof globalThis & { kingOrderStore?: ReturnType<typeof createKingLocalStore> };
+function configuredStore(){
+  if(process.env.VERCEL)throw new Error('King Burger em desenvolvimento: use o servidor local.');
+  return createKingLocalStore(join(process.cwd(),'.king-local'),products);
+}
+export const kingLocalOrders = localProcess.kingOrderStore ??= configuredStore();
+export const orderJson = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+export async function orderBody(request: Request): Promise<unknown> {
+  const text = await request.text();
+  if (text.length > 16_384) throw new KingOrderError("O pedido excede o tamanho permitido.", 413);
+  try { return JSON.parse(text); } catch { throw new KingOrderError("Dados do pedido inválidos."); }
+}
+export async function localOrderRequest(request: Request, action: () => Promise<Response>) {
+  const policy=kingRequestPolicy(request);
+  if(!policy.allowed||!policy.local)return orderJson({error:'Origem não permitida.'},403);
+  try {
+    return await action();
+  }
+  catch (error) {
+    if (error instanceof KingOrderError) return orderJson({ error: error.message, fields: error.fields, deliveryFee: error.deliveryFee }, error.status);
+    console.error('Falha no armazenamento da King Burger.', error && typeof error==='object' && 'code' in error ? String(error.code) : 'falha interna');
+    return orderJson({ error: "Não foi possível acessar os pedidos. Tente novamente." }, 500);
+  }
+}

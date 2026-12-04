@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.king-local/
+.env*
+!.env.example
+*.tsbuildinfo
+plan/
+log/
