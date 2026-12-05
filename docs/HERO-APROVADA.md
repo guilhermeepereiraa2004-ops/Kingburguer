@@ -1,6 +1,6 @@
 # Hero vigente — foto única com coroa integrada
 
-Atualizado:04/12/2026. Texto vigente detalhado em `docs/HERO-REI-VOCE.md`: opção3 escolhida pelo usuário, com “Aqui na King Burguer, o rei é você.”. O usuário aprovou burger-crown-integrated-v2.png e pediu aplicá-la à hero. Essa fotografia completa é a fonte atual; o lanche e a coroa foram gerados juntos. Prompt e origem em docs/HERO-CROWN-INTEGRATED.md. A antiga coroa solta foi rejeitada e não deve ser remontada.
+Atualizado:04/12/2026. Fotografia vigente `burger-crown-juicy-v4-2x.webp`, ampliação determinística da mesma juicy-v4 (método/limites em `docs/HERO-SAME-PHOTO-2X.md`), refeita para mais suculência usando King Duplo do cardápio como referência. Máscara juicy-matte-v4 protege o alimento; origem/prompts em `docs/HERO-JUICY-PHOTO.md`. Texto vigente detalhado em `docs/HERO-REI-VOCE.md`: opção3 escolhida pelo usuário, com “Aqui na King Burguer, o rei é você.”. O usuário aprovou burger-crown-integrated-v2.png e pediu aplicá-la à hero. A versão natural-v3 restaura as superfícies desse mesmo enquadramento; o lanche e a coroa foram gerados juntos. Prompt e origem em docs/HERO-CROWN-INTEGRATED.md. A antiga coroa solta foi rejeitada e não deve ser remontada.
 
 ## Desktop
 

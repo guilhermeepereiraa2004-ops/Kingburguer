@@ -2,6 +2,9 @@ import "server-only";
 import { join } from "node:path";
 import products from "@/data/king-menu.json";
 import { createKingLocalStore } from "./king-local-store";
+import {createKingPostgresStore} from './king-postgres-store';
+import {getKingPool,kingUsesNeon} from './king-cloud';
+import {kingAdminSession} from './king-auth';
 
 import { KingOrderError } from "@/domain/king-checkout";
 import { kingRequestPolicy } from './king-request-policy';
@@ -10,8 +13,8 @@ import { kingRequestPolicy } from './king-request-policy';
 // A single queue shared by the route bundles of this localhost Node process.
 const localProcess = globalThis as typeof globalThis & { kingOrderStore?: ReturnType<typeof createKingLocalStore> };
 function configuredStore(){
-  if(process.env.VERCEL)throw new Error('King Burger em desenvolvimento: use o servidor local.');
-  return createKingLocalStore(join(process.cwd(),'.king-local'),products);
+  if(kingUsesNeon())return createKingPostgresStore(getKingPool());
+  return createKingLocalStore(process.env.KING_DATA_DIR || join(process.cwd(),'.king-local'),products);
 }
 export const kingLocalOrders = localProcess.kingOrderStore ??= configuredStore();
 export const orderJson = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -22,8 +25,9 @@ export async function orderBody(request: Request): Promise<unknown> {
 }
 export async function localOrderRequest(request: Request, action: () => Promise<Response>) {
   const policy=kingRequestPolicy(request);
-  if(!policy.allowed||!policy.local)return orderJson({error:'Origem não permitida.'},403);
+  if(!policy.allowed)return orderJson({error:'Origem não permitida.'},403);
   try {
+    if(policy.admin&&!policy.local&&!await kingAdminSession(request.headers))return orderJson({error:'Entre no painel para continuar.'},401);
     return await action();
   }
   catch (error) {

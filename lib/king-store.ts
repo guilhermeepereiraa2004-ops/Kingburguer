@@ -1,10 +1,12 @@
-import { randomUUID } from 'node:crypto';
+import { KING_PUSH_TTL, type KingPushEvent } from '../domain/king-push.ts';
+import { randomUUID, randomBytes } from 'node:crypto';
+import { publicKingOrder, validTrackingToken } from '../domain/king-tracking.ts';
 import { KingOrderError, orderStatusLabels, prepareKingOrder, type KingOrder, type OrderStatus } from '../domain/king-checkout.ts';
 import type { KingProduct } from '../domain/king-cart.ts';
 import { kingProductLimit } from '../domain/king-cart.ts';
 import { adminInteger, adminText, businessDay, nextOrderStatus, validateProduct, type FinanceEntry, type StockMovement } from '../domain/king-admin.ts';
 
-export type KingState = { version: 1; deliveryFee: number; nextNumber: number; orders: KingOrder[]; products: KingProduct[]; storeOpen: boolean; finance: FinanceEntry[]; movements: StockMovement[] };
+export type KingState = { version: 1; pushEvents?: KingPushEvent[]; deliveryFee: number; nextNumber: number; orders: KingOrder[]; products: KingProduct[]; storeOpen: boolean; finance: FinanceEntry[]; movements: StockMovement[] };
 export type KingSession = { read: () => Promise<KingState>; write: (state: KingState) => Promise<void> };
 export type KingPersistence = { read: () => Promise<KingState>; transaction: <T>(action: (session: KingSession) => Promise<T>) => Promise<T> };
 export function initialKingState(products: readonly KingProduct[]): KingState {
@@ -15,10 +17,40 @@ export function createKingStore(persistence: KingPersistence) {
   const read = persistence.read;
   return {
     read,
+    async track(token: unknown) {
+      if (!validTrackingToken(token)) throw new KingOrderError('Link de acompanhamento não encontrado.',404);
+      const order = (await read()).orders.find(order=>order.trackingToken===token);
+      if (!order) throw new KingOrderError('Link de acompanhamento não encontrado.',404);
+      return publicKingOrder(order);
+    },
+    /** Offline maintenance import: caller must stop other processes using this local directory. */
+    importCatalog(input:unknown,replaceIds:readonly string[],expectedProducts:readonly KingProduct[]){return persistence.transaction(async({read,write})=>{
+      if(!Array.isArray(input)||!input.length||input.length>200)throw new KingOrderError('Catálogo inválido.');
+      const incoming=input.map(product=>validateProduct(product as Record<string,unknown>));
+      if(new Set(incoming.map(product=>product.id)).size!==incoming.length)throw new KingOrderError('Há códigos repetidos no catálogo.');
+      const state=await read();
+      if(JSON.stringify(state.products)!==JSON.stringify(expectedProducts))throw new KingOrderError('O catálogo mudou. Confira as alterações antes de importar.',409);
+      const remove=new Set(replaceIds);
+      if(state.orders.some(order=>!['completed','cancelled'].includes(order.status)&&order.items.some(item=>remove.has(item.id))))throw new KingOrderError('Conclua ou cancele os pedidos dos produtos substituídos antes da importação.',409);
+      const incomingIds=new Set(incoming.map(product=>product.id));
+      const merged=incoming.map(product=>{const previous=state.products.find(p=>p.id===product.id);return previous?{...product,stock:previous.stock,active:previous.active,lowStock:previous.lowStock,maxQty:previous.maxQty,featured:previous.featured}:product;});
+      state.products=[...merged,...state.products.filter(product=>!remove.has(product.id)&&!incomingIds.has(product.id))];
+      await write(state);return state;
+    });},
+    pendingPush:async()=> (await read()).pushEvents?.filter(event=>event.nextAttemptAt<=Date.now())??[],
+    settlePush(id:string,delivered:string[],done:boolean){return persistence.transaction(async({read,write})=>{
+      const state=await read(),event=state.pushEvents?.find(event=>event.id===id);if(!event)return;
+      if(done||Date.now()-event.createdAt>KING_PUSH_TTL)state.pushEvents=state.pushEvents!.filter(event=>event.id!==id);
+      else {event.delivered=[...new Set([...event.delivered,...delivered])];event.attempts++;event.nextAttemptAt=Date.now()+Math.min(300000,15000*2**Math.min(event.attempts,5));}
+      await write(state);
+    });},
     create(input: unknown) { return persistence.transaction(async ({read,write}) => {
       const state = await read(), requestId = (input as { requestId?: unknown } | null)?.requestId;
       const previous = state.orders.find(order => order.requestId === requestId);
-      if (previous) return previous;
+      if (previous) {
+        if (!previous.trackingToken) { previous.trackingToken=randomBytes(32).toString('hex'); await write(state); }
+        return previous;
+      }
       if (!state.storeOpen) throw new KingOrderError('A loja está fechada para novos pedidos no momento.', 409);
       const prepared = prepareKingOrder(input, state.products, state.deliveryFee), now = new Date().toISOString();
       const prices = (input as { expectedPrices?: Record<string, number> }).expectedPrices;
@@ -27,13 +59,13 @@ export function createKingStore(persistence: KingPersistence) {
         if (item.quantity > kingProductLimit(product)) throw new KingOrderError(`${product.name}: indisponível ou quantidade acima do saldo/limite. Atualize a sacola.`,409);
         if (prices && prices[item.id] !== product.price) throw new KingOrderError('O preço de um produto mudou. Confira a sacola e revise novamente.',409);
       }
-      const order: KingOrder = { ...prepared, id: randomUUID(), number: state.nextNumber++, status: "received", createdAt: now, updatedAt: now };
+      const order: KingOrder = { ...prepared, id: randomUUID(), trackingToken: randomBytes(32).toString('hex'), number: state.nextNumber++, status: "received", createdAt: now, updatedAt: now };
       order.reservedStock = [];
       for (const item of order.items) {
         const product = state.products.find(p => p.id === item.id)!;
         if (product.stock !== null && product.stock !== undefined) { product.stock -= item.quantity; order.reservedStock.push(item.id); state.movements.unshift({id:randomUUID(), productId:item.id, delta:-item.quantity, reason:`Pedido KB-${order.number}`, createdAt:now}); }
       }
-      state.orders.unshift(order); await write(state); return order;
+      state.orders.unshift(order); state.pushEvents??=[];state.pushEvents.push({id:order.id,code:`KB${String(order.number).padStart(4,'0')}`,createdAt:Date.parse(now),delivered:[],attempts:0,nextAttemptAt:0}); await write(state); return order;
     }); },
     setDeliveryFee(deliveryFee: unknown) { return persistence.transaction(async ({read,write}) => {
       if (typeof deliveryFee !== "number" || !Number.isSafeInteger(deliveryFee) || deliveryFee < 0 || deliveryFee > 100_000) throw new KingOrderError("Informe uma taxa entre R$ 0,00 e R$ 1.000,00.");
@@ -63,13 +95,21 @@ export function createKingStore(persistence: KingPersistence) {
         const product = validateProduct(body), previous = state.products.find(p => p.id === product.id);
         if (body.isNew === true && previous) throw new KingOrderError('Este código já pertence a outro produto. Escolha um código diferente.',409);
         // Existing balances change only through the adjustment operation, with a reason.
-        if (previous) { product.stock = previous.stock; state.products[state.products.indexOf(previous)] = product; }
+        if (previous) { product.stock = previous.stock; if(body.featured===undefined)product.featured=previous.featured; state.products[state.products.indexOf(previous)] = product; }
         else { state.products.push(product); if (product.stock) state.movements.unshift({id:randomUUID(),productId:product.id,delta:product.stock,reason:'Saldo inicial',createdAt:now}); }
-      } else if (body.kind === 'availability' || body.kind === 'price' || body.kind === 'stock') {
+      } else if (body.kind === 'availability' || body.kind === 'price' || body.kind === 'stock' || body.kind === 'featured') {
         const product = state.products.find(p => p.id === body.id);
         if (!product) throw new KingOrderError('Produto não encontrado.',404);
         if (body.kind === 'availability') { if (typeof body.active !== 'boolean') throw new KingOrderError('Disponibilidade inválida.'); product.active = body.active; }
-        if (body.kind === 'price') product.price = adminInteger(body.price,'o preço',1);
+        if (body.kind === 'featured') { if(typeof body.featured!=='boolean')throw new KingOrderError('Confira a sugestão.');product.featured=body.featured; }
+        if (body.kind === 'price') {
+          product.price = adminInteger(body.price,'o preço',1);
+          if (product.priceOnRequest) {
+            const description = product.ingredients.replace(/\s*Valor a consultar\.\s*$/i,'').trim();
+            if (description.length >= 3) product.ingredients = description;
+          }
+          product.priceOnRequest=false;
+        }
         if (body.kind === 'stock') {
           const stock = body.stock === null ? null : adminInteger(body.stock,'o estoque'), reason = adminText(body.reason,'o motivo do ajuste',200,3);
           const previous = product.stock;

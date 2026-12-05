@@ -88,3 +88,28 @@ public/king-burguer/hero-royal/vapor-fino-natural.mp4 deriva da opção1 Seedanc
 03/12/2026 — Usuário rejeitou a coroa sobreposta e solicitou gerar uma foto completa do hambúrguer com a coroa. Gerada fotografia única com image_gen built-in: burger-crown-integrated-v2.png/WebP,1672×941. Coroa grande encaixada no topo do pão, iluminação e sombra integradas. Foto inspecionada e exibida na conversa; prompt e escopo em docs/HERO-CROWN-INTEGRATED.md. Entrega de imagem para revisão, sem aplicação à hero nesta etapa: coroa ocupa o espaço do título vigente e exige recomposição antes de integrar. Código e servidor local preservados; gate não repetido para mudança apenas de asset/documentação.
 
 03/12/2026 — Usuário rejeitou vapor craquelado após proteção geométrica da coroa. Removida toda máscara geométrica/dilatação do vídeo. Composição atual: foto original inteira, vídeo contínuo, primeiro plano da MESMA foto definido apenas por alfa fotográfico. Novo asset burger-crown-foreground-matte-v1.png/WebP,1672×941, image_gen built-in, usado SOMENTE como alfa; nenhum RGB gerado substitui o lanche. Prompt e implementação em docs/VAPOR-CONTINUOUS-FOREGROUND.md. Vídeo sem mask-image no contêiner; z1 atrás do primeiro plano z2, em contexto isolado. Base/primeiro plano compartilham viewBox e fade mobile. Inspeção do alfa confirmou opacidade255 em nove pontos da coroa/lanche,0 no fundo e0 entre pontas (work/continuous-vapor-matte-check.json). PC1350×596 e mobile390×844 inspecionados em momentos distintos do vídeo; readyState4, tempo avançando, pausa/retomada funcionando, retângulos da base/primeiro plano idênticos, sem overflow/erros. Título, escala, fotografia e ausência de KING preservados. Revisão React sem novo efeito ou listeners; recursos decorativos e preload explícito. Gate completo aprovado: tipos, camadas,27 testes e build (work/hero-continuous-vapor-gate.log). Prévia5190 PID16336 e aba principal atualizadas; dev5191 encerrado e ZIP renovado. Resultado estético aguarda revisão do usuário. Sem commit ou push.
+
+
+## Textura natural da hero —04/12/2026
+
+`public/king-burguer/hero-royal/burger-crown-natural-v3.png` e `.webp`: edição image_gen built-in da foto com coroa existente, superfícies de pão/carne restauradas.1672×941, WebP sem perdas, sem upscale artificial. Prompts completos e invariantes em `docs/HERO-NATURAL-TEXTURE.md`. Aplicada à base e ao primeiro plano; versões anteriores preservadas.
+
+
+## Fotografia suculenta —04/12/2026
+
+`public/king-burguer/hero-royal/burger-crown-juicy-v4.png` e `.webp`; `burger-crown-juicy-matte-v4.png` e `.webp`. Foto image_gen built-in, refeita usando King Duplo do próprio projeto como referência e mantendo receita/coroa/cenário. Alfa extraído em imagem transparente no mesmo quadro, apenas a transparência consumida.1672×941, WebP sem perdas. Prompts completos em `docs/HERO-JUICY-PHOTO.md`.
+
+
+## Mesma foto em2x —04/12/2026
+
+`burger-crown-juicy-v4-2x.png/.webp` e `burger-crown-juicy-matte-v4-2x.png/.webp`, em public/king-burguer/hero-royal. Interpolação Lanczos3 local da v4,3344×1882, sem geração, retoque, recorte ou mudança de cor. Mais pixels, sem recuperação de detalhes reais; método e limites em docs/HERO-SAME-PHOTO-2X.md.
+
+
+04/12/2026 — Fotos do cardápio editadas com image_gen integrada, usando cada original como alvo. Mesmos hambúrgueres, montagem e ingredientes; carne mais úmida, queijo cremoso e textura de pão mais suave, também Batata King. Quatro versões -juicy-v2 em PNG/WebP lossless1254×1254, originais preservados. Resolução nominal mantida, sem alegar novo detalhe por upscale. Entrega Next Image qualidade90 nos cards/detalhes, allowlist [75,90]. Gate completo aprovado: TypeScript, camadas,27 testes e build, work/menu-juicy-gate.log. O primeiro gate detectou que o contrato do catálogo exige PNG; referências ajustadas para os PNGs nativos, sem relaxar testes. Fotos novas1350×900 e390×844 inspecionadas no cardápio, e foto Duplo ampliada inspecionada. Quatro imagens carregadas, object-fit contain, opacity1, sem overflow horizontal; URLs confirmadas com -juicy-v2 e q90 nos cards/detalhes. Admin conferido, quatro fotos novas carregadas; console da loja/painel sem erros ou avisos. Cadastro local atualizado pela API existente e comparado estruturalmente: somente image mudou, demais campos/estado preservados. Painel com zero pedidos. Revisão React: apenas props quality nos dois componentes, sem novos efeitos, estado, listeners ou dependências. Prévia otimizada5190 PID2700 atualizada; ZIP renovado. Sem commit/push ou deploy. Prompts e origem em docs/MENU-JUICY-PHOTOS.md; prints em outputs/cardapio-ideias/cardapio-fotos-suculentas-pc.jpg e -mobile.jpg.
+
+04/12/2026 — Ícones próprios do admin `admin-icon-192.png` e `admin-icon-512.png`: conversão determinística da logo King transparente já existente, com Sharp, fit contain e fundo191916. Sem geração de imagem nova ou assets do Point.
+
+
+## Cardápio real —04/12/2026
+
+81 fotos ilustrativas criadas pela ferramenta integrada image_gen, uma por produto/sabor do PDF agosto2026 fornecido pelo usuário. PNGs nativos1254×1254 em public/king-burguer/produtos/*-real-v1.png. Originais anteriores preservados. Prompts completos em docs/CARDAPIO-REAL-PROMPTS.json; fonte, interpretações e limites em docs/CARDAPIO-REAL.md e data/king-menu-source.json. Não são fotografias de porções/embalagens reais da loja. Nenhuma imagem/vídeo da hero foi editada, gerada ou substituída nesta tarefa.

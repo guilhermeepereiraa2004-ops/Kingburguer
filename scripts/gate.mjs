@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 const steps = [
   ["node_modules/typescript/bin/tsc", "--noEmit"],
   ["scripts/check-layers.mjs"],
-  ["--test", "tests/king-cart.test.mjs", "tests/king-checkout.test.mjs", "tests/king-local-orders.test.mjs", "tests/king-admin.test.mjs", "tests/king-submission.test.mjs", "tests/king-request-policy.test.mjs"],
+  ["--test", "tests/king-cart.test.mjs", "tests/king-checkout.test.mjs", "tests/king-local-orders.test.mjs", "tests/king-admin.test.mjs", "tests/king-submission.test.mjs", "tests/king-request-policy.test.mjs", "tests/king-parity.test.mjs", "tests/king-real-menu.test.mjs", "tests/king-tracking.test.mjs", "tests/king-cloud.test.mjs"],
   ["node_modules/next/dist/bin/next", "build", "--webpack"],
 ];
 for (const args of steps) {

@@ -1,34 +1,630 @@
 [
   {
-    "id": "king-duplo",
-    "name": "King Duplo",
-    "category": "Artesanais",
-    "price": 3290,
-    "ingredients": "Pão brioche com gergelim, dois hambúrgueres bovinos, cheddar, bacon crocante, picles, cebola caramelizada e molho da casa.",
-    "image": "/king-burguer/produtos/king-duplo.png"
+    "id": "kids",
+    "name": "Kids",
+    "category": "Hambúrgueres",
+    "price": 2000,
+    "ingredients": "Pão, blend bovino de 120 g, queijo e batata frita de 100 g.",
+    "image": "/king-burguer/produtos/kids-real-v1.png"
   },
   {
-    "id": "king-bacon",
-    "name": "King Bacon",
-    "category": "Artesanais",
-    "price": 2790,
-    "ingredients": "Pão brioche com gergelim, hambúrguer bovino, cheddar, bacon crocante, alface, tomate e molho da casa.",
-    "image": "/king-burguer/produtos/king-bacon.png"
+    "id": "fumaca",
+    "name": "Fumaça",
+    "category": "Hambúrgueres",
+    "price": 2100,
+    "ingredients": "Pão, blend bovino de 120 g, alface, tomate, cebola roxa, molho barbecue e cream cheese.",
+    "image": "/king-burguer/produtos/fumaca-real-v1.png"
   },
   {
-    "id": "king-classico",
-    "name": "King Clássico",
-    "category": "Clássicos",
-    "price": 2190,
-    "ingredients": "Pão brioche com gergelim, hambúrguer bovino, queijo, alface, tomate, picles e molho da casa.",
-    "image": "/king-burguer/produtos/king-classico.png"
+    "id": "supremo-kings",
+    "name": "Supremo Kings",
+    "category": "Hambúrgueres",
+    "price": 2300,
+    "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, salada, ovo e queijo.",
+    "image": "/king-burguer/produtos/supremo-kings-real-v1.png"
   },
   {
-    "id": "batata-king",
-    "name": "Batata King",
-    "category": "Batatas",
-    "price": 1990,
-    "ingredients": "Batatas fritas douradas, cheddar cremoso e bacon crocante.",
-    "image": "/king-burguer/produtos/batata-king.png"
+    "id": "king-frango",
+    "name": "King Frango",
+    "category": "Hambúrgueres",
+    "price": 2500,
+    "ingredients": "Pão, blend de frango empanado, molho barbecue, geleia de bacon e cheddar.",
+    "image": "/king-burguer/produtos/king-frango-real-v1.png"
+  },
+  {
+    "id": "solano",
+    "name": "Solano",
+    "category": "Hambúrgueres",
+    "price": 2500,
+    "ingredients": "Pão, blend bovino de 120 g, molho barbecue, ovo, tomate, farofa de bacon e cheddar cremoso.",
+    "image": "/king-burguer/produtos/solano-real-v1.png"
+  },
+  {
+    "id": "king-picles",
+    "name": "King Picles",
+    "category": "Hambúrgueres",
+    "price": 2600,
+    "ingredients": "Pão, blend bovino de 120 g, molho da casa, picles e cheddar.",
+    "image": "/king-burguer/produtos/king-picles-real-v1.png"
+  },
+  {
+    "id": "da-casa",
+    "name": "Da Casa",
+    "category": "Hambúrgueres",
+    "price": 2700,
+    "ingredients": "Pão, blend bovino de 120 g, 2 anéis de cebola, cream cheese, queijo coalho, fatia de cheddar e geleia de pimenta.",
+    "image": "/king-burguer/produtos/da-casa-real-v1.png"
+  },
+  {
+    "id": "autentico",
+    "name": "Autêntico",
+    "category": "Hambúrgueres",
+    "price": 2700,
+    "ingredients": "Pão, blend bovino de 120 g, molho King, ovo, maionese, queijo, bacon e salada.",
+    "image": "/king-burguer/produtos/autentico-real-v1.png"
+  },
+  {
+    "id": "magnifico",
+    "name": "Magnífico",
+    "category": "Hambúrgueres",
+    "price": 2800,
+    "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, Catupiry empanado, bacon e salada.",
+    "image": "/king-burguer/produtos/magnifico-real-v1.png"
+  },
+  {
+    "id": "king-2-0",
+    "name": "King 2.0",
+    "category": "Hambúrgueres",
+    "price": 2800,
+    "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, alho, carne seca, cebola roxa, banana e salada.",
+    "image": "/king-burguer/produtos/king-2-0-real-v1.png"
+  },
+  {
+    "id": "king-lombinho",
+    "name": "King Lombinho",
+    "category": "Hambúrgueres",
+    "price": 2800,
+    "ingredients": "Pão, blend bovino de 120 g, lombinho, cheddar cremoso, geleia de pimenta e salada.",
+    "image": "/king-burguer/produtos/king-lombinho-real-v1.png"
+  },
+  {
+    "id": "royal-king",
+    "name": "Royal King",
+    "category": "Hambúrgueres",
+    "price": 3000,
+    "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, cebola empanada, fatia de cheddar e queijo.",
+    "image": "/king-burguer/produtos/royal-king-real-v1.png"
+  },
+  {
+    "id": "gonzalo-king",
+    "name": "Gonzalo King",
+    "category": "Hambúrgueres",
+    "price": 3200,
+    "ingredients": "Pão, 2 blends bovinos de 120 g, molho barbecue, geleia de bacon, cheddar e salada.",
+    "image": "/king-burguer/produtos/gonzalo-king-real-v1.png"
+  },
+  {
+    "id": "americano",
+    "name": "Americano",
+    "category": "Hambúrgueres",
+    "price": 3500,
+    "ingredients": "Pão, blend bovino de 120 g, molho King, Catupiry, costela desfiada, queijo, cebola roxa e salada.",
+    "image": "/king-burguer/produtos/americano-real-v1.png"
+  },
+  {
+    "id": "super-king",
+    "name": "Super King",
+    "category": "Hambúrgueres",
+    "price": 3500,
+    "ingredients": "Pão, 2 blends bovinos de 120 g, molho barbecue, bacon, 4 anéis de cebola e cheddar.",
+    "image": "/king-burguer/produtos/super-king-real-v1.png"
+  },
+  {
+    "id": "turbulencia",
+    "name": "Turbulência",
+    "category": "Hambúrgueres",
+    "price": 4000,
+    "ingredients": "Pão, 3 blends bovinos de 120 g, molho King, 2 fatias de queijo, bacon duplo e salada.",
+    "image": "/king-burguer/produtos/turbulencia-real-v1.png"
+  },
+  {
+    "id": "batata-frita",
+    "name": "Batata Frita",
+    "category": "Petiscos",
+    "price": 2200,
+    "ingredients": "Batata frita.",
+    "image": "/king-burguer/produtos/batata-frita-real-v1.png"
+  },
+  {
+    "id": "batata-cheddar-bacon",
+    "name": "Batata Cheddar e Bacon",
+    "category": "Petiscos",
+    "price": 2800,
+    "ingredients": "Batata frita, cheddar e bacon.",
+    "image": "/king-burguer/produtos/batata-cheddar-bacon-real-v1.png"
+  },
+  {
+    "id": "batata-cream-cheese-linguica",
+    "name": "Batata Cream Cheese e Linguiça",
+    "category": "Petiscos",
+    "price": 3200,
+    "ingredients": "Batata frita, cream cheese e linguiça.",
+    "image": "/king-burguer/produtos/batata-cream-cheese-linguica-real-v1.png"
+  },
+  {
+    "id": "batata-catupiry-carne-desfiada",
+    "name": "Batata Catupiry e Carne Desfiada",
+    "category": "Petiscos",
+    "price": 3200,
+    "ingredients": "Batata frita, Catupiry e carne desfiada.",
+    "image": "/king-burguer/produtos/batata-catupiry-carne-desfiada-real-v1.png"
+  },
+  {
+    "id": "batata-carne-sol",
+    "name": "Batata com Carne do Sol",
+    "category": "Petiscos",
+    "price": 5500,
+    "ingredients": "Batata frita com carne do sol.",
+    "image": "/king-burguer/produtos/batata-carne-sol-real-v1.png"
+  },
+  {
+    "id": "batata-file-frango",
+    "name": "Batata com Filé de Frango",
+    "category": "Petiscos",
+    "price": 4500,
+    "ingredients": "Batata frita com filé de frango.",
+    "image": "/king-burguer/produtos/batata-file-frango-real-v1.png"
+  },
+  {
+    "id": "frango-molho",
+    "name": "Frango com Molho",
+    "category": "Petiscos",
+    "price": 3000,
+    "ingredients": "Frango com molho.",
+    "image": "/king-burguer/produtos/frango-molho-real-v1.png"
+  },
+  {
+    "id": "calabresa-acebolada-batata",
+    "name": "Calabresa Acebolada e Batata",
+    "category": "Petiscos",
+    "price": 3500,
+    "ingredients": "Calabresa acebolada com batata frita.",
+    "image": "/king-burguer/produtos/calabresa-acebolada-batata-real-v1.png"
+  },
+  {
+    "id": "super-porcao-king",
+    "name": "Super Porção King",
+    "category": "Petiscos",
+    "price": 7000,
+    "ingredients": "Batata frita, calabresa, carne, frango e cheddar.",
+    "image": "/king-burguer/produtos/super-porcao-king-real-v1.png"
+  },
+  {
+    "id": "costela-assada",
+    "name": "Costela Assada",
+    "category": "Petiscos",
+    "price": 5000,
+    "ingredients": "Costela assada.",
+    "image": "/king-burguer/produtos/costela-assada-real-v1.png"
+  },
+  {
+    "id": "picanha-chapa",
+    "name": "Picanha na Chapa",
+    "category": "Petiscos",
+    "price": 6000,
+    "ingredients": "Picanha na chapa.",
+    "image": "/king-burguer/produtos/picanha-chapa-real-v1.png"
+  },
+  {
+    "id": "queijo-coalho-empanado",
+    "name": "Queijo Coalho Empanado",
+    "category": "Petiscos",
+    "price": 2500,
+    "ingredients": "Queijo coalho empanado.",
+    "image": "/king-burguer/produtos/queijo-coalho-empanado-real-v1.png"
+  },
+  {
+    "id": "caipirinha-limao",
+    "name": "Caipirinha de Limão",
+    "category": "Drinks",
+    "price": 1600,
+    "ingredients": "Caipirinha de limão.",
+    "image": "/king-burguer/produtos/caipirinha-limao-real-v1.png"
+  },
+  {
+    "id": "caipiroska-kiwi",
+    "name": "Caipiroska de Kiwi",
+    "category": "Drinks",
+    "price": 2000,
+    "ingredients": "Caipiroska de kiwi.",
+    "image": "/king-burguer/produtos/caipiroska-kiwi-real-v1.png"
+  },
+  {
+    "id": "caipiroska-leite-kiwi",
+    "name": "Caipiroska de Kiwi com Leite Condensado",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Caipiroska de kiwi com leite condensado.",
+    "image": "/king-burguer/produtos/caipiroska-leite-kiwi-real-v1.png"
+  },
+  {
+    "id": "caipiroska-morango",
+    "name": "Caipiroska de Morango",
+    "category": "Drinks",
+    "price": 2000,
+    "ingredients": "Caipiroska de morango.",
+    "image": "/king-burguer/produtos/caipiroska-morango-real-v1.png"
+  },
+  {
+    "id": "caipiroska-leite-morango",
+    "name": "Caipiroska de Morango com Leite Condensado",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Caipiroska de morango com leite condensado.",
+    "image": "/king-burguer/produtos/caipiroska-leite-morango-real-v1.png"
+  },
+  {
+    "id": "caipiroska-limao",
+    "name": "Caipiroska de Limão",
+    "category": "Drinks",
+    "price": 2000,
+    "ingredients": "Caipiroska de limão.",
+    "image": "/king-burguer/produtos/caipiroska-limao-real-v1.png"
+  },
+  {
+    "id": "caipiroska-leite-limao",
+    "name": "Caipiroska de Limão com Leite Condensado",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Caipiroska de limão com leite condensado.",
+    "image": "/king-burguer/produtos/caipiroska-leite-limao-real-v1.png"
+  },
+  {
+    "id": "caipiroska-maracuja",
+    "name": "Caipiroska de Maracujá",
+    "category": "Drinks",
+    "price": 2000,
+    "ingredients": "Caipiroska de maracujá.",
+    "image": "/king-burguer/produtos/caipiroska-maracuja-real-v1.png"
+  },
+  {
+    "id": "caipiroska-leite-maracuja",
+    "name": "Caipiroska de Maracujá com Leite Condensado",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Caipiroska de maracujá com leite condensado.",
+    "image": "/king-burguer/produtos/caipiroska-leite-maracuja-real-v1.png"
+  },
+  {
+    "id": "coquetel-limao",
+    "name": "Coquetel de Limão",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Coquetel de limão.",
+    "image": "/king-burguer/produtos/coquetel-limao-real-v1.png"
+  },
+  {
+    "id": "coquetel-uva",
+    "name": "Coquetel de Uva",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Coquetel de uva.",
+    "image": "/king-burguer/produtos/coquetel-uva-real-v1.png"
+  },
+  {
+    "id": "coquetel-morango",
+    "name": "Coquetel de Morango",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Coquetel de morango.",
+    "image": "/king-burguer/produtos/coquetel-morango-real-v1.png"
+  },
+  {
+    "id": "coquetel-maracuja",
+    "name": "Coquetel de Maracujá",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Coquetel de maracujá.",
+    "image": "/king-burguer/produtos/coquetel-maracuja-real-v1.png"
+  },
+  {
+    "id": "coquetel-frutas-vermelhas",
+    "name": "Coquetel de Frutas Vermelhas",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Coquetel de frutas vermelhas.",
+    "image": "/king-burguer/produtos/coquetel-frutas-vermelhas-real-v1.png"
+  },
+  {
+    "id": "mojito",
+    "name": "Mojito",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Rum, limão, água com gás e hortelã.",
+    "image": "/king-burguer/produtos/mojito-real-v1.png"
+  },
+  {
+    "id": "branca-neve",
+    "name": "Branca de Neve",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Vodka, leite de coco, leite condensado e coco ralado.",
+    "image": "/king-burguer/produtos/branca-neve-real-v1.png"
+  },
+  {
+    "id": "margarita",
+    "name": "Margarita",
+    "category": "Drinks",
+    "price": 2200,
+    "ingredients": "Tequila, triple sec, sumo de limão e gelo.",
+    "image": "/king-burguer/produtos/margarita-real-v1.png"
+  },
+  {
+    "id": "blue-curacao",
+    "name": "Blue Curaçao",
+    "category": "Drinks",
+    "price": 2400,
+    "ingredients": "Vodka, curaçao e gelo.",
+    "image": "/king-burguer/produtos/blue-curacao-real-v1.png"
+  },
+  {
+    "id": "espanhola-morango",
+    "name": "Espanhola de Morango",
+    "category": "Drinks",
+    "price": 2500,
+    "ingredients": "Vinho, morango, leite condensado e gelo.",
+    "image": "/king-burguer/produtos/espanhola-morango-real-v1.png"
+  },
+  {
+    "id": "espanhola-maracuja",
+    "name": "Espanhola de Maracujá",
+    "category": "Drinks",
+    "price": 2500,
+    "ingredients": "Vinho, maracujá, leite condensado e gelo.",
+    "image": "/king-burguer/produtos/espanhola-maracuja-real-v1.png"
+  },
+  {
+    "id": "taca-vinho",
+    "name": "Taça de Vinho",
+    "category": "Bebidas",
+    "price": 1800,
+    "ingredients": "Taça de vinho.",
+    "image": "/king-burguer/produtos/taca-vinho-real-v1.png"
+  },
+  {
+    "id": "coca-zero-lata",
+    "name": "Coca-Cola Zero Lata",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Coca-Cola Zero Lata. Valor a consultar.",
+    "image": "/king-burguer/produtos/coca-zero-lata-real-v1.png"
+  },
+  {
+    "id": "coca-lata",
+    "name": "Coca-Cola Lata",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Coca-Cola Lata. Valor a consultar.",
+    "image": "/king-burguer/produtos/coca-lata-real-v1.png"
+  },
+  {
+    "id": "coca-1l",
+    "name": "Coca-Cola 1 L",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Coca-Cola 1 L. Valor a consultar.",
+    "image": "/king-burguer/produtos/coca-1l-real-v1.png"
+  },
+  {
+    "id": "antarctica-zero-lata",
+    "name": "Guaraná Antarctica Zero Lata",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Guaraná Antarctica Zero Lata. Valor a consultar.",
+    "image": "/king-burguer/produtos/antarctica-zero-lata-real-v1.png"
+  },
+  {
+    "id": "antarctica-lata",
+    "name": "Guaraná Antarctica Lata",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Guaraná Antarctica Lata. Valor a consultar.",
+    "image": "/king-burguer/produtos/antarctica-lata-real-v1.png"
+  },
+  {
+    "id": "antarctica-1l",
+    "name": "Guaraná Antarctica 1 L",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Guaraná Antarctica 1 L. Valor a consultar.",
+    "image": "/king-burguer/produtos/antarctica-1l-real-v1.png"
+  },
+  {
+    "id": "amstel-600",
+    "name": "Amstel 600 ml",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Amstel 600 ml. Valor a consultar.",
+    "image": "/king-burguer/produtos/amstel-600-real-v1.png"
+  },
+  {
+    "id": "heineken-600",
+    "name": "Heineken 600 ml",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Heineken 600 ml. Valor a consultar.",
+    "image": "/king-burguer/produtos/heineken-600-real-v1.png"
+  },
+  {
+    "id": "antarctica-original-600",
+    "name": "Antarctica Original 600 ml",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Antarctica Original 600 ml. Valor a consultar.",
+    "image": "/king-burguer/produtos/antarctica-original-600-real-v1.png"
+  },
+  {
+    "id": "skol-600",
+    "name": "Skol 600 ml",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Skol 600 ml. Valor a consultar.",
+    "image": "/king-burguer/produtos/skol-600-real-v1.png"
+  },
+  {
+    "id": "budweiser-600",
+    "name": "Budweiser 600 ml",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Budweiser 600 ml. Valor a consultar.",
+    "image": "/king-burguer/produtos/budweiser-600-real-v1.png"
+  },
+  {
+    "id": "stella-600",
+    "name": "Stella Artois 600 ml",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Stella Artois 600 ml. Valor a consultar.",
+    "image": "/king-burguer/produtos/stella-600-real-v1.png"
+  },
+  {
+    "id": "heineken-long",
+    "name": "Heineken Long Neck",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Heineken Long Neck. Valor a consultar.",
+    "image": "/king-burguer/produtos/heineken-long-real-v1.png"
+  },
+  {
+    "id": "heineken-zero",
+    "name": "Heineken 0 Álcool",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Heineken 0 Álcool. Valor a consultar.",
+    "image": "/king-burguer/produtos/heineken-zero-real-v1.png"
+  },
+  {
+    "id": "corona-long",
+    "name": "Corona Long Neck",
+    "category": "Bebidas",
+    "price": 1000,
+    "ingredients": "Cerveja Corona long neck.",
+    "image": "/king-burguer/produtos/corona-long-real-v1.png"
+  },
+  {
+    "id": "ice-51",
+    "name": "Ice 51",
+    "category": "Bebidas",
+    "price": 1000,
+    "ingredients": "Ice 51.",
+    "image": "/king-burguer/produtos/ice-51-real-v1.png"
+  },
+  {
+    "id": "red-bull",
+    "name": "Red Bull",
+    "category": "Bebidas",
+    "price": 1500,
+    "ingredients": "Energético Red Bull.",
+    "image": "/king-burguer/produtos/red-bull-real-v1.png"
+  },
+  {
+    "id": "agua-sem-gas",
+    "name": "Água sem Gás",
+    "category": "Bebidas",
+    "price": 300,
+    "ingredients": "Água mineral sem gás.",
+    "image": "/king-burguer/produtos/agua-sem-gas-real-v1.png"
+  },
+  {
+    "id": "agua-com-gas",
+    "name": "Água com Gás",
+    "category": "Bebidas",
+    "price": 400,
+    "ingredients": "Água mineral com gás.",
+    "image": "/king-burguer/produtos/agua-com-gas-real-v1.png"
+  },
+  {
+    "id": "h2o",
+    "name": "H2OH!",
+    "category": "Bebidas",
+    "price": 600,
+    "ingredients": "H2OH!.",
+    "image": "/king-burguer/produtos/h2o-real-v1.png"
+  },
+  {
+    "id": "suco-caja",
+    "name": "Suco de Cajá",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Suco de cajá. Valor a consultar.",
+    "image": "/king-burguer/produtos/suco-caja-real-v1.png"
+  },
+  {
+    "id": "suco-cacau",
+    "name": "Suco de Cacau",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Suco de cacau. Valor a consultar.",
+    "image": "/king-burguer/produtos/suco-cacau-real-v1.png"
+  },
+  {
+    "id": "suco-laranja-acerola",
+    "name": "Suco de Laranja com Acerola",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Suco de laranja com acerola. Valor a consultar.",
+    "image": "/king-burguer/produtos/suco-laranja-acerola-real-v1.png"
+  },
+  {
+    "id": "suco-abacaxi-hortela",
+    "name": "Suco de Abacaxi com Hortelã",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Suco de abacaxi com hortelã. Valor a consultar.",
+    "image": "/king-burguer/produtos/suco-abacaxi-hortela-real-v1.png"
+  },
+  {
+    "id": "suco-maracuja",
+    "name": "Suco de Maracujá",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Suco de maracujá. Valor a consultar.",
+    "image": "/king-burguer/produtos/suco-maracuja-real-v1.png"
+  },
+  {
+    "id": "suco-morango",
+    "name": "Suco de Morango",
+    "category": "Bebidas",
+    "price": 0,
+    "priceOnRequest": true,
+    "ingredients": "Suco de morango. Valor a consultar.",
+    "image": "/king-burguer/produtos/suco-morango-real-v1.png"
+  },
+  {
+    "id": "schweppes",
+    "name": "Schweppes",
+    "category": "Bebidas",
+    "price": 600,
+    "ingredients": "Schweppes.",
+    "image": "/king-burguer/produtos/schweppes-real-v1.png"
   }
 ]

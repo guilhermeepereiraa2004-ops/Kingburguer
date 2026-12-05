@@ -11,7 +11,7 @@ export const emptyCheckout = (): KingCheckout => ({ name: "", phone: "", street:
 export const orderStatusLabels = { received: "Recebido", preparing: "Em preparo", delivering: "Saiu para entrega", completed: "Concluído", cancelled: "Cancelado" } as const;
 export type OrderStatus = keyof typeof orderStatusLabels;
 export type KingOrder = {
-  id: string; requestId: string; number: number; createdAt: string; updatedAt: string; completedAt?: string; status: OrderStatus;
+  id: string; requestId: string; trackingToken?: string; number: number; createdAt: string; updatedAt: string; completedAt?: string; status: OrderStatus;
   items: { id: string; name: string; quantity: number; unitPrice: number; total: number }[];
   customer: Pick<KingCheckout, "name" | "phone" | "street" | "number" | "neighborhood" | "city" | "complement" | "reference">;
   payment: { method: PaymentMethod; needsChange: boolean; cashReceived: number | null; change: number | null };
@@ -69,6 +69,7 @@ export function prepareKingOrder(input: unknown, products: readonly KingProduct[
   const items = entries.map(([id, quantity]) => {
     const product = products.find(item => item.id === id);
     if (!product || typeof quantity !== "number" || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99) throw new KingOrderError("Confira os itens e quantidades da sacola.");
+    if(product.priceOnRequest||!Number.isSafeInteger(product.price)||product.price<=0)throw new KingOrderError(`${product.name}: consulte o valor com a loja antes de pedir.`,409);
     return { id, name: product.name, quantity, unitPrice: product.price, total: product.price * quantity };
   });
   if (value.expectedDeliveryFee !== deliveryFee) throw new KingOrderError("A taxa de entrega mudou. Confira o novo total antes de enviar.", 409, {}, deliveryFee);

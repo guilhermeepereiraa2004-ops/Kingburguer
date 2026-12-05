@@ -15,6 +15,6 @@ export function kingRequestPolicy(request:Request,config=kingHostConfig()){
   if(request.headers.get('sec-fetch-site')==='cross-site')return {allowed:false,local,admin:false};
   const origin=request.headers.get('origin');
   if(origin){try{const source=new URL(origin);if(source.host.toLowerCase()!==host||(!local&&source.protocol!=='https:'))return {allowed:false,local,admin:false};}catch{return {allowed:false,local,admin:false};}}
-  const publicRoute=(request.method==='GET'&&['/api/catalog','/api/king/settings'].includes(url.pathname))||(request.method==='POST'&&url.pathname==='/api/king/orders');
+  const publicRoute=(request.method==='GET'&&(['/api/catalog','/api/king/settings'].includes(url.pathname)||/^\/api\/king\/tracking\/[a-f0-9]{64}$/.test(url.pathname)))||(request.method==='POST'&&url.pathname==='/api/king/orders');
   return {allowed:true,local:local&&config.authRequired!=='1',admin:!publicRoute};
 }

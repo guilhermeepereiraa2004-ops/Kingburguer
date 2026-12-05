@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.king-local
+.env*
+*.tsbuildinfo
+plan
+log
+tests
+scripts
+docs

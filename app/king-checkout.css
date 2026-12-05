@@ -103,3 +103,5 @@
   .bb-order-flow .br-bag-footer>div strong { font-size:23px; }
   .bb-order-flow .br-bag-footer .button.primary { grid-column:1/-1; min-height:42px; padding:10px 14px; margin-top:8px; font-size:12px; }
 }
+
+.king-bag-suggestions{margin:22px 0;padding:20px;border:1px solid #dfcba8;border-radius:14px;background:#fff9eb}.king-bag-suggestions h3{font-size:18px;margin:0 0 6px}.king-bag-suggestions p{font-size:12px;margin:0 0 12px}.king-bag-suggestions>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;border-top:1px solid #e8d8b9}.king-bag-suggestions small{display:block;margin-top:4px}.king-bag-suggestions b{font-size:13px}.king-bag-suggestions .br-add{min-height:44px;flex-shrink:0}

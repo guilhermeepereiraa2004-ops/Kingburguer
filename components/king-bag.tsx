@@ -1,17 +1,18 @@
 "use client";
-import Image from "next/image";
+import { KingProductImage } from "./king-product-image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { KingDialog } from "./king-dialog";
 import { KingCheckoutForm } from "./king-checkout-form";
-import { kingMoney, kingProductLimit, type KingCartLine } from "@/domain/king-cart";
+import { kingMoney, kingProductLimit, type KingProduct, type KingCartLine } from "@/domain/king-cart";
 import { orderNumber, parseKingAmount, paymentLabels, validateCheckout, type KingCheckout, type KingOrder, type CheckoutErrors } from "@/domain/king-checkout";
 import { KingSendError, postKingMutation, type KingSubmission, type OrderDraft } from '@/domain/king-submission';
+import { trackingPath } from '@/domain/king-tracking';
 import "@/app/king-checkout.css";
 
 type Stage = "bag" | "checkout" | "review";
-export function KingBag({ lines, notes, onNotes, checkout, onCheckout, onPlaced, onChange, onRemove, onClose, storeOpen, submission, onPending }: {
-  lines: KingCartLine[]; notes: string; onNotes: (value: string) => void; checkout: KingCheckout; onCheckout: (value: KingCheckout) => void; onPlaced: () => void;
+export function KingBag({ suggestions = [], lines, notes, onNotes, checkout, onCheckout, onPlaced, onChange, onRemove, onClose, storeOpen, submission, onPending }: {
+  suggestions?: KingProduct[]; lines: KingCartLine[]; notes: string; onNotes: (value: string) => void; checkout: KingCheckout; onCheckout: (value: KingCheckout) => void; onPlaced: () => void;
   onChange: (id: string, delta: number) => void; onRemove: (id: string) => void; onClose: () => void; storeOpen: boolean;
   submission:KingSubmission<OrderDraft,KingOrder>; onPending:(value:boolean)=>void;
 }) {
@@ -49,6 +50,8 @@ export function KingBag({ lines, notes, onNotes, checkout, onCheckout, onPlaced,
         return data.order;
       });
       setReceipt(order); onPlaced();
+      const destination=trackingPath(order.trackingToken);
+      if(destination)window.location.assign(destination);
     } catch (reason) {
       if(reason instanceof KingSendError){if(typeof reason.deliveryFee==='number')setDeliveryFee(reason.deliveryFee);setErrors(reason.fields);setStage('checkout');setError(reason.message);}
       else setError('Não conseguimos confirmar a resposta da loja. Confirme o envio anterior para evitar um pedido duplicado.');
@@ -66,16 +69,16 @@ export function KingBag({ lines, notes, onNotes, checkout, onCheckout, onPlaced,
       <ul className="bb-review-items">{receipt.items.map(item => <li key={item.id}><span>{item.quantity}× {item.name}</span><strong>{kingMoney(item.total)}</strong></li>)}</ul>
       <div className="bb-review-card"><h3>Entrega para {receipt.customer.name}</h3><p>{receipt.customer.street}, {receipt.customer.number} · {receipt.customer.neighborhood}<br/>{receipt.customer.city}{receipt.customer.complement ? ` · ${receipt.customer.complement}` : ""}</p><p>Referência: {receipt.customer.reference}</p><p>Telefone: {receipt.customer.phone}</p></div>
       <div className="bb-review-card"><h3>{paymentLabels[receipt.payment.method]}</h3>{receipt.payment.cashReceived !== null ? <p>Dinheiro: {kingMoney(receipt.payment.cashReceived)} · Troco: <strong>{kingMoney(receipt.payment.change!)}</strong></p> : receipt.payment.method === "cash" ? <p>Sem necessidade de troco.</p> : null}</div>
-    </div><footer className="br-bag-footer"><div><span>Total com entrega</span><strong>{kingMoney(receipt.total)}</strong></div><button type="button" className="button primary" onClick={onClose}>Voltar ao cardápio <ArrowRight size={18}/></button></footer></> : pending ? <><div className="br-bag-content bb-order-content"><p className="bb-order-error" role="status">{sending?"Confirmando o envio com a loja…":error||"Há um envio anterior aguardando confirmação. Os itens e dados desse envio estão preservados."}</p><ul className="bb-review-items">{pending.input.items.map(item=><li key={item.id}><span>{item.quantity}× {item.name}</span><strong>{kingMoney(item.total)}</strong></li>)}</ul><div className="bb-review-card"><h3>{pending.input.checkout.name}</h3><p>{pending.input.checkout.street}, {pending.input.checkout.number} · {pending.input.checkout.neighborhood}</p><p>{paymentLabels[pending.input.checkout.payment as keyof typeof paymentLabels]}</p></div></div><footer className="br-bag-footer"><div><span>Total do envio anterior</span><strong>{kingMoney(pending.input.total)}</strong></div><button type="button" className="button primary" disabled={sending} onClick={()=>void placeOrder()}>{sending?"Confirmando…":"Confirmar envio anterior"}<ArrowRight size={18}/></button></footer></> : lines.length ? <>
+    </div><footer className="br-bag-footer"><div><span>Total com entrega</span><strong>{kingMoney(receipt.total)}</strong></div>{trackingPath(receipt.trackingToken)?<a className="button primary" href={trackingPath(receipt.trackingToken)!}>Acompanhar pedido <ArrowRight size={18}/></a>:<button type="button" className="button primary" onClick={onClose}>Voltar ao cardápio <ArrowRight size={18}/></button>}</footer></> : pending ? <><div className="br-bag-content bb-order-content"><p className="bb-order-error" role="status">{sending?"Confirmando o envio com a loja…":error||"Há um envio anterior aguardando confirmação. Os itens e dados desse envio estão preservados."}</p><ul className="bb-review-items">{pending.input.items.map(item=><li key={item.id}><span>{item.quantity}× {item.name}</span><strong>{kingMoney(item.total)}</strong></li>)}</ul><div className="bb-review-card"><h3>{pending.input.checkout.name}</h3><p>{pending.input.checkout.street}, {pending.input.checkout.number} · {pending.input.checkout.neighborhood}</p><p>{paymentLabels[pending.input.checkout.payment as keyof typeof paymentLabels]}</p></div></div><footer className="br-bag-footer"><div><span>Total do envio anterior</span><strong>{kingMoney(pending.input.total)}</strong></div><button type="button" className="button primary" disabled={sending} onClick={()=>void placeOrder()}>{sending?"Confirmando…":"Confirmar envio anterior"}<ArrowRight size={18}/></button></footer></> : lines.length ? <>
       <div ref={formArea} className="br-bag-content bb-order-content">
         {!storeOpen ? <div className="bb-order-error" role="status">A loja está fechada para novos pedidos no momento.</div> : null}
         {error ? <div className="bb-order-error" role="alert">{error}{deliveryFee === null ? <button type="button" onClick={() => setSettingsAttempt(value => value + 1)}>Tentar novamente</button> : null}</div> : null}
         {stage !== "bag" ? <button type="button" className="bb-order-back" disabled={sending} onClick={() => { setError(""); setStage(stage === "review" ? "checkout" : "bag"); }}><ArrowLeft size={16}/>{stage === "review" ? "Editar dados" : "Voltar à sacola"}</button> : null}
         {stage === "bag" ? <><ul className="br-bag-lines">{lines.map(({ product, quantity, total: lineTotal }) => <li key={product.id}>
-          <div className="br-bag-photo"><Image src={product.image} width={1254} height={1254} sizes="110px" alt={product.name}/></div>
+          <div className="br-bag-photo"><KingProductImage product={product} width={1254} height={1254} sizes="110px" alt={product.name}/></div>
           <div className="br-bag-line-copy"><h3>{product.name}</h3><span>{kingMoney(product.price)} por unidade</span><strong>{kingMoney(lineTotal)}</strong><div className="br-quantity" role="group" aria-label={`Quantidade de ${product.name} no pedido`}><button type="button" aria-label={`Diminuir ${product.name} no pedido`} onClick={() => onChange(product.id, -1)}><Minus size={15}/></button><output>{quantity}</output><button type="button" aria-label={`Aumentar ${product.name} no pedido`} disabled={quantity >= kingProductLimit(product) || !storeOpen} onClick={() => onChange(product.id, 1)}><Plus size={15}/></button></div></div>
           <button type="button" className="br-remove" aria-label={`Retirar ${product.name} do pedido`} onClick={() => onRemove(product.id)}><Trash2 size={17}/></button>
-        </li>)}</ul><label className="br-notes" htmlFor="br-order-notes">Observação do pedido (opcional)<textarea id="br-order-notes" maxLength={500} rows={3} value={notes} placeholder="Algum detalhe para a loja?" onChange={event => onNotes(event.target.value)}/></label>
+        </li>)}</ul>{suggestions.length>0&&<section className="king-bag-suggestions"><h3>Que tal acompanhar?</h3><p>Escolhas da King para completar seu pedido.</p>{suggestions.filter(product=>kingProductLimit(product)>(lines.find(line=>line.product.id===product.id)?.quantity??0)).map(product=><div key={product.id}><span><b>{product.name}</b><small>{kingMoney(product.price)}</small></span><button type="button" className="br-add" disabled={!storeOpen} onClick={()=>onChange(product.id,1)} aria-label={`Adicionar ${product.name} como acompanhamento`}>Adicionar <Plus size={16}/></button></div>)}</section>}<label className="br-notes" htmlFor="br-order-notes">Observação do pedido (opcional)<textarea id="br-order-notes" maxLength={500} rows={3} value={notes} placeholder="Algum detalhe para a loja?" onChange={event => onNotes(event.target.value)}/></label>
           <button type="button" className="br-continue-shopping" onClick={onClose}>Escolher mais itens <ArrowRight size={16}/></button></> : stage === "checkout" ? <KingCheckoutForm checkout={checkout} onChange={updateCheckout} errors={errors} total={total} onSubmit={reviewOrder}/> : <>
           <section className="bb-review-card"><div className="bb-review-heading"><h3>Itens da sacola</h3><button type="button" disabled={sending} onClick={() => setStage("bag")}>Editar itens</button></div><ul className="bb-review-items">{lines.map(line => <li key={line.product.id}><span>{line.quantity}× {line.product.name}</span><strong>{kingMoney(line.total)}</strong></li>)}</ul>{notes.trim() ? <p>Observação: {notes.trim()}</p> : null}</section>
           <section className="bb-review-card"><h3>{checkout.name}</h3><p>{checkout.phone}</p><p>{checkout.street}, {checkout.number} · {checkout.neighborhood}<br/>{checkout.city}{checkout.complement ? ` · ${checkout.complement}` : ""}</p><p><b>Referência:</b> {checkout.reference}</p></section>

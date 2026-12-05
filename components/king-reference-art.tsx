@@ -2,12 +2,12 @@
 import {useId} from 'react';
 import {KingVaporVideo} from './king-vapor-video';
 
-export const kingHeroPhoto='/king-burguer/hero-royal/burger-crown-integrated-v2.webp';
-export const kingHeroForeground='/king-burguer/hero-royal/burger-crown-foreground-matte-v1.webp';
+export const kingHeroPhoto='/king-burguer/hero-royal/burger-crown-juicy-v4-2x.webp';
+export const kingHeroForeground='/king-burguer/hero-royal/burger-crown-juicy-matte-v4-2x.webp';
 
 export function KingReferenceArt({foodOnly=false}:{foodOnly?:boolean}){
  const id=useId().replace(/[^a-zA-Z0-9]/g,'');
- return <div className={`ka-art-shell${foodOnly?' ka-art-shell--food':''}`} data-motion="selected-video" data-photo="integrated-crown-v2">
+ return <div className={`ka-art-shell${foodOnly?' ka-art-shell--food':''}`} data-motion="selected-video" data-photo="juicy-photo-v4-2x">
   <svg className="ka-art" viewBox={foodOnly?'480 0 710 860':'0 0 1672 941'} fill="none" aria-hidden="true">
    {foodOnly&&<defs>
     <linearGradient id={`${id}scene-fade`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="860">
