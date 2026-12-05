@@ -1,4 +1,5 @@
 import type { KingProduct } from "./king-cart.ts";
+import { isKingDeliveryProduct } from './king-delivery.ts';
 
 export const paymentLabels = { credit: "Crédito", debit: "Débito", pix: "Pix", cash: "Dinheiro" } as const;
 export type PaymentMethod = keyof typeof paymentLabels;
@@ -69,6 +70,7 @@ export function prepareKingOrder(input: unknown, products: readonly KingProduct[
   const items = entries.map(([id, quantity]) => {
     const product = products.find(item => item.id === id);
     if (!product || typeof quantity !== "number" || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99) throw new KingOrderError("Confira os itens e quantidades da sacola.");
+    if (!isKingDeliveryProduct(product)) throw new KingOrderError(`${product.name} não está disponível no delivery.`, 409);
     if(product.priceOnRequest||!Number.isSafeInteger(product.price)||product.price<=0)throw new KingOrderError(`${product.name}: consulte o valor com a loja antes de pedir.`,409);
     return { id, name: product.name, quantity, unitPrice: product.price, total: product.price * quantity };
   });

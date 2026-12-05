@@ -9,6 +9,7 @@ import { KingProductDetails } from "./king-product-details";
 import { KingBag } from "./king-bag";
 import { kingCartLines, kingMoney, kingProductLimit, kingRemaining, changeKingQuantity, type KingCart, type KingProduct } from "@/domain/king-cart";
 import menu from "@/data/king-menu.json";
+import { kingDeliveryProducts } from '@/domain/king-delivery';
 import { emptyCheckout, type KingOrder } from "@/domain/king-checkout";
 import { createKingSubmission, type OrderDraft } from '@/domain/king-submission';
 import "@/app/storefront.css";
@@ -31,10 +32,10 @@ import "@/app/king-menu-balanced.css";
 const searchable = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export default function KingStorefront({ introPreview = false, introFont = "anton" }: { introPreview?: boolean; introFont?: IntroFont }) {
-  const [products,setProducts] = useState<KingProduct[]>(menu), [storeOpen,setStoreOpen] = useState(true);
+  const [products,setProducts] = useState<KingProduct[]>(() => kingDeliveryProducts(menu)), [storeOpen,setStoreOpen] = useState(true);
   const categories = ['Todos', ...new Set(products.map(p => p.category))];
   useEffect(() => { const controller = new AbortController(); let pending = false;
-    async function refresh() { if(pending)return;pending=true;try { const response=await fetch('/api/catalog',{cache:'no-store',signal:controller.signal}); if(!response.ok)return;const data=await response.json() as {products:KingProduct[];orderingEnabled:boolean}; if(!controller.signal.aborted){setProducts(data.products);setStoreOpen(data.orderingEnabled);} } catch {} finally { pending=false; } }
+    async function refresh() { if(pending)return;pending=true;try { const response=await fetch('/api/catalog',{cache:'no-store',signal:controller.signal}); if(!response.ok)return;const data=await response.json() as {products:KingProduct[];orderingEnabled:boolean}; if(!controller.signal.aborted){setProducts(kingDeliveryProducts(data.products));setStoreOpen(data.orderingEnabled);} } catch {} finally { pending=false; } }
     void refresh();const timer=setInterval(()=>void refresh(),5000);const focus=()=>void refresh();window.addEventListener('focus',focus);return()=>{controller.abort();clearInterval(timer);window.removeEventListener('focus',focus);};
   },[]);
   const [category, setCategory] = useState("Todos"), [search, setSearch] = useState("");

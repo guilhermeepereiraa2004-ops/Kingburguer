@@ -6,8 +6,14 @@ Fonte fornecida pelo usuário em04/12/2026: `cardapio king burguer - AGOSTO 2026
 
 -16 hambúrgueres e12 petiscos, com nomes, receitas e preços do PDF.
 - Todas as bebidas, por confirmação expressa do usuário. Sabores apresentados como produtos separados de mesmo preço:20 drinks e28 bebidas após a retirada de todas as doses, incluindo whisky.
--76 produtos ativos ao todo.20 têm preço “A consultar”; não recebem valor inventado e ficam fora do pedido até um preço ser definido no admin.
+-76 produtos preservados no cadastro administrativo.20 têm preço “A consultar”; não recebem valor inventado e ficam fora do pedido até um preço ser definido no admin.
 - A foto, o hambúrguer, a coroa, os componentes, o tamanho e a animação da hero permanecem preservados. Hashes anteriores em `work/real-menu-pdf/hero-baseline.json` no workspace.
+
+## Disponibilidade no delivery — atualização de05/12/2026
+
+Por pedido do usuário, os20 drinks e a Taça de Vinho ficam fora da vitrine e não podem entrar em novos pedidos, inclusive por carrinho antigo ou envio direto à API. O delivery apresenta55 itens:16 hambúrgueres,12 petiscos e27 outras bebidas.
+
+O admin preserva os76 cadastros, identificando esses21 itens como “Exclusivo do salão”. Estoque, preços, fotos e histórico não são apagados. A política compartilhada está em `domain/king-delivery.ts`; não é necessária migração de dados.
 
 ## Fotos
 

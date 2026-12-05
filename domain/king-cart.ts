@@ -1,5 +1,6 @@
 export type KingProduct = { id: string; name: string; category: string; price: number; ingredients: string; image: string; active?: boolean; stock?: number | null; lowStock?: number; maxQty?: number; extraType?: string; productName?: string; flavor?: string; size?: string; featured?: boolean; priceOnRequest?: boolean };
-export const kingProductLimit = (product: KingProduct) => product.active === false || product.priceOnRequest || product.price <= 0 ? 0 : Math.min(product.maxQty ?? 99, product.stock ?? 99);
+import { isKingDeliveryProduct } from './king-delivery.ts';
+export const kingProductLimit = (product: KingProduct) => !isKingDeliveryProduct(product) || product.active === false || product.priceOnRequest || product.price <= 0 ? 0 : Math.min(product.maxQty ?? 99, product.stock ?? 99);
 export const kingRemaining = (product:KingProduct, inCart:number) => Math.max(0,kingProductLimit(product)-inCart);
 export type KingCart = Record<string, number>;
 export type KingCartLine = { product: KingProduct; quantity: number; total: number };
