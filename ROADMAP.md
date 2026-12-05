@@ -1,13 +1,13 @@
 # Roadmap — King Burger
 
-Atualizado: 04/12/2026. Estágio: desenvolvimento local.
+Atualizado: 05/12/2026. Estágio: publicado para validação online.
 
 | Marco | Escopo | Estado |
 |---|---|---|
 | M0 | Cópia independente, regras e gate | Implementado, gate aprovado |
 | M1 | Identidade King, fotos geradas, catálogo e admin | Implementado; foto estática aprovada e hero integral com cenário contínuo e vídeo de vapor fino escolhido, aguardando revisão do usuário |
 | M2 | Catálogo oficial do PDF e fotografias ilustrativas | Implementado:76 produtos ativos, doses retiradas;20 preços a consultar |
-| M3 | Autenticação, banco e publicação | Futuro, a definir com o usuário |
+| M3 | Autenticação, banco e publicação | Implementado: Neon próprio, admin protegido e deploy Vercel verificado na conta guilhermee.p2004@gmail.com |
 
 Critérios e evidências: `docs/acceptance.json` e `docs/checklist-paridade.md`.
 
@@ -143,3 +143,6 @@ Critérios e evidências: `docs/acceptance.json` e `docs/checklist-paridade.md`.
 
 
 04/12/2026 — Acompanhamento do cliente implementado. Checkout confirmado abre automaticamente /pedido/[token]; link copiável e disponível nos detalhes do admin. Token aleatório32 bytes persistido na mesma transação e estável em reenvios idempotentes. API pública por token com allowlist de número/status/datas/itens/totais, sem dados pessoais/observações/IDs/pagamento; sem cache, noindex/no-referrer e política local/origem preservada. Poll3s após resposta, sem sobreposição; timeout10s, preserva último status em falhas, pausa em aba oculta, retoma ao voltar/reconectar e encerra em concluído/cancelado; cleanup completo. Gate43 testes/tipos/camadas/build aprovado (work/tracking-gate.log). QA isolado: pedido UI Kids2300 abriu página, admin avançou recebido/preparo/entrega/concluído e cliente acompanhou sem reload; cópia real e reabertura/reload confirmadas; cancelado/URL inválida conferidos. API confirmou idempotência, campos públicos, cache,404/403/405. PC1280, mobile390 e320 sem overflow; screenshots outputs/acompanhamento/cliente-pc.jpg e cliente-mobile.jpg; console limpo no fluxo válido. Loja principal tinha1 pedido antes do trabalho; hash intacto durante QA. Depois, adicionado somente trackingToken ao pedido anterior com backup privado e comparação estrutural (work/tracking-migration-check.json). Pedido/valores/status/estoque/fila preservados; acompanhamento principal sincronizado.76 produtos e seis hashes da hero intactos. QA encerrado, prévia5190 PID8424, pacote atualizado. Sem commit/push/deploy.
+
+
+05/12/2026 — Deploy Vercel e Neon próprios concluídos na conta guilhermee.p2004@gmail.com. Recurso Neon Free hidden-wildflower-32054710, bancos king_burguer e king_burguer_test; produção com76 produtos/zero pedidos. Escolha expressa do usuário após bloqueio de auto-review: não importar pedido antigo ou clientes locais. Estado JSONB com locks transacionais/rollback e guardas de host/database; admin Better Auth protegido em nuvem e direto somente local; notificações persistentes e fila privada. Gate45 testes/tipos/camadas/build aprovado; concorrência/idempotência/estoque/snapshot/rollback/tracking e notificações em Neon real de teste validados. UI QA compra sintética e status automático, login/logout conferidos. Publicação HTTPS READY em https://kingburguer-ebon.vercel.app; catálogo76, admin401/redirect307, origem externa403 e tracking404 conferidos; login/logout remotos reais, painel zerado, PC1280/mobile390 sem overflow, imagens/Poppins/vídeo prontos e console limpo. Nenhum pedido criado em produção; seis hashes da hero intactos. Primeiro código399d7dd, deploy dpl_7pGAMkagHmUe6PAomyqGTwdyCC5P; sincronização normal de main para deploy automático. Evidências em work/deploy-guilhermee e prints outputs/deploy. Credencial privada foraGit; local5190 preservado, QA5192 encerrado. Hobby sem upgrade pago; operação comercial precisa plano Vercel compatível. Avisos reais dependem de ativação por aparelho e ainda não foram enviados.

@@ -2,14 +2,14 @@
 
 | Prioridade | Item | Estado | Evidência |
 |---|---|---|---|
-| 1 | Login administrativo | Adiado pelo usuário | Admin solicitado sem login em desenvolvimento |
-| 2 | Cardápio e preços oficiais | Pendente | Instagram exige login no destaque; usuário aprovou demonstração |
+| 1 | Login administrativo | Implementado online; local sem login | Better Auth, APIs protegidas e login/logout HTTPS conferidos |
+| 2 | Cardápio e preços oficiais | Importado | PDF agosto2026:76 itens,20 preços a consultar aguardam confirmação |
 | 3 | Logo original em alta resolução | Pendente | Arquivo público do perfil tem 150 × 150 pixels |
-| 4 | Banco e publicação | Próxima fase | Nesta versão os dados são locais e independentes |
-| 5 | CI remoto | Futuro | Sem repositório ou hospedagem configurados; gate local disponível |
+| 4 | Banco e publicação | Implementado | Neon exclusivo e Vercel na conta confirmada, sem migrar pedidos locais |
+| 5 | CI remoto | Build Git conectado | GitHub/main gera deploy automático; gate45 testes executado localmente |
 | 6 | Novas fotos enviadas pelo admin | Fora da paridade inicial | O painel herdado seleciona fotos locais cadastradas |
 
-Atualizado: 02/12/2026.
+Atualizado: 05/12/2026.
 
 Fotografia da hero: seis faixas duplicadas removidas e contorno superior do pão corrigido após o usuário apontar emendas. Uma imagem opaca por composição; movimento atual é do burger inteiro. Não retomar sobreposições para simular ingredientes individuais.
 
@@ -155,3 +155,6 @@ Hero móvel: usuário reportou novo corte do CTA na composição anterior. A alt
 
 
 04/12/2026 — Acompanhamento do cliente implementado. Checkout confirmado abre automaticamente /pedido/[token]; link copiável e disponível nos detalhes do admin. Token aleatório32 bytes persistido na mesma transação e estável em reenvios idempotentes. API pública por token com allowlist de número/status/datas/itens/totais, sem dados pessoais/observações/IDs/pagamento; sem cache, noindex/no-referrer e política local/origem preservada. Poll3s após resposta, sem sobreposição; timeout10s, preserva último status em falhas, pausa em aba oculta, retoma ao voltar/reconectar e encerra em concluído/cancelado; cleanup completo. Gate43 testes/tipos/camadas/build aprovado (work/tracking-gate.log). QA isolado: pedido UI Kids2300 abriu página, admin avançou recebido/preparo/entrega/concluído e cliente acompanhou sem reload; cópia real e reabertura/reload confirmadas; cancelado/URL inválida conferidos. API confirmou idempotência, campos públicos, cache,404/403/405. PC1280, mobile390 e320 sem overflow; screenshots outputs/acompanhamento/cliente-pc.jpg e cliente-mobile.jpg; console limpo no fluxo válido. Loja principal tinha1 pedido antes do trabalho; hash intacto durante QA. Depois, adicionado somente trackingToken ao pedido anterior com backup privado e comparação estrutural (work/tracking-migration-check.json). Pedido/valores/status/estoque/fila preservados; acompanhamento principal sincronizado.76 produtos e seis hashes da hero intactos. QA encerrado, prévia5190 PID8424, pacote atualizado. Sem commit/push/deploy.
+
+
+05/12/2026 — Deploy Vercel e Neon próprios concluídos na conta guilhermee.p2004@gmail.com. Recurso Neon Free hidden-wildflower-32054710, bancos king_burguer e king_burguer_test; produção com76 produtos/zero pedidos. Escolha expressa do usuário após bloqueio de auto-review: não importar pedido antigo ou clientes locais. Estado JSONB com locks transacionais/rollback e guardas de host/database; admin Better Auth protegido em nuvem e direto somente local; notificações persistentes e fila privada. Gate45 testes/tipos/camadas/build aprovado; concorrência/idempotência/estoque/snapshot/rollback/tracking e notificações em Neon real de teste validados. UI QA compra sintética e status automático, login/logout conferidos. Publicação HTTPS READY em https://kingburguer-ebon.vercel.app; catálogo76, admin401/redirect307, origem externa403 e tracking404 conferidos; login/logout remotos reais, painel zerado, PC1280/mobile390 sem overflow, imagens/Poppins/vídeo prontos e console limpo. Nenhum pedido criado em produção; seis hashes da hero intactos. Primeiro código399d7dd, deploy dpl_7pGAMkagHmUe6PAomyqGTwdyCC5P; sincronização normal de main para deploy automático. Evidências em work/deploy-guilhermee e prints outputs/deploy. Credencial privada foraGit; local5190 preservado, QA5192 encerrado. Hobby sem upgrade pago; operação comercial precisa plano Vercel compatível. Avisos reais dependem de ativação por aparelho e ainda não foram enviados.
