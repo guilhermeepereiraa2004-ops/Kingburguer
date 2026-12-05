@@ -113,3 +113,8 @@ public/king-burguer/hero-royal/vapor-fino-natural.mp4 deriva da opção1 Seedanc
 ## Cardápio real —04/12/2026
 
 81 fotos ilustrativas criadas pela ferramenta integrada image_gen, uma por produto/sabor do PDF agosto2026 fornecido pelo usuário. PNGs nativos1254×1254 em public/king-burguer/produtos/*-real-v1.png. Originais anteriores preservados. Prompts completos em docs/CARDAPIO-REAL-PROMPTS.json; fonte, interpretações e limites em docs/CARDAPIO-REAL.md e data/king-menu-source.json. Não são fotografias de porções/embalagens reais da loja. Nenhuma imagem/vídeo da hero foi editada, gerada ou substituída nesta tarefa.
+
+
+## WebP sem perdas —05/12/2026
+
+90 conversões determinísticas do acervo de produtos e logo;76 fotos ativas, três cenas A King e logo/favicon passam a usar -lossless.webp. Mesmas dimensões e pixels visíveis decodificados, verificados por comparação RGBA. Cardápio159,28 para112,69MiB. Originais e assets da hero preservados. Detalhes em docs/FOTOS-WEBP.md e manifesto data/king-photo-formats.json.

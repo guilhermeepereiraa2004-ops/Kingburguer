@@ -11,3 +11,6 @@
 - Console final: zero erros ou avisos.
 
 Limites desta entrega: desenvolvimento local com arquivo por processo, sem autenticação por solicitação do usuário. Publicação, banco multi-instância, processamento financeiro e cardápio oficial não fazem parte desta versão. A fonte da logo disponível tem resolução limitada; documentada em ASSETS.md.
+
+
+05/12/2026 — Teste completo do admin solicitado pelo usuário.45 testes automatizados e86 verificações HTTP QA aprovados, mais UI dos oito módulos, arraste real, cancelamento, caixa, preços/entrega, histórico, som e navegação390/320. Checkout sintéticoR$38,00 chegou ao painel e abriu acompanhamento; todas as etapas atualizaram automaticamente. Neon real king_burguer_test com snapshot anterior restaurado; hashes produção/local e seis assets/componentes hero intactos. Produção apenas login/leitura/logout e cadastro público rejeitado; zero mutações comerciais. Sem falhas funcionais encontradas nos fluxos executados. Limites: clientes só ganham perfil após compra concluída; push real/provedor/fila em aparelho não ativado nem enviado, lógica coberta com remetente simulado. Prints outputs/admin-testes, relatório docs/TESTE-ADMIN-2026-12-05.md, evidências work/admin-full-2026-12-05. QA17776 encerrado. Sem alteração de código, commit, push ou deploy.

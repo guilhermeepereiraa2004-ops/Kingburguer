@@ -161,3 +161,9 @@ Hero móvel: usuário reportou novo corte do CTA na composição anterior. A alt
 
 
 05/12/2026 — Atualização corretiva Next16.5.0/lock removeu os alertas críticos de runtime. Restam8 alertas de inventário; ws/zod e tooling legado precisam revisão dedicada, sem downgrade forçado. Ver docs/DEPLOY-NEON.md.
+
+
+05/12/2026 — Teste completo do admin solicitado pelo usuário.45 testes automatizados e86 verificações HTTP QA aprovados, mais UI dos oito módulos, arraste real, cancelamento, caixa, preços/entrega, histórico, som e navegação390/320. Checkout sintéticoR$38,00 chegou ao painel e abriu acompanhamento; todas as etapas atualizaram automaticamente. Neon real king_burguer_test com snapshot anterior restaurado; hashes produção/local e seis assets/componentes hero intactos. Produção apenas login/leitura/logout e cadastro público rejeitado; zero mutações comerciais. Sem falhas funcionais encontradas nos fluxos executados. Limites: clientes só ganham perfil após compra concluída; push real/provedor/fila em aparelho não ativado nem enviado, lógica coberta com remetente simulado. Prints outputs/admin-testes, relatório docs/TESTE-ADMIN-2026-12-05.md, evidências work/admin-full-2026-12-05. QA17776 encerrado. Sem alteração de código, commit, push ou deploy.
+
+
+05/12/2026 — Logo lateral do admin reduzida de140 para80×80px, com margem inferior16px. Regra CSS restrita à sidebar e mais específica para não depender da ordem do tema. Gate45 testes/tipos/camadas/build aprovado em work/admin-logo-gate.log. Inspeção desktop1280×720 e1280×592, mobile390×844: logo80, menu com rolagem própria em tela baixa, sidebar oculta no celular, sem overflow horizontal ou erros no console. Print outputs/admin-logo/logo-menor.jpg; prova work/admin-logo-check.json. Prévia5190 reiniciada PID18680. Dados e marca da vitrine preservados; sem commit/push/deploy.

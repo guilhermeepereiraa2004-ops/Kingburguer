@@ -22,7 +22,7 @@ export function KingAbout() {
       </div>
       <div className="kac-scenes">
         {scenes.map(scene => <figure className="kac-scene" key={scene.id}>
-          <Image src={`/king-burguer/produtos/${scene.id}-juicy-v2.png`} alt={scene.name} width={1254} height={1254} quality={90} sizes="(max-width:760px) calc(100vw - 46px), (max-width:1440px) 30vw, 430px"/>
+          <Image src={`/king-burguer/produtos/${scene.id}-juicy-v2-lossless.webp`} alt={scene.name} width={1254} height={1254} quality={90} sizes="(max-width:760px) calc(100vw - 46px), (max-width:1440px) 30vw, 430px"/>
           <figcaption><span aria-hidden="true">{scene.number}</span><strong>{scene.title}</strong><small>{scene.caption}</small></figcaption>
         </figure>)}
       </div>

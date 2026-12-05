@@ -5,7 +5,7 @@
     "category": "Hambúrgueres",
     "price": 2000,
     "ingredients": "Pão, blend bovino de 120 g, queijo e batata frita de 100 g.",
-    "image": "/king-burguer/produtos/kids-real-v1.png"
+    "image": "/king-burguer/produtos/kids-real-v1-lossless.webp"
   },
   {
     "id": "fumaca",
@@ -13,7 +13,7 @@
     "category": "Hambúrgueres",
     "price": 2100,
     "ingredients": "Pão, blend bovino de 120 g, alface, tomate, cebola roxa, molho barbecue e cream cheese.",
-    "image": "/king-burguer/produtos/fumaca-real-v1.png"
+    "image": "/king-burguer/produtos/fumaca-real-v1-lossless.webp"
   },
   {
     "id": "supremo-kings",
@@ -21,7 +21,7 @@
     "category": "Hambúrgueres",
     "price": 2300,
     "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, salada, ovo e queijo.",
-    "image": "/king-burguer/produtos/supremo-kings-real-v1.png"
+    "image": "/king-burguer/produtos/supremo-kings-real-v1-lossless.webp"
   },
   {
     "id": "king-frango",
@@ -29,7 +29,7 @@
     "category": "Hambúrgueres",
     "price": 2500,
     "ingredients": "Pão, blend de frango empanado, molho barbecue, geleia de bacon e cheddar.",
-    "image": "/king-burguer/produtos/king-frango-real-v1.png"
+    "image": "/king-burguer/produtos/king-frango-real-v1-lossless.webp"
   },
   {
     "id": "solano",
@@ -37,7 +37,7 @@
     "category": "Hambúrgueres",
     "price": 2500,
     "ingredients": "Pão, blend bovino de 120 g, molho barbecue, ovo, tomate, farofa de bacon e cheddar cremoso.",
-    "image": "/king-burguer/produtos/solano-real-v1.png"
+    "image": "/king-burguer/produtos/solano-real-v1-lossless.webp"
   },
   {
     "id": "king-picles",
@@ -45,7 +45,7 @@
     "category": "Hambúrgueres",
     "price": 2600,
     "ingredients": "Pão, blend bovino de 120 g, molho da casa, picles e cheddar.",
-    "image": "/king-burguer/produtos/king-picles-real-v1.png"
+    "image": "/king-burguer/produtos/king-picles-real-v1-lossless.webp"
   },
   {
     "id": "da-casa",
@@ -53,7 +53,7 @@
     "category": "Hambúrgueres",
     "price": 2700,
     "ingredients": "Pão, blend bovino de 120 g, 2 anéis de cebola, cream cheese, queijo coalho, fatia de cheddar e geleia de pimenta.",
-    "image": "/king-burguer/produtos/da-casa-real-v1.png"
+    "image": "/king-burguer/produtos/da-casa-real-v1-lossless.webp"
   },
   {
     "id": "autentico",
@@ -61,7 +61,7 @@
     "category": "Hambúrgueres",
     "price": 2700,
     "ingredients": "Pão, blend bovino de 120 g, molho King, ovo, maionese, queijo, bacon e salada.",
-    "image": "/king-burguer/produtos/autentico-real-v1.png"
+    "image": "/king-burguer/produtos/autentico-real-v1-lossless.webp"
   },
   {
     "id": "magnifico",
@@ -69,7 +69,7 @@
     "category": "Hambúrgueres",
     "price": 2800,
     "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, Catupiry empanado, bacon e salada.",
-    "image": "/king-burguer/produtos/magnifico-real-v1.png"
+    "image": "/king-burguer/produtos/magnifico-real-v1-lossless.webp"
   },
   {
     "id": "king-2-0",
@@ -77,7 +77,7 @@
     "category": "Hambúrgueres",
     "price": 2800,
     "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, alho, carne seca, cebola roxa, banana e salada.",
-    "image": "/king-burguer/produtos/king-2-0-real-v1.png"
+    "image": "/king-burguer/produtos/king-2-0-real-v1-lossless.webp"
   },
   {
     "id": "king-lombinho",
@@ -85,7 +85,7 @@
     "category": "Hambúrgueres",
     "price": 2800,
     "ingredients": "Pão, blend bovino de 120 g, lombinho, cheddar cremoso, geleia de pimenta e salada.",
-    "image": "/king-burguer/produtos/king-lombinho-real-v1.png"
+    "image": "/king-burguer/produtos/king-lombinho-real-v1-lossless.webp"
   },
   {
     "id": "royal-king",
@@ -93,7 +93,7 @@
     "category": "Hambúrgueres",
     "price": 3000,
     "ingredients": "Pão, blend bovino de 120 g, molho King, maionese, cebola empanada, fatia de cheddar e queijo.",
-    "image": "/king-burguer/produtos/royal-king-real-v1.png"
+    "image": "/king-burguer/produtos/royal-king-real-v1-lossless.webp"
   },
   {
     "id": "gonzalo-king",
@@ -101,7 +101,7 @@
     "category": "Hambúrgueres",
     "price": 3200,
     "ingredients": "Pão, 2 blends bovinos de 120 g, molho barbecue, geleia de bacon, cheddar e salada.",
-    "image": "/king-burguer/produtos/gonzalo-king-real-v1.png"
+    "image": "/king-burguer/produtos/gonzalo-king-real-v1-lossless.webp"
   },
   {
     "id": "americano",
@@ -109,7 +109,7 @@
     "category": "Hambúrgueres",
     "price": 3500,
     "ingredients": "Pão, blend bovino de 120 g, molho King, Catupiry, costela desfiada, queijo, cebola roxa e salada.",
-    "image": "/king-burguer/produtos/americano-real-v1.png"
+    "image": "/king-burguer/produtos/americano-real-v1-lossless.webp"
   },
   {
     "id": "super-king",
@@ -117,7 +117,7 @@
     "category": "Hambúrgueres",
     "price": 3500,
     "ingredients": "Pão, 2 blends bovinos de 120 g, molho barbecue, bacon, 4 anéis de cebola e cheddar.",
-    "image": "/king-burguer/produtos/super-king-real-v1.png"
+    "image": "/king-burguer/produtos/super-king-real-v1-lossless.webp"
   },
   {
     "id": "turbulencia",
@@ -125,7 +125,7 @@
     "category": "Hambúrgueres",
     "price": 4000,
     "ingredients": "Pão, 3 blends bovinos de 120 g, molho King, 2 fatias de queijo, bacon duplo e salada.",
-    "image": "/king-burguer/produtos/turbulencia-real-v1.png"
+    "image": "/king-burguer/produtos/turbulencia-real-v1-lossless.webp"
   },
   {
     "id": "batata-frita",
@@ -133,7 +133,7 @@
     "category": "Petiscos",
     "price": 2200,
     "ingredients": "Batata frita.",
-    "image": "/king-burguer/produtos/batata-frita-real-v1.png"
+    "image": "/king-burguer/produtos/batata-frita-real-v1-lossless.webp"
   },
   {
     "id": "batata-cheddar-bacon",
@@ -141,7 +141,7 @@
     "category": "Petiscos",
     "price": 2800,
     "ingredients": "Batata frita, cheddar e bacon.",
-    "image": "/king-burguer/produtos/batata-cheddar-bacon-real-v1.png"
+    "image": "/king-burguer/produtos/batata-cheddar-bacon-real-v1-lossless.webp"
   },
   {
     "id": "batata-cream-cheese-linguica",
@@ -149,7 +149,7 @@
     "category": "Petiscos",
     "price": 3200,
     "ingredients": "Batata frita, cream cheese e linguiça.",
-    "image": "/king-burguer/produtos/batata-cream-cheese-linguica-real-v1.png"
+    "image": "/king-burguer/produtos/batata-cream-cheese-linguica-real-v1-lossless.webp"
   },
   {
     "id": "batata-catupiry-carne-desfiada",
@@ -157,7 +157,7 @@
     "category": "Petiscos",
     "price": 3200,
     "ingredients": "Batata frita, Catupiry e carne desfiada.",
-    "image": "/king-burguer/produtos/batata-catupiry-carne-desfiada-real-v1.png"
+    "image": "/king-burguer/produtos/batata-catupiry-carne-desfiada-real-v1-lossless.webp"
   },
   {
     "id": "batata-carne-sol",
@@ -165,7 +165,7 @@
     "category": "Petiscos",
     "price": 5500,
     "ingredients": "Batata frita com carne do sol.",
-    "image": "/king-burguer/produtos/batata-carne-sol-real-v1.png"
+    "image": "/king-burguer/produtos/batata-carne-sol-real-v1-lossless.webp"
   },
   {
     "id": "batata-file-frango",
@@ -173,7 +173,7 @@
     "category": "Petiscos",
     "price": 4500,
     "ingredients": "Batata frita com filé de frango.",
-    "image": "/king-burguer/produtos/batata-file-frango-real-v1.png"
+    "image": "/king-burguer/produtos/batata-file-frango-real-v1-lossless.webp"
   },
   {
     "id": "frango-molho",
@@ -181,7 +181,7 @@
     "category": "Petiscos",
     "price": 3000,
     "ingredients": "Frango com molho.",
-    "image": "/king-burguer/produtos/frango-molho-real-v1.png"
+    "image": "/king-burguer/produtos/frango-molho-real-v1-lossless.webp"
   },
   {
     "id": "calabresa-acebolada-batata",
@@ -189,7 +189,7 @@
     "category": "Petiscos",
     "price": 3500,
     "ingredients": "Calabresa acebolada com batata frita.",
-    "image": "/king-burguer/produtos/calabresa-acebolada-batata-real-v1.png"
+    "image": "/king-burguer/produtos/calabresa-acebolada-batata-real-v1-lossless.webp"
   },
   {
     "id": "super-porcao-king",
@@ -197,7 +197,7 @@
     "category": "Petiscos",
     "price": 7000,
     "ingredients": "Batata frita, calabresa, carne, frango e cheddar.",
-    "image": "/king-burguer/produtos/super-porcao-king-real-v1.png"
+    "image": "/king-burguer/produtos/super-porcao-king-real-v1-lossless.webp"
   },
   {
     "id": "costela-assada",
@@ -205,7 +205,7 @@
     "category": "Petiscos",
     "price": 5000,
     "ingredients": "Costela assada.",
-    "image": "/king-burguer/produtos/costela-assada-real-v1.png"
+    "image": "/king-burguer/produtos/costela-assada-real-v1-lossless.webp"
   },
   {
     "id": "picanha-chapa",
@@ -213,7 +213,7 @@
     "category": "Petiscos",
     "price": 6000,
     "ingredients": "Picanha na chapa.",
-    "image": "/king-burguer/produtos/picanha-chapa-real-v1.png"
+    "image": "/king-burguer/produtos/picanha-chapa-real-v1-lossless.webp"
   },
   {
     "id": "queijo-coalho-empanado",
@@ -221,7 +221,7 @@
     "category": "Petiscos",
     "price": 2500,
     "ingredients": "Queijo coalho empanado.",
-    "image": "/king-burguer/produtos/queijo-coalho-empanado-real-v1.png"
+    "image": "/king-burguer/produtos/queijo-coalho-empanado-real-v1-lossless.webp"
   },
   {
     "id": "caipirinha-limao",
@@ -229,7 +229,7 @@
     "category": "Drinks",
     "price": 1600,
     "ingredients": "Caipirinha de limão.",
-    "image": "/king-burguer/produtos/caipirinha-limao-real-v1.png"
+    "image": "/king-burguer/produtos/caipirinha-limao-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-kiwi",
@@ -237,7 +237,7 @@
     "category": "Drinks",
     "price": 2000,
     "ingredients": "Caipiroska de kiwi.",
-    "image": "/king-burguer/produtos/caipiroska-kiwi-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-kiwi-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-leite-kiwi",
@@ -245,7 +245,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Caipiroska de kiwi com leite condensado.",
-    "image": "/king-burguer/produtos/caipiroska-leite-kiwi-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-leite-kiwi-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-morango",
@@ -253,7 +253,7 @@
     "category": "Drinks",
     "price": 2000,
     "ingredients": "Caipiroska de morango.",
-    "image": "/king-burguer/produtos/caipiroska-morango-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-morango-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-leite-morango",
@@ -261,7 +261,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Caipiroska de morango com leite condensado.",
-    "image": "/king-burguer/produtos/caipiroska-leite-morango-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-leite-morango-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-limao",
@@ -269,7 +269,7 @@
     "category": "Drinks",
     "price": 2000,
     "ingredients": "Caipiroska de limão.",
-    "image": "/king-burguer/produtos/caipiroska-limao-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-limao-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-leite-limao",
@@ -277,7 +277,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Caipiroska de limão com leite condensado.",
-    "image": "/king-burguer/produtos/caipiroska-leite-limao-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-leite-limao-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-maracuja",
@@ -285,7 +285,7 @@
     "category": "Drinks",
     "price": 2000,
     "ingredients": "Caipiroska de maracujá.",
-    "image": "/king-burguer/produtos/caipiroska-maracuja-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-maracuja-real-v1-lossless.webp"
   },
   {
     "id": "caipiroska-leite-maracuja",
@@ -293,7 +293,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Caipiroska de maracujá com leite condensado.",
-    "image": "/king-burguer/produtos/caipiroska-leite-maracuja-real-v1.png"
+    "image": "/king-burguer/produtos/caipiroska-leite-maracuja-real-v1-lossless.webp"
   },
   {
     "id": "coquetel-limao",
@@ -301,7 +301,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Coquetel de limão.",
-    "image": "/king-burguer/produtos/coquetel-limao-real-v1.png"
+    "image": "/king-burguer/produtos/coquetel-limao-real-v1-lossless.webp"
   },
   {
     "id": "coquetel-uva",
@@ -309,7 +309,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Coquetel de uva.",
-    "image": "/king-burguer/produtos/coquetel-uva-real-v1.png"
+    "image": "/king-burguer/produtos/coquetel-uva-real-v1-lossless.webp"
   },
   {
     "id": "coquetel-morango",
@@ -317,7 +317,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Coquetel de morango.",
-    "image": "/king-burguer/produtos/coquetel-morango-real-v1.png"
+    "image": "/king-burguer/produtos/coquetel-morango-real-v1-lossless.webp"
   },
   {
     "id": "coquetel-maracuja",
@@ -325,7 +325,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Coquetel de maracujá.",
-    "image": "/king-burguer/produtos/coquetel-maracuja-real-v1.png"
+    "image": "/king-burguer/produtos/coquetel-maracuja-real-v1-lossless.webp"
   },
   {
     "id": "coquetel-frutas-vermelhas",
@@ -333,7 +333,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Coquetel de frutas vermelhas.",
-    "image": "/king-burguer/produtos/coquetel-frutas-vermelhas-real-v1.png"
+    "image": "/king-burguer/produtos/coquetel-frutas-vermelhas-real-v1-lossless.webp"
   },
   {
     "id": "mojito",
@@ -341,7 +341,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Rum, limão, água com gás e hortelã.",
-    "image": "/king-burguer/produtos/mojito-real-v1.png"
+    "image": "/king-burguer/produtos/mojito-real-v1-lossless.webp"
   },
   {
     "id": "branca-neve",
@@ -349,7 +349,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Vodka, leite de coco, leite condensado e coco ralado.",
-    "image": "/king-burguer/produtos/branca-neve-real-v1.png"
+    "image": "/king-burguer/produtos/branca-neve-real-v1-lossless.webp"
   },
   {
     "id": "margarita",
@@ -357,7 +357,7 @@
     "category": "Drinks",
     "price": 2200,
     "ingredients": "Tequila, triple sec, sumo de limão e gelo.",
-    "image": "/king-burguer/produtos/margarita-real-v1.png"
+    "image": "/king-burguer/produtos/margarita-real-v1-lossless.webp"
   },
   {
     "id": "blue-curacao",
@@ -365,7 +365,7 @@
     "category": "Drinks",
     "price": 2400,
     "ingredients": "Vodka, curaçao e gelo.",
-    "image": "/king-burguer/produtos/blue-curacao-real-v1.png"
+    "image": "/king-burguer/produtos/blue-curacao-real-v1-lossless.webp"
   },
   {
     "id": "espanhola-morango",
@@ -373,7 +373,7 @@
     "category": "Drinks",
     "price": 2500,
     "ingredients": "Vinho, morango, leite condensado e gelo.",
-    "image": "/king-burguer/produtos/espanhola-morango-real-v1.png"
+    "image": "/king-burguer/produtos/espanhola-morango-real-v1-lossless.webp"
   },
   {
     "id": "espanhola-maracuja",
@@ -381,7 +381,7 @@
     "category": "Drinks",
     "price": 2500,
     "ingredients": "Vinho, maracujá, leite condensado e gelo.",
-    "image": "/king-burguer/produtos/espanhola-maracuja-real-v1.png"
+    "image": "/king-burguer/produtos/espanhola-maracuja-real-v1-lossless.webp"
   },
   {
     "id": "taca-vinho",
@@ -389,7 +389,7 @@
     "category": "Bebidas",
     "price": 1800,
     "ingredients": "Taça de vinho.",
-    "image": "/king-burguer/produtos/taca-vinho-real-v1.png"
+    "image": "/king-burguer/produtos/taca-vinho-real-v1-lossless.webp"
   },
   {
     "id": "coca-zero-lata",
@@ -398,7 +398,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Coca-Cola Zero Lata. Valor a consultar.",
-    "image": "/king-burguer/produtos/coca-zero-lata-real-v1.png"
+    "image": "/king-burguer/produtos/coca-zero-lata-real-v1-lossless.webp"
   },
   {
     "id": "coca-lata",
@@ -407,7 +407,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Coca-Cola Lata. Valor a consultar.",
-    "image": "/king-burguer/produtos/coca-lata-real-v1.png"
+    "image": "/king-burguer/produtos/coca-lata-real-v1-lossless.webp"
   },
   {
     "id": "coca-1l",
@@ -416,7 +416,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Coca-Cola 1 L. Valor a consultar.",
-    "image": "/king-burguer/produtos/coca-1l-real-v1.png"
+    "image": "/king-burguer/produtos/coca-1l-real-v1-lossless.webp"
   },
   {
     "id": "antarctica-zero-lata",
@@ -425,7 +425,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Guaraná Antarctica Zero Lata. Valor a consultar.",
-    "image": "/king-burguer/produtos/antarctica-zero-lata-real-v1.png"
+    "image": "/king-burguer/produtos/antarctica-zero-lata-real-v1-lossless.webp"
   },
   {
     "id": "antarctica-lata",
@@ -434,7 +434,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Guaraná Antarctica Lata. Valor a consultar.",
-    "image": "/king-burguer/produtos/antarctica-lata-real-v1.png"
+    "image": "/king-burguer/produtos/antarctica-lata-real-v1-lossless.webp"
   },
   {
     "id": "antarctica-1l",
@@ -443,7 +443,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Guaraná Antarctica 1 L. Valor a consultar.",
-    "image": "/king-burguer/produtos/antarctica-1l-real-v1.png"
+    "image": "/king-burguer/produtos/antarctica-1l-real-v1-lossless.webp"
   },
   {
     "id": "amstel-600",
@@ -452,7 +452,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Amstel 600 ml. Valor a consultar.",
-    "image": "/king-burguer/produtos/amstel-600-real-v1.png"
+    "image": "/king-burguer/produtos/amstel-600-real-v1-lossless.webp"
   },
   {
     "id": "heineken-600",
@@ -461,7 +461,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Heineken 600 ml. Valor a consultar.",
-    "image": "/king-burguer/produtos/heineken-600-real-v1.png"
+    "image": "/king-burguer/produtos/heineken-600-real-v1-lossless.webp"
   },
   {
     "id": "antarctica-original-600",
@@ -470,7 +470,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Antarctica Original 600 ml. Valor a consultar.",
-    "image": "/king-burguer/produtos/antarctica-original-600-real-v1.png"
+    "image": "/king-burguer/produtos/antarctica-original-600-real-v1-lossless.webp"
   },
   {
     "id": "skol-600",
@@ -479,7 +479,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Skol 600 ml. Valor a consultar.",
-    "image": "/king-burguer/produtos/skol-600-real-v1.png"
+    "image": "/king-burguer/produtos/skol-600-real-v1-lossless.webp"
   },
   {
     "id": "budweiser-600",
@@ -488,7 +488,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Budweiser 600 ml. Valor a consultar.",
-    "image": "/king-burguer/produtos/budweiser-600-real-v1.png"
+    "image": "/king-burguer/produtos/budweiser-600-real-v1-lossless.webp"
   },
   {
     "id": "stella-600",
@@ -497,7 +497,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Stella Artois 600 ml. Valor a consultar.",
-    "image": "/king-burguer/produtos/stella-600-real-v1.png"
+    "image": "/king-burguer/produtos/stella-600-real-v1-lossless.webp"
   },
   {
     "id": "heineken-long",
@@ -506,7 +506,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Heineken Long Neck. Valor a consultar.",
-    "image": "/king-burguer/produtos/heineken-long-real-v1.png"
+    "image": "/king-burguer/produtos/heineken-long-real-v1-lossless.webp"
   },
   {
     "id": "heineken-zero",
@@ -515,7 +515,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Heineken 0 Álcool. Valor a consultar.",
-    "image": "/king-burguer/produtos/heineken-zero-real-v1.png"
+    "image": "/king-burguer/produtos/heineken-zero-real-v1-lossless.webp"
   },
   {
     "id": "corona-long",
@@ -523,7 +523,7 @@
     "category": "Bebidas",
     "price": 1000,
     "ingredients": "Cerveja Corona long neck.",
-    "image": "/king-burguer/produtos/corona-long-real-v1.png"
+    "image": "/king-burguer/produtos/corona-long-real-v1-lossless.webp"
   },
   {
     "id": "ice-51",
@@ -531,7 +531,7 @@
     "category": "Bebidas",
     "price": 1000,
     "ingredients": "Ice 51.",
-    "image": "/king-burguer/produtos/ice-51-real-v1.png"
+    "image": "/king-burguer/produtos/ice-51-real-v1-lossless.webp"
   },
   {
     "id": "red-bull",
@@ -539,7 +539,7 @@
     "category": "Bebidas",
     "price": 1500,
     "ingredients": "Energético Red Bull.",
-    "image": "/king-burguer/produtos/red-bull-real-v1.png"
+    "image": "/king-burguer/produtos/red-bull-real-v1-lossless.webp"
   },
   {
     "id": "agua-sem-gas",
@@ -547,7 +547,7 @@
     "category": "Bebidas",
     "price": 300,
     "ingredients": "Água mineral sem gás.",
-    "image": "/king-burguer/produtos/agua-sem-gas-real-v1.png"
+    "image": "/king-burguer/produtos/agua-sem-gas-real-v1-lossless.webp"
   },
   {
     "id": "agua-com-gas",
@@ -555,7 +555,7 @@
     "category": "Bebidas",
     "price": 400,
     "ingredients": "Água mineral com gás.",
-    "image": "/king-burguer/produtos/agua-com-gas-real-v1.png"
+    "image": "/king-burguer/produtos/agua-com-gas-real-v1-lossless.webp"
   },
   {
     "id": "h2o",
@@ -563,7 +563,7 @@
     "category": "Bebidas",
     "price": 600,
     "ingredients": "H2OH!.",
-    "image": "/king-burguer/produtos/h2o-real-v1.png"
+    "image": "/king-burguer/produtos/h2o-real-v1-lossless.webp"
   },
   {
     "id": "suco-caja",
@@ -572,7 +572,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Suco de cajá. Valor a consultar.",
-    "image": "/king-burguer/produtos/suco-caja-real-v1.png"
+    "image": "/king-burguer/produtos/suco-caja-real-v1-lossless.webp"
   },
   {
     "id": "suco-cacau",
@@ -581,7 +581,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Suco de cacau. Valor a consultar.",
-    "image": "/king-burguer/produtos/suco-cacau-real-v1.png"
+    "image": "/king-burguer/produtos/suco-cacau-real-v1-lossless.webp"
   },
   {
     "id": "suco-laranja-acerola",
@@ -590,7 +590,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Suco de laranja com acerola. Valor a consultar.",
-    "image": "/king-burguer/produtos/suco-laranja-acerola-real-v1.png"
+    "image": "/king-burguer/produtos/suco-laranja-acerola-real-v1-lossless.webp"
   },
   {
     "id": "suco-abacaxi-hortela",
@@ -599,7 +599,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Suco de abacaxi com hortelã. Valor a consultar.",
-    "image": "/king-burguer/produtos/suco-abacaxi-hortela-real-v1.png"
+    "image": "/king-burguer/produtos/suco-abacaxi-hortela-real-v1-lossless.webp"
   },
   {
     "id": "suco-maracuja",
@@ -608,7 +608,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Suco de maracujá. Valor a consultar.",
-    "image": "/king-burguer/produtos/suco-maracuja-real-v1.png"
+    "image": "/king-burguer/produtos/suco-maracuja-real-v1-lossless.webp"
   },
   {
     "id": "suco-morango",
@@ -617,7 +617,7 @@
     "price": 0,
     "priceOnRequest": true,
     "ingredients": "Suco de morango. Valor a consultar.",
-    "image": "/king-burguer/produtos/suco-morango-real-v1.png"
+    "image": "/king-burguer/produtos/suco-morango-real-v1-lossless.webp"
   },
   {
     "id": "schweppes",
@@ -625,6 +625,6 @@
     "category": "Bebidas",
     "price": 600,
     "ingredients": "Schweppes.",
-    "image": "/king-burguer/produtos/schweppes-real-v1.png"
+    "image": "/king-burguer/produtos/schweppes-real-v1-lossless.webp"
   }
 ]
