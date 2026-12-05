@@ -27,3 +27,12 @@ Evidências no workspace: work/deploy-guilhermee/{gate.log,neon-check.json,datab
 ## Publicação
 
 Publicado e verificado em05/12/2026: https://kingburguer-ebon.vercel.app, admin em /admin. Primeiro deploy READY dpl_7pGAMkagHmUe6PAomyqGTwdyCC5P, código399d7dd; branch principal main sincronizada para os próximos deploys automáticos. Login e logout reais conferidos na origem HTTPS; painel com zero pedidos. Catálogo76 itens, busca, Poppins, imagens e vídeo da hero carregados; PC1280×720 e mobile390×844 sem overflow e console sem erros. HTTP público/protegido/origem/tracking conferidos. Evidências adicionais: remote-http-check.json, remote-browser-check.json e final-production-audit.json no diretório privado work/deploy-guilhermee. Seis hashes da hero intactos. Notificação real ainda depende da inscrição/permissão em cada aparelho; não foi enviado aviso a dispositivo real. O plano Vercel atual é Hobby; uso comercial exige avaliar plano compatível conforme https://vercel.com/docs/plans/hobby. Nenhum upgrade pago foi contratado.
+
+
+## Correção de dependências na entrega
+
+O build revelou dependências antigas. Next e eslint-config-next atualizados de16.3.4 para16.5.0; lock atualizado sem forçar migrações de major. Atualizações compatíveis também corrigiram cross-spawn, sharp usado pelo Next e a cadeia @vercel/functions/OIDC. Gate45 testes, tipos, camadas e build repetido na versão corrigida. Não houve alteração da hero, fotos, receitas, preços ou estado operacional.
+
+Auditoria de runtime passou de17 alertas (2 críticos/7 altos) para8 (0 críticos/2 altos/6 moderados). Restam zod3 declarado mas sem importação no código da King, ws8.18 compartilhado com ferramentas Cloudflare antigas e peer opcional de functions (a King usa Pool pg), minimatch do SDK Queues e ferramentas Drizzle/esbuild. Isso é evidência de inventário, não garantia de inexistência de risco. Não foram aplicados downgrades nem trocas de major sugeridos por audit fix --force. Ferramentas de desenvolvimento legadas também exigem revisão futura antes de serem adotadas como runtime; o runtime publicado é Next16.5.0. Relatórios privados runtime-audit.json, patched-runtime-audit.json e patched-gate.log no workspace.
+
+Aviso primário considerado: https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw. Release: https://github.com/vercel/next.js/releases/tag/v16.5.0.
