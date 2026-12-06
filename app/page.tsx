@@ -1,2 +1,3 @@
 import KingStorefront from '@/components/king-storefront';
-export default function Page(){return <KingStorefront/>;}
+import {KingRoyalEntrance} from '@/components/king-royal-loader';
+export default function Page(){return <KingRoyalEntrance><KingStorefront/></KingRoyalEntrance>;}

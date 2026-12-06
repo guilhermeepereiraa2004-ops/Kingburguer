@@ -176,3 +176,18 @@ Hero móvel: usuário reportou novo corte do CTA na composição anterior. A alt
 
 
 05/12/2026 — Drinks e Taça de Vinho retirados do delivery por pedido expresso. Política compartilhada filtra a vitrine e o catálogo público e bloqueia novos pedidos com esses21 itens, inclusive carrinhos antigos/envio direto.55 produtos no delivery:16 hambúrgueres,12 petiscos e27 bebidas. Admin mantém76 cadastros e marca21 como exclusivos do salão. Sem migração de banco ou alteração de fotos, preços, estoque e histórico. Gate48 testes/tipos/camadas/build aprovado;21 POSTs locais rejeitados409 sem criar pedido; PC/celular390 conferidos, sem overflow ou erros no console;19 hashes locais/hero intactos. Publicação na conta guilhermee.p2004@gmail.com preparada. Ver docs/DELIVERY.md e work/delivery-only.
+
+
+06/12/2026 — Loader premium implementado: wordmark Poppins, coroa metálica SVG, partículas, arco de coroação sobre novo burger transparente e dissolvência para a home. Prontidão por decode de imagens/fontes e prazos de segurança; botão Entrar no site/Esc, inert/rolagem/foco restaurados, preferência reduzida e noscript. Prévia /preview/loader com replay opt-in completo. Novo asset WebP1254×1254/487856bytes por image_gen integrado, sem editar hero. Gate48 testes/tipos/camadas/build e ESLint dos novos componentes aprovados; UI PC/390×844/320×400/667×375, ausência de overflow, fluxo de saída e console conferidos.19hashes da hero/estado local intactos. Sem migração de banco, commit, push ou deploy. Ver docs/LOADER-PREMIUM.md; screenshots outputs/loader e logs work/royal-loader*. Prévia local em fase final de conferência.
+
+06/12/2026 — Abertura simplificada para nome e coroa da foto. A coroa pousa na hero montada. PC 1350×600 e celular 390×844 conferidos no navegador, com diferença de encaixe inferior a 0,02 pixel. Movimento reduzido, link do cardápio, admin e liberação da página conferidos. Gate de 48 testes, build e lint aprovados. Prévia local em /preview/loader.
+
+06/12/2026 — Coroa inicial ampliada em 20% e entrada do nome com subida de 10 px e opacidade em 560 ms. Pouso conferido em 1350×600 e 390×844, com desvio máximo de 0,03 px. Replay e movimento reduzido verificados. Gate local aprovado com 48 testes.
+
+06/12/2026 — Marca com entrada em duas palavras e reflexo nas letras. Voo em curva até o centro da coroa da hero, com inclinação e pouso em 1,48 s. Conferidos PC 1350×600, celular 390×844 e paisagem 667×375, movimento reduzido e replay. Desvio final inferior a 0,03 px. Gate local com 48 testes e lint aprovados.
+
+06/12/2026 — A entrada completa do nome leva 1,13 s. A coroa se alinha sobre o pão e desce verticalmente durante o último segundo da transição de 2,1 s. Pouso verificado em 1350×600, 390×844 e 667×375, com escala constante na descida e erro de encaixe inferior a 0,03 px. Gate local com 48 testes e lint aprovados.
+
+06/12/2026 — A coroa chega com 1,15° de inclinação no primeiro contato; o pão cede localmente sob o aro e a sombra estreita até a sombra fotografada. Últimos 420 ms dentro do pouso de 2,1 s. Inspeção dos quadros de contato em 1350×600, 390×844 e 667×375, alinhamento final inferior a 0,03 px, movimento reduzido e replay conferidos. Gate de 48 testes e lint aprovados.
+
+06/12/2026 — Abertura com luz âmbar, entrada em foco e reflexo recortado na coroa. Enquadramento recua até a escala final antes da descida. Ritmo de leitura, vapor, contato e foto final preservados. Conferidos 1350×600, 390×844, 667×375, movimento reduzido e replay. Gate de 48 testes e lint aprovados. Gravação da prévia em outputs/loader/coroacao-cinematografica.mp4.

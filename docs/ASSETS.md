@@ -118,3 +118,8 @@ public/king-burguer/hero-royal/vapor-fino-natural.mp4 deriva da opção1 Seedanc
 ## WebP sem perdas —05/12/2026
 
 90 conversões determinísticas do acervo de produtos e logo;76 fotos ativas, três cenas A King e logo/favicon passam a usar -lossless.webp. Mesmas dimensões e pixels visíveis decodificados, verificados por comparação RGBA. Cardápio159,28 para112,69MiB. Originais e assets da hero preservados. Detalhes em docs/FOTOS-WEBP.md e manifesto data/king-photo-formats.json.
+
+
+## Abertura da King Burguer
+
+A coroa em 'hero-crown.webp' usa os pixels de burger-crown-juicy-v4-2x e o alfa de burger-crown-juicy-matte-v4-2x. O recorte de cenário crown-backdrop.webp deriva de stage-clean-v2 ajustado à iluminação da foto. Ambas as camadas têm 960 × 550 px. Detalhes em docs/LOADER-PREMIUM.md.
