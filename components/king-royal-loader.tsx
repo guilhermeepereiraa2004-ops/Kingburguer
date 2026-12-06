@@ -84,6 +84,9 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       content.inert = true;
       root.style.scrollbarGutter = 'stable';
       root.style.overflow = 'hidden';
+      const sceneReady = Promise.all([kingHeroPhoto, kingCrownBackdrop].map(src => {
+        const asset = new Image(); asset.src = src; return asset.decode();
+      }));
       const opening = photo.current!.decode().then(async () => {
         if (stopped) return;
         if (reduced) {
@@ -103,10 +106,20 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
           ], 1720),
         ]);
       });
+      async function revealName() {
+        if (reduced) return;
+        // Prepare the lettering and the first hero frame while the crown's opening light runs.
+        const fontReady = document.fonts.load('800 36px Poppins', 'King Burguer').catch(() => {});
+        // A slow image request must not hold the name behind a blank screen.
+        await Promise.race([Promise.all([sceneReady, fontReady]), wait(170)]);
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        if (stopped) return;
+        title.dataset.revealing = '';
+        const words = title.querySelectorAll<HTMLElement>('.kr-word > span');
+        await Promise.all(Array.from(words).flatMap(word => word.getAnimations().map(a => a.finished)));
+      }
       const decoded = await Promise.race([
-        Promise.all([opening, ...[kingHeroPhoto, kingCrownBackdrop].map(src => {
-          const asset = new Image(); asset.src = src; return asset.decode();
-        })]).then(() => true),
+        Promise.all([opening, sceneReady, revealName()]).then(() => true),
         wait(3400).then(() => false),
       ]);
       if (stopped) return;
@@ -189,6 +202,7 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
     void run().catch(finish);
     return () => {
       stopped = true;
+      delete title.dataset.revealing;
       timers.forEach(clearTimeout);
       animations.forEach(animation => animation.cancel());
       if (flying) {
@@ -205,6 +219,7 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
   }, [done, motion]);
 
   return <div className="kr-entrance" data-phase={done ? 'done' : 'opening'} data-motion={motion}>
+    <link rel="preload" as="font" type="font/ttf" href="/fonts/poppins/poppins-800.ttf" crossOrigin="anonymous"/>
     <div ref={page} className="kr-page" data-finished={done || undefined}>{children}</div>
     {!done && <div className="kr-loader">
       <div className="kr-lens" aria-hidden="true" ref={vignette}/>
@@ -220,8 +235,8 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
           </span>
         </span>
         <span className="kr-name" ref={name}>
-          <span className="kr-word"><span>King</span></span>{' '}
-          <span className="kr-word"><span>Burguer</span></span>
+          <span className="kr-word"><span>King<span className="kr-word-light" aria-hidden="true">King</span></span></span>{' '}
+          <span className="kr-word"><span>Burguer<span className="kr-word-light" aria-hidden="true">Burguer</span></span></span>
         </span>
       </div>
       <button className="kr-skip" ref={skip} onClick={() => dismiss.current()}>Pular abertura</button>

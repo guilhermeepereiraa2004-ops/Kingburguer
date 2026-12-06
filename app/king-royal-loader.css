@@ -38,12 +38,12 @@
 }
 .kr-lockup { display: grid; justify-items: center; gap: clamp(12px, 2.25vh, 24px); }
 @keyframes kr-name-in {
-  from { opacity: 0; transform: translateY(76%) scale(1.07); filter: blur(3px); }
-  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translateY(76%) scale(1.07); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes kr-gold-reflection {
-  0% { background-position: 100% 50%; }
-  78%, 100% { background-position: 0% 50%; }
+  0%, 78%, 100% { opacity: 0; }
+  38% { opacity: .95; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .kr-entrance { --kr-name-animation: kr-name-in; --kr-shine: kr-gold-reflection; --kr-key-light: kr-key-light; }
@@ -72,17 +72,33 @@
   --delay: 170ms;
 }
 .kr-word > span {
+  position: relative;
   display: inline-block;
   transform-origin: left bottom;
   color: var(--ink);
-  background: linear-gradient(110deg, var(--ink) 34%, var(--edge) 45%, #fffbed 50%, var(--edge) 55%, var(--ink) 66%) 100% 50% / 320% 100%;
+}
+.kr-word-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(110deg, var(--ink) 12%, var(--edge) 38%, #fffbed 50%, var(--edge) 62%, var(--ink) 88%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: var(--kr-name-animation, none) 960ms cubic-bezier(.28,.56,.22,1) var(--delay) backwards,
-             var(--kr-shine, none) 1400ms ease-in-out calc(230ms + var(--delay) * 2) backwards !important;
+  pointer-events: none;
+  user-select: none;
 }
+.kr-name[data-revealing] .kr-word > span {
+  animation: var(--kr-name-animation, none) 960ms cubic-bezier(.28,.56,.22,1) var(--delay) backwards !important;
+}
+.kr-name[data-revealing] .kr-word-light {
+  animation: var(--kr-shine, none) 1400ms ease-in-out calc(230ms + var(--delay) * 2) backwards !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kr-name:not([data-revealing]) .kr-word > span { opacity: 0; }
+}
+.kr-entrance[data-motion="full"] .kr-name:not([data-revealing]) .kr-word > span { opacity: 0; }
 @media (forced-colors: active) {
-  .kr-word > span { -webkit-text-fill-color: CanvasText; }
+  .kr-word-light { display: none; }
 }
 .kr-crown-slot {
   display: block;
