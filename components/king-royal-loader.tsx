@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {kingHeroPhoto, kingCrownBackdrop} from './king-reference-art';
+import {kingHeroPhoto, kingHeroForeground, kingCrownBackdrop} from './king-reference-art';
 import '@/app/king-royal-loader.css';
 
 const crownSource = '/king-burguer/loader/hero-crown.webp';
@@ -84,7 +84,7 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       content.inert = true;
       root.style.scrollbarGutter = 'stable';
       root.style.overflow = 'hidden';
-      const sceneReady = Promise.all([kingHeroPhoto, kingCrownBackdrop].map(src => {
+      const sceneReady = Promise.all([kingHeroPhoto, kingHeroForeground, kingCrownBackdrop].map(src => {
         const asset = new Image(); asset.src = src; return asset.decode();
       }));
       const opening = photo.current!.decode().then(async () => {
@@ -108,18 +108,24 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       });
       async function revealName() {
         if (reduced) return;
-        // Prepare the lettering and the first hero frame while the crown's opening light runs.
         const fontReady = document.fonts.load('800 36px Poppins', 'King Burguer').catch(() => {});
-        // A slow image request must not hold the name behind a blank screen.
-        await Promise.race([Promise.all([sceneReady, fontReady]), wait(170)]);
+        await Promise.race([fontReady, wait(170)]);
         await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
         if (stopped) return;
         title.dataset.revealing = '';
         const words = title.querySelectorAll<HTMLElement>('.kr-word > span');
         await Promise.all(Array.from(words).flatMap(word => word.getAnimations().map(a => a.finished)));
       }
+      async function prepareHero() {
+        await revealName();
+        if (stopped) return;
+        // Use the existing hold after the words to paint the hero beneath the opaque curtain.
+        content.dataset.sceneVisible = '';
+        await sceneReady;
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      }
       const decoded = await Promise.race([
-        Promise.all([opening, sceneReady, revealName()]).then(() => true),
+        Promise.all([opening, prepareHero(), sceneReady]).then(() => true),
         wait(3400).then(() => false),
       ]);
       if (stopped) return;
@@ -212,6 +218,7 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       window.removeEventListener('resize', resized);
       preference.removeEventListener('change', finish);
       content.removeAttribute('data-coronating');
+      delete content.dataset.sceneVisible;
       content.inert = false;
       root.style.scrollbarGutter = previousGutter;
       root.style.overflow = previousOverflow;

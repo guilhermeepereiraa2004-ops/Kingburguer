@@ -74,6 +74,7 @@
 .kr-word > span {
   position: relative;
   display: inline-block;
+  will-change: transform, opacity;
   transform-origin: left bottom;
   color: var(--ink);
 }
@@ -81,6 +82,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
+  will-change: opacity;
   background: linear-gradient(110deg, var(--ink) 12%, var(--edge) 38%, #fffbed 50%, var(--edge) 62%, var(--ink) 88%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -132,6 +134,11 @@
 .kr-page[data-coronating]:not([data-finished]) .ka-crown-backdrop { visibility: visible; }
 .kr-entrance:not([data-phase="done"]) + .kr-preview-controls { visibility: hidden; }
 html:has(.kr-loader) { background: #100c09; }
+/* Keep the layout measurable for anchors and crown alignment while the curtain is opaque. */
+@media (scripting: enabled) {
+  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .ka-hero { visibility: hidden; }
+  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .ka-vapor-layer { display: none; }
+}
 .kr-preview-controls{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:20px;max-width:calc(100% - 24px);padding:12px 18px;border:1px solid #c79f4e59;border-radius:12px;background:#110e08f5;color:#f8e9c5;box-shadow:0 10px 40px #0005;font-family:Poppins,sans-serif}
 .kr-preview-controls>span{font-size:8px;letter-spacing:.13em;color:#bba777;white-space:nowrap}.kr-preview-controls>button{font-size:11px;font-weight:600;color:#f2c569;white-space:nowrap;display:flex;gap:14px;align-items:center}.kr-preview-controls>button>span{font-size:21px}.kr-preview-controls>a{font-size:10px;white-space:nowrap;color:#e5d7b9}@media(max-width:600px){.kr-preview-controls{flex-wrap:wrap;justify-content:center;gap:5px 16px;padding:10px 14px}.kr-preview-controls>span{width:100%;text-align:center;font-size:7px}.kr-preview-controls>button{font-size:10px}}
 .kr-page[data-coronating]:not([data-finished]) .ka-burger-foreground { clip-path: var(--ka-bun-shape); }
