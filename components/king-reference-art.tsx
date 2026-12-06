@@ -3,15 +3,26 @@ import {useId} from 'react';
 import {KingVaporVideo} from './king-vapor-video';
 
 export const kingHeroPhoto='/king-burguer/hero-royal/burger-crown-juicy-v4-2x.webp';
+export const kingHeroSources=[
+ '/king-burguer/hero-royal/burger-crown-v5-1672.webp 1672w',
+ '/king-burguer/hero-royal/burger-crown-v5-2400.webp 2400w',
+ kingHeroPhoto+' 3344w',
+].join(', ');
+export const kingHeroSizes='(max-width: 760px) and (orientation: portrait) and (min-height: 431px) 236vw, min(100vw, 178vh)';
 export const kingSceneLayers='/king-burguer/hero-royal/layers-v1';
 export const kingBunContact=kingSceneLayers+'/bun-contact.webp';
 
 export const kingCrownBackdrop=kingSceneLayers+'/crown-backdrop.webp';
 const bunRim='M633.3 304.2C674 274.2 729.3 258.2 806 258.8C883.3 258.2 987.3 276.8 1033.3 331.5';
 
-export function KingReferenceArt({foodOnly=false,photoId}:{foodOnly?:boolean;photoId:string}){
+export function KingReferenceArt({foodOnly=false}:{foodOnly?:boolean}){
  const id=useId().replace(/[^a-zA-Z0-9]/g,'');
  return <div className={`ka-art-shell${foodOnly?' ka-art-shell--food':''}`} data-motion="selected-video" data-photo="juicy-photo-v4-2x">
+  <div className="ka-photo-plane" aria-hidden="true"><div className="ka-photo-fit">
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img className="ka-photo-source" src={kingHeroPhoto} srcSet={kingHeroSources} sizes={kingHeroSizes}
+    width="1672" height="941" alt="" decoding="async" fetchPriority="high"/>
+  </div></div>
   <svg className="ka-art" viewBox={foodOnly?'480 0 710 860':'0 0 1672 941'} fill="none" aria-hidden="true">
    {foodOnly&&<defs>
     <linearGradient id={`${id}scene-fade`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="860">
@@ -22,7 +33,6 @@ export function KingReferenceArt({foodOnly=false,photoId}:{foodOnly?:boolean;pho
      <rect width="1672" height="941" fill={`url(#${id}scene-fade)`}/>
     </mask>
    </defs>}
-   <use href={`#${photoId}`} mask={foodOnly?`url(#${id}scene-mask)`:undefined}/>
    <g mask={foodOnly?`url(#${id}scene-mask)`:undefined}>
     <image className="ka-crown-backdrop" href={kingCrownBackdrop} x="600" y="67.5" width="480" height="275" aria-hidden="true"/>
    </g>

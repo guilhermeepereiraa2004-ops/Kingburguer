@@ -16,6 +16,18 @@
 @media(min-aspect-ratio:1672/941){.kg-site--exact .ka-desktop{mask-image:linear-gradient(to right,transparent,#000 .7%,#000 99.3%,transparent)}}
 .kg-site--exact .ka-desktop{position:absolute;inset:auto;left:50%;top:50%;width:min(100%,calc(var(--ka-screen-height) * 1672 / 941));height:auto;aspect-ratio:1672/941;transform:translate(-50%,-50%);container-type:inline-size}.kg-site--exact .ka-mobile{display:none;position:absolute;inset:0}
 .kg-site--exact .ka-art-shell{position:relative;width:100%;height:100%;isolation:isolate}.kg-site--exact .ka-art{display:block;width:100%;height:100%;overflow:visible}
+.ka-photo-plane { position:absolute; inset:0; z-index:-1; container-type:size; pointer-events:none; }
+.ka-photo-fit,.ka-photo-source { position:absolute; inset:0; width:100%; height:100%; }
+.ka-photo-source { max-width:none; display:block; }
+/* Match the portrait art's 480 0 710 860 viewBox, including its vertical fade. */
+.ka-art-shell--food .ka-photo-fit {
+  inset:auto; left:50%; top:50%; width:min(100cqw, calc(100cqh * 710 / 860));
+  height:auto; aspect-ratio:710/860; transform:translate(-50%,-50%);
+}
+.ka-art-shell--food .ka-photo-source {
+  left:calc(-100% * 480 / 710); width:calc(100% * 1672 / 710); height:calc(100% * 941 / 860);
+  mask-image:linear-gradient(transparent, #000 7.31%, #000 82.25%, transparent 91.39%);
+}
 .kg-site--exact .ka-smoke-canvas{display:block;width:100%;height:100%;opacity:0;pointer-events:none}
 .kg-site--exact .ka-smoke-canvas[data-ready=true]{opacity:1}
 .kg-site--exact .ka-vapor-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;container-type:size;mix-blend-mode:screen;opacity:0}

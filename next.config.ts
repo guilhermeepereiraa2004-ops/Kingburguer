@@ -7,6 +7,7 @@ const config:NextConfig={
     return [
       '/fonts/poppins/king-loader-v1.woff2',
       '/king-burguer/hero-royal/burger-crown-juicy-v4-2x.webp',
+      '/king-burguer/hero-royal/burger-crown-v5-:width(1672|2400).webp',
       '/king-burguer/hero-royal/layers-v1/:path*',
     ].map(source => ({
       source,

@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {kingHeroPhoto, kingBunContact, kingCrownBackdrop} from './king-reference-art';
+import {kingBunContact, kingCrownBackdrop} from './king-reference-art';
 import {KingEntranceReady} from './king-entrance-ready';
 import '@/app/king-royal-loader.css';
 
@@ -93,17 +93,23 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       content.inert = true;
       root.style.scrollbarGutter = 'stable';
       root.style.overflow = 'hidden';
-      // Keep the document height for scroll restoration, but do not lay out the
-      // covered menu every time a photo or a late storefront font arrives.
-      if (!reduced) {
-        content.style.setProperty('--kr-page-height', `${content.offsetHeight}px`);
+      // Only the offscreen menu can skip layout. The hero must already have its
+      // final geometry and paint layers when the name starts moving.
+      const menu = content.querySelector<HTMLElement>('.kg-menu');
+      if (!reduced && menu) {
+        content.style.setProperty('--kr-menu-height', `${menu.offsetHeight}px`);
         content.dataset.brandOnly = '';
       }
-      const sceneReady = Promise.all([kingHeroPhoto, kingBunContact, kingCrownBackdrop].map(src => {
+      const heroPhoto = Array.from(content.querySelectorAll<HTMLImageElement>('.ka-photo-source'))
+        .find(image => image.getClientRects().length);
+      const contactImages = [kingBunContact, kingCrownBackdrop].map(src => {
         const asset = new Image(); asset.src = src; return asset.decode();
-      }));
-      const opening = photo.current!.decode().then(async () => {
-        if (stopped) return;
+      });
+      const assetsReady = Promise.all([
+        heroPhoto?.decode(), ...contactImages, photo.current!.decode(),
+        reduced ? undefined : document.fonts.load('800 36px "King Loader"', 'KING BURGUER').catch(() => {}),
+      ]);
+      async function revealCrown() {
         if (reduced) {
           metal.style.opacity = '1';
           await wait(160);
@@ -120,11 +126,9 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
             {opacity: 0, transform: 'translateX(0)'},
           ], 1720),
         ]);
-      });
+      }
       async function revealName() {
         if (reduced) return;
-        const fontReady = document.fonts.load('800 36px "King Loader"', 'KING BURGUER').catch(() => {});
-        await fontReady;
         // Let queued hydration work finish within the crown's existing opening light.
         if (window.requestIdleCallback) {
           await new Promise<void>(resolve => window.requestIdleCallback(() => resolve(), {timeout: 150}));
@@ -158,20 +162,15 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
         content.dataset.landingReady = '';
         return {path, scene, origin};
       }
-      async function prepareHero() {
-        await revealName();
-        if (stopped) return null;
-        delete content.dataset.brandOnly;
-        const flight = reduced ? null : stageFlight();
-        content.dataset.sceneVisible = '';
-        await sceneReady;
-        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-        return flight;
-      }
-      const ready = await Promise.race([Promise.all([opening, prepareHero(), sceneReady]), wait(8000).then(() => null)]);
+      const flight = reduced ? null : stageFlight();
+      content.dataset.sceneVisible = '';
+      // The timeout covers loading only. A late photo must not cut off the name
+      // or the flight once playback has started.
+      const ready = await Promise.race([assetsReady.then(() => true), wait(8000).then(() => false)]);
       if (stopped) return;
       if (!ready) {finish(); return;}
-      const flight = ready[1];
+      await Promise.all([revealCrown(), revealName()]);
+      if (stopped) return;
       if (!flight) {
         await play(veil.parentElement!, [{opacity: 1}, {opacity: 0}], 180);
         finish(); return;
@@ -246,7 +245,7 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       delete content.dataset.sceneVisible;
       delete content.dataset.landingReady;
       delete content.dataset.brandOnly;
-      content.style.removeProperty('--kr-page-height');
+      content.style.removeProperty('--kr-menu-height');
       content.inert = false;
       root.style.scrollbarGutter = previousGutter;
       root.style.overflow = previousOverflow;
