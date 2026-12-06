@@ -43,8 +43,9 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
       try {
         const response = await fetch('/api/catalog', {cache:'no-store', signal:controller.signal});
         if (!response.ok) return;
-        const data = await response.json() as {products:KingProduct[]; orderingEnabled:boolean};
         await entranceReady;
+        if (controller.signal.aborted) return;
+        const data = await response.json() as {products:KingProduct[]; orderingEnabled:boolean};
         if (!controller.signal.aborted) {
           startTransition(() => {
             setProducts(kingDeliveryProducts(data.products));

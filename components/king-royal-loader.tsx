@@ -6,6 +6,7 @@ import {KingEntranceReady} from './king-entrance-ready';
 import '@/app/king-royal-loader.css';
 
 const crownSource = '/king-burguer/loader/hero-crown.webp';
+const revealDuration = 1720;
 const landingDuration = 2100;
 const firstContact = .8;
 const settleEase = 'cubic-bezier(.18,.65,.32,1)';
@@ -27,10 +28,8 @@ function crownFlight(start: DOMRect, target: DOMRect): Keyframe[] {
   ];
 }
 
-export function KingRoyalEntrance({children, motion = 'system'}: {children: ReactNode; motion?: 'system' | 'full'}) {
+export function KingRoyalEntrance({children}: {children: ReactNode}) {
   const [done, setDone] = useState(false);
-  const [optedIntoFlight, setOptedIntoFlight] = useState(false);
-  const motionMode = optedIntoFlight ? 'full' : motion;
   const [entrance] = useState(() => {
     let release!: () => void;
     const ready = new Promise<void>(resolve => { release = resolve; });
@@ -43,24 +42,26 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
   const crown = useRef<HTMLSpanElement>(null);
   const photo = useRef<HTMLImageElement>(null);
   const reflection = useRef<HTMLSpanElement>(null);
-  const skip = useRef<HTMLButtonElement>(null);
-  const dismiss = useRef<() => void>(() => {});
+  const returnScroll = useRef(0);
 
   useEffect(() => {
-    if (done) return;
+    if (done) {
+      // Resolve deep links after the catalog has its final layout.
+      const anchor = document.getElementById(location.hash.slice(1));
+      if (anchor) anchor.scrollIntoView({behavior: 'instant'});
+      else if (returnScroll.current) window.scrollTo({top: returnScroll.current, behavior: 'instant'});
+      return;
+    }
     const content = page.current!;
     const veil = curtain.current!;
     const title = name.current!;
     const metal = crown.current!;
     const light = reflection.current!;
-    const skipButton = skip.current!;
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     const previousGutter = root.style.scrollbarGutter;
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const reduced = motionMode === 'system' && preference.matches;
-    const animations: Animation[] = [];
-    let skipTimer: number | undefined;
+    const cues: {animation: Animation; offset: number}[] = [];
+    returnScroll.current = window.scrollY;
     let stopped = false;
     let camera: HTMLElement | null = null;
     let restage: (() => void) | undefined;
@@ -70,20 +71,12 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
     function finish() {
       if (stopped) return;
       stopped = true;
-      const returnFocus = document.activeElement === skipButton;
       content.dataset.sceneVisible = '';
       content.inert = false;
       root.style.overflow = previousOverflow;
       root.style.scrollbarGutter = previousGutter;
       setDone(true);
       entrance.release();
-      if (returnFocus) content.querySelector<HTMLElement>('.kg-brand')?.focus({preventScroll: true});
-    }
-
-    function play(node: Element, frames: Keyframe[], duration: number, easing = 'ease-in-out') {
-      const animation = node.animate(frames, {duration, easing, fill: 'forwards'});
-      animations.push(animation);
-      return animation.finished;
     }
 
     function resized() {
@@ -93,13 +86,12 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
         if (!stopped) restage?.();
       });
     }
-    function onKey(event: KeyboardEvent) { if (event.key === 'Escape') finish(); }
 
     async function run() {
-      if ((location.hash && location.hash !== '#inicio') || window.scrollY > 5) {finish(); return;}
       content.inert = true;
       root.style.scrollbarGutter = 'stable';
       root.style.overflow = 'hidden';
+      if (window.scrollY) window.scrollTo({top: 0, behavior: 'instant'});
       async function decodeHero() {
         const visible = () => Array.from(content.querySelectorAll<HTMLImageElement>('.ka-photo-source'))
           .find(image => image.getClientRects().length);
@@ -118,23 +110,6 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
         const asset = new Image(); asset.src = src; return asset.decode();
       });
       const assetsReady = Promise.all([decodeHero(), ...contactImages, photo.current!.decode()]);
-      async function revealCrown() {
-        if (reduced) {
-          await play(metal, [{opacity: 0}, {offset:.4, opacity:1}, {opacity:1}], 1720);
-          return;
-        }
-        await Promise.all([
-          play(metal, [
-            {opacity: 0, translate: '0 -6px'},
-            {opacity: 1, translate: '0 0'},
-          ], 920, 'ease-in-out'),
-          play(light, [
-            {opacity: 0, transform: 'translateX(-66.6667%)'},
-            {offset: .32, opacity: .85},
-            {opacity: 0, transform: 'translateX(0)'},
-          ], 1720),
-        ]);
-      }
       function stageFlight() {
         // During a resize the camera may already be zoomed. Read the landing
         // point at its resting scale, then restore the zoom before painting.
@@ -161,13 +136,13 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
         content.dataset.landingReady = '';
         return {path, scene};
       }
-      let flight = reduced ? null : stageFlight();
+      let flight = stageFlight();
       if (flight) restage = () => {
         const next = stageFlight();
         if (!next) return;
         (trajectory?.effect as KeyframeEffect | undefined)?.setKeyframes(next.path);
         if (flight?.scene !== next.scene) {
-          for (const animation of animations) {
+          for (const {animation} of cues) {
             const effect = animation.effect as KeyframeEffect;
             for (const layer of ['ka-bun-contact', 'ka-rim-shadow']) {
               if (effect.target?.classList.contains(layer)) effect.target = next.scene?.querySelector('.'+layer) ?? null;
@@ -177,91 +152,88 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
         flight = next;
       };
       content.dataset.sceneVisible = '';
-      // A slow download should offer a way through, not silently skip the flight.
-      skipTimer = window.setTimeout(() => skipButton.setAttribute('data-show', ''), 8000);
       await assetsReady;
       if (stopped) return;
-      clearTimeout(skipTimer);
-      skipButton.removeAttribute('data-show');
-      title.dataset.lit = '';
-      await revealCrown();
-      if (stopped) return;
-      if (!flight) {
-        // Respect reduced motion with a dissolve into the photographed crown.
-        // Keep the full landing beat, including time to see the seated crown.
-        await play(veil.parentElement!, [{opacity: 1}, {offset:.8, opacity:0}, {opacity: 0}], landingDuration);
-        finish(); return;
+      if (!flight) { finish(); return; }
+      // Build the whole sequence before the reveal. All layers share a native
+      // clock, so the moving crown never waits for a JS handoff at takeoff.
+      function cue(node: Element, frames: Keyframe[], duration: number, easing = 'ease-in-out', offset = revealDuration) {
+        const effect = new KeyframeEffect(node, frames, {duration, easing, fill: 'forwards'});
+        const animation = new Animation(effect, document.timeline);
+        cues.push({animation, offset});
+        return animation;
       }
-      content.setAttribute('data-coronating', '');
+      cue(metal, [{opacity: 0, translate: '0 -6px'}, {opacity: 1, translate: '0 0'}], 920, 'ease-in-out', 0);
+      const reveal = cue(light, [
+        {opacity: 0, transform: 'translateX(-66.6667%)'},
+        {offset: .32, opacity: .85},
+        {opacity: 0, transform: 'translateX(0)'},
+      ], revealDuration, 'ease-in-out', 0);
       const lens = vignette.current!;
       const {path, scene} = flight;
       const bread = scene?.querySelector('.ka-bun-contact');
       const shadow = scene?.querySelector('.ka-rim-shadow');
-      const contactEffects: Promise<Animation>[] = [];
       if (camera) {
         // Return to the measured frame before the crown starts its final descent.
-        contactEffects.push(play(camera, [
+        cue(camera, [
           {scale: '1.105'},
           {scale: '1'},
-        ], landingDuration * .5, 'cubic-bezier(.26,.25,.23,1)'));
+        ], landingDuration * .5, 'cubic-bezier(.26,.25,.23,1)');
       }
       if (bread && shadow) {
-        contactEffects.push(
-          play(bread, [
-            {transform: 'scaleY(1.04)'},
-            {offset: firstContact, transform: 'scaleY(1.04)', easing: settleEase},
-            {transform: 'scaleY(1)'},
-          ], landingDuration, 'linear'),
-          play(shadow, [
-            {opacity: 0, strokeWidth: '25px', transform: 'translateY(9px)'},
-            {offset: .5, opacity: .12, strokeWidth: '22px', transform: 'translateY(8px)'},
-            {offset: firstContact, opacity: .43, strokeWidth: '12px', transform: 'translateY(3px)'},
-            // The original food photo already contains the final contact shadow.
-            {opacity: 0, strokeWidth: '6px', transform: 'translateY(0px)'},
-          ], landingDuration, 'linear'),
-        );
+        cue(bread, [
+          {transform: 'scaleY(1.04)'},
+          {offset: firstContact, transform: 'scaleY(1.04)', easing: settleEase},
+          {transform: 'scaleY(1)'},
+        ], landingDuration, 'linear');
+        cue(shadow, [
+          {opacity: 0, strokeWidth: '22px', transform: 'translateY(8px)'},
+          {offset: .2, opacity: 0, strokeWidth: '22px', transform: 'translateY(8px)'},
+          {offset: .5, opacity: .12, strokeWidth: '22px', transform: 'translateY(8px)'},
+          {offset: firstContact, opacity: .43, strokeWidth: '12px', transform: 'translateY(3px)'},
+          // The original food photo already contains the final contact shadow.
+          {opacity: 0, strokeWidth: '6px', transform: 'translateY(0px)'},
+        ], landingDuration, 'linear');
       }
-      trajectory = metal.animate(path, {duration: landingDuration, easing: 'linear', fill: 'forwards'});
-      animations.push(trajectory);
-      await Promise.all([
-        play(title, [{opacity: 1}, {opacity: 0, transform: 'translateY(4px) scale(1.045)'}], 550),
-        play(veil, [{opacity: 1}, {opacity: 1, offset: .13, easing: 'ease-in-out'}, {opacity: 0}], 980, 'linear'),
-        play(lens, [{opacity: 1}, {offset: .45, opacity: .9}, {opacity: 0}], landingDuration * firstContact),
-        trajectory.finished,
-        play(photo.current!.parentElement!, [
-          {transform: 'rotateY(0)'},
-          {offset: .38, transform: 'rotateY(-13deg)'},
-          {transform: 'rotateY(0)'},
-        ], landingDuration * .56),
-        play(light, [
-          {transform: 'translateX(-66.6667%)', opacity: 0},
-          {offset: .38, opacity: .85},
-          {transform: 'translateX(0)', opacity: 0},
-        ], landingDuration * .64),
-        ...contactEffects,
-      ]);
+      trajectory = cue(metal, path, landingDuration, 'linear');
+      cue(title, [{opacity: 1}, {opacity: 0, transform: 'translateY(4px) scale(1.045)'}], 550);
+      cue(veil, [{opacity: 1}, {opacity: 1, offset: .13, easing: 'ease-in-out'}, {opacity: 0}], 980, 'linear');
+      cue(lens, [{opacity: 1}, {offset: .45, opacity: .9}, {opacity: 0}], landingDuration * firstContact);
+      cue(photo.current!.parentElement!, [
+        {transform: 'rotateY(0)'},
+        {offset: .38, transform: 'rotateY(-13deg)'},
+        {transform: 'rotateY(0)'},
+      ], landingDuration * .56);
+      cue(light, [
+        {transform: 'translateX(-66.6667%)', opacity: 0},
+        {offset: .38, opacity: .85},
+        {transform: 'translateX(0)', opacity: 0},
+      ], landingDuration * .64);
+
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      if (stopped) return;
+      title.dataset.lit = '';
+      const start = Number(document.timeline.currentTime);
+      for (const {animation, offset} of cues) animation.startTime = start + offset;
+      await reveal.finished;
+      if (stopped) return;
+      content.dataset.coronating = '';
+      await trajectory.finished;
       finish();
     }
 
-    dismiss.current = finish;
-    window.addEventListener('keydown', onKey);
     window.addEventListener('resize', resized);
-    if (motionMode === 'system') preference.addEventListener('change', finish);
     void run().catch(finish);
     return () => {
       stopped = true;
       cancelAnimationFrame(resizeFrame);
       delete title.dataset.lit;
-      skipButton.removeAttribute('data-show');
-      clearTimeout(skipTimer);
-      animations.forEach(animation => animation.cancel());
+      cues.forEach(({animation}) => animation.cancel());
       if (camera) {
         for (const property of ['position', 'left', 'top', 'width', 'transform']) metal.style.removeProperty(property);
         camera?.style.removeProperty('--kr-camera-origin');
       }
-      window.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', resized);
-      preference.removeEventListener('change', finish);
       content.removeAttribute('data-coronating');
       delete content.dataset.sceneVisible;
       delete content.dataset.landingReady;
@@ -269,9 +241,9 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
       root.style.scrollbarGutter = previousGutter;
       root.style.overflow = previousOverflow;
     };
-  }, [done, motionMode, entrance]);
+  }, [done, entrance]);
 
-  return <div className="kr-entrance" data-phase={done ? 'done' : 'opening'} data-motion={motionMode}>
+  return <div className="kr-entrance" data-phase={done ? 'done' : 'opening'}>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins/king-loader-v1.woff2" crossOrigin="anonymous"/>
     {!done && <div className="kr-loader">
       <div className="kr-lens" aria-hidden="true" ref={vignette}/>
@@ -293,8 +265,6 @@ export function KingRoyalEntrance({children, motion = 'system'}: {children: Reac
           <span className="kr-word"><span>Burguer<span className="kr-word-light" aria-hidden="true">Burguer</span></span></span>
         </span>
       </div>
-      <button className="kr-skip" ref={skip} onClick={() => dismiss.current()}>Pular abertura</button>
-      <button className="kr-full-motion" type="button" onClick={() => setOptedIntoFlight(true)}>Ver voo completo</button>
     </div>}
     <div ref={page} className="kr-page" data-finished={done || undefined}><KingEntranceReady.Provider value={entrance.ready}>{children}</KingEntranceReady.Provider></div>
     <noscript><style>{'.kr-loader{display:none!important}'}</style></noscript>
