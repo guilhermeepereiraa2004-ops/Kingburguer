@@ -123,3 +123,7 @@ public/king-burguer/hero-royal/vapor-fino-natural.mp4 deriva da opção1 Seedanc
 ## Abertura da King Burguer
 
 A coroa em 'hero-crown.webp' usa os pixels de burger-crown-juicy-v4-2x e o alfa de burger-crown-juicy-matte-v4-2x. O recorte de cenário crown-backdrop.webp deriva de stage-clean-v2 ajustado à iluminação da foto. Ambas as camadas têm 960 × 550 px. Detalhes em docs/LOADER-PREMIUM.md.
+
+Os WebPs em `hero-royal/layers-v1/` são derivados sem perdas da fotografia aprovada e de seu canal alfa. As quatro bordas e as duas extensões do piso seguem os retângulos do enquadramento original. O recorte de contato cobre a região do pão de (500, 220) a (1170, 420) no sistema de 1672 × 941. A máscara do vapor inverte o alfa da silhueta após aplicar o fator original de 1,02. O recorte de fundo da coroa usa a mesma curva da borda do pão para preservar o contato.
+
+`public/fonts/poppins/king-loader-v1.woff2` contém os glifos de “KING BURGUER” e de sua grafia em caixa mista, extraídos de `poppins-800.ttf` com FontTools. A licença está em `public/fonts/poppins/OFL.txt`. Os caminhos das camadas e da fonte têm versão para permitir cache duradouro.

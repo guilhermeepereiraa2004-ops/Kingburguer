@@ -21,6 +21,8 @@
 .kg-site--exact .ka-vapor-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;container-type:size;mix-blend-mode:screen;opacity:0}
 .kg-site--exact .ka-vapor-layer[data-ready=true]{opacity:1}
 .kg-site--exact .ka-vapor-fit,.kg-site--exact .ka-vapor-source{position:absolute;inset:0}
+.kg-site--exact .ka-vapor-source{mask:url('/king-burguer/hero-royal/layers-v1/vapor-mask.webp') center / 100% 100% no-repeat}
+.kg-site--exact .ka-vapor-layer{transition:opacity 240ms ease-out}
 .kg-site--exact .ka-foreground{position:absolute;inset:0;z-index:2;pointer-events:none}
 .kg-site--exact .ka-vapor-video{position:absolute;left:30%;top:-4%;width:40%;height:auto;aspect-ratio:16/9;object-fit:contain;opacity:.6;mask-image:radial-gradient(ellipse,#000 35%,transparent 72%)}
 .kg-site--exact .ka-art-shell--food .ka-vapor-layer{overflow:visible}

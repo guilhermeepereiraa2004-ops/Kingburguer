@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { startTransition, useContext, useEffect, useState } from "react";
+import { KingEntranceReady } from "./king-entrance-ready";
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check, Crown, GlassWater, Search, ShoppingBag, X } from "lucide-react";
 import { KingAbout } from "./king-about";
@@ -34,10 +35,27 @@ const searchable = (value: string) => value.normalize("NFD").replace(/[\u0300-\u
 export default function KingStorefront({ introPreview = false, introFont = "anton" }: { introPreview?: boolean; introFont?: IntroFont }) {
   const [products,setProducts] = useState<KingProduct[]>(() => kingDeliveryProducts(menu)), [storeOpen,setStoreOpen] = useState(true);
   const categories = ['Todos', ...new Set(products.map(p => p.category))];
+  const entranceReady = useContext(KingEntranceReady);
   useEffect(() => { const controller = new AbortController(); let pending = false;
-    async function refresh() { if(pending)return;pending=true;try { const response=await fetch('/api/catalog',{cache:'no-store',signal:controller.signal}); if(!response.ok)return;const data=await response.json() as {products:KingProduct[];orderingEnabled:boolean}; if(!controller.signal.aborted){setProducts(kingDeliveryProducts(data.products));setStoreOpen(data.orderingEnabled);} } catch {} finally { pending=false; } }
+    async function refresh() {
+      if (pending) return;
+      pending = true;
+      try {
+        const response = await fetch('/api/catalog', {cache:'no-store', signal:controller.signal});
+        if (!response.ok) return;
+        const data = await response.json() as {products:KingProduct[]; orderingEnabled:boolean};
+        await entranceReady;
+        if (!controller.signal.aborted) {
+          startTransition(() => {
+            setProducts(kingDeliveryProducts(data.products));
+            setStoreOpen(data.orderingEnabled);
+          });
+        }
+      } catch { /* Keep the last available catalog. */ }
+      finally { pending = false; }
+    }
     void refresh();const timer=setInterval(()=>void refresh(),5000);const focus=()=>void refresh();window.addEventListener('focus',focus);return()=>{controller.abort();clearInterval(timer);window.removeEventListener('focus',focus);};
-  },[]);
+  },[entranceReady]);
   const [category, setCategory] = useState("Todos"), [search, setSearch] = useState("");
   const [cart, setCart] = useState<KingCart>({}), [notes, setNotes] = useState("");
   const [checkout, setCheckout] = useState(emptyCheckout);
