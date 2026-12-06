@@ -128,3 +128,4 @@ Os WebPs em `hero-royal/layers-v1/` são derivados sem perdas da fotografia apro
 
 `public/fonts/poppins/king-loader-v1.woff2` contém os glifos de “KING BURGUER” e de sua grafia em caixa mista, extraídos de `poppins-800.ttf` com FontTools. A licença está em `public/fonts/poppins/OFL.txt`. Os caminhos das camadas e da fonte têm versão para permitir cache duradouro.
 As versões responsivas burger-crown-v5-1672.webp e burger-crown-v5-2400.webp são reduções da foto aprovada burger-crown-juicy-v4-2x.webp, com WebP de qualidade 96. O navegador seleciona a largura pela área de exibição e densidade de pixels. A matriz continua disponível a 3344 px.
+As cinco fontes poppins-400.woff2 a poppins-800.woff2 do site usam compressão WOFF2 sobre os respectivos TTF locais, com todos os glifos e a licença OFL original. A abertura continua usando o subconjunto próprio de 1.248 bytes para a marca.

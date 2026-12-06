@@ -22,6 +22,8 @@
   gap: 24px;
 }
 .kg-site .kg-menu--balanced .br-product {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 320px;
   display: grid;
   grid-template-columns: 48% minmax(0, 1fr) !important;
   min-height: 320px !important;
@@ -126,6 +128,7 @@
   .kg-site .kg-menu--balanced .br-product-grid { gap: 20px; }
 }
 @media (max-width: 600px) {
+  .kg-site .kg-menu--balanced .br-product { contain-intrinsic-block-size: auto 520px; }
   .kg-site .kg-menu--balanced .br-product-grid { grid-template-columns: minmax(0, 1fr); }
   .kg-site .kg-menu--balanced .br-product { grid-template-columns: minmax(0, 1fr) !important; min-height: 0 !important; }
   .kg-site .kg-menu--balanced .br-product-photo { height: clamp(270px, 85vw, 360px) !important; min-height: 0 !important; }
