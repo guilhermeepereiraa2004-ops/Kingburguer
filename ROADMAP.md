@@ -192,3 +192,5 @@ Critérios e evidências: `docs/acceptance.json` e `docs/checklist-paridade.md`.
 06/12/2026 — Transição do pouso para a loja validada na prévia local. Grupos de quatro cartões preservam o layout, o vídeo começa com a vitrine liberada e os produtos só são atualizados quando os dados mudam. Os testes a frio e de interação estão em work/royal-loader/post-handoff-*. A publicação está pendente.
 
 06/12/2026 — O proprietário pode definir a senha do usuário King Burguer por link privado de uso único.
+
+Checkout local, personalização dos hambúrgueres, comanda e vendas avulsas implementados e validados na prévia local.

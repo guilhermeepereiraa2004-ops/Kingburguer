@@ -54,10 +54,13 @@ export function createKingStore(persistence: KingPersistence) {
       if (!state.storeOpen) throw new KingOrderError('A loja está fechada para novos pedidos no momento.', 409);
       const prepared = prepareKingOrder(input, state.products, state.deliveryFee), now = new Date().toISOString();
       const prices = (input as { expectedPrices?: Record<string, number> }).expectedPrices;
+      const quantities = new Map<string,number>();
       for (const item of prepared.items) {
         const product = state.products.find(p => p.id === item.id)!;
-        if (item.quantity > kingProductLimit(product)) throw new KingOrderError(`${product.name}: indisponível ou quantidade acima do saldo/limite. Atualize a sacola.`,409);
-        if (prices && prices[item.id] !== product.price) throw new KingOrderError('O preço de um produto mudou. Confira a sacola e revise novamente.',409);
+        const count = (quantities.get(item.id) ?? 0) + item.quantity;
+        quantities.set(item.id,count);
+        if (count > kingProductLimit(product)) throw new KingOrderError(`${product.name}: indisponível ou quantidade acima do saldo/limite. Atualize a sacola.`,409);
+        if (prices && prices[item.key ?? item.id] !== item.unitPrice) throw new KingOrderError('O preço de um produto mudou. Confira a sacola e revise novamente.',409);
       }
       const order: KingOrder = { ...prepared, id: randomUUID(), trackingToken: randomBytes(32).toString('hex'), number: state.nextNumber++, status: "received", createdAt: now, updatedAt: now };
       order.reservedStock = [];
@@ -118,6 +121,38 @@ export function createKingStore(persistence: KingPersistence) {
           product.stock = stock; product.lowStock = adminInteger(body.lowStock,'o alerta de estoque');
           state.movements.unshift({id:randomUUID(),productId:product.id,delta:(stock??0)-(previous??0),reason:stock===null?`Controle desativado: ${reason}`:previous==null?`Controle ativado: ${reason}`:reason,createdAt:now});
         }
+      } else if (body.kind === 'sale') {
+        const id = adminText(body.id,'o identificador',36);
+        if (!/^[a-f\d-]{36}$/i.test(id) || !Array.isArray(body.sale) || !body.sale.length || body.sale.length>200) throw new KingOrderError('Confira os produtos da venda.');
+        const previous = state.finance.find(entry=>entry.id===id);
+        if(previous){
+          const same = previous.sale && previous.sale.length===body.sale.length && previous.sale.every((line,index)=>{
+            const request=(body.sale as Record<string,unknown>[])[index];
+            return request && line.id===request.id && line.quantity===request.quantity && line.unitPrice===request.unitPrice;
+          });
+          if(!same) throw new KingOrderError('Este registro já pertence a outra venda.',409);
+          return state;
+        }
+        const seen = new Set<string>();
+        const sale = body.sale.map(raw=>{
+          if(!raw || typeof raw!=='object' || seen.has(raw.id)) throw new KingOrderError('Confira os itens da venda.');
+          const product=state.products.find(p=>p.id===raw.id);
+          if(!product || product.active===false) throw new KingOrderError('Um produto está indisponível.',409);
+          seen.add(product.id);
+          const quantity=adminInteger(raw.quantity,'a quantidade',1,Math.min(product.stock??99,product.maxQty??99));
+          const unitPrice=adminInteger(raw.unitPrice,'o preço unitário',1);
+          if(!product.priceOnRequest && unitPrice!==product.price) throw new KingOrderError('O preço mudou. Confira o produto novamente.',409);
+          return {id:product.id,name:product.name,quantity,unitPrice};
+        });
+        const value=sale.reduce((sum,item)=>sum+item.quantity*item.unitPrice,0);
+        for(const line of sale){
+          const product=state.products.find(p=>p.id===line.id)!;
+          if(product.stock!=null){
+            product.stock-=line.quantity;
+            state.movements.unshift({id:randomUUID(),productId:line.id,delta:-line.quantity,reason:'Venda avulsa',createdAt:now});
+          }
+        }
+        state.finance.unshift({id,type:'income',description:sale.map(item=>item.quantity+'× '+item.name).join(', '),sale,value,date:businessDay(new Date(now)),createdAt:now});
       } else if (body.kind === 'finance') {
         const id = adminText(body.id,'o identificador',80);
         if (!/^[a-f\d-]{36}$/i.test(id)) throw new KingOrderError('Identificador inválido.');

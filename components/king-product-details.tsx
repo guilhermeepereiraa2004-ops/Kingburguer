@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { acceptsExtras, burgerExtras } from '@/domain/king-extras';
 import { KingProductImage } from "./king-product-image";
 import { ArrowRight, ArrowUpRight, Check, Minus, Plus, ShoppingBag, Star } from "lucide-react";
 import { KingDialog } from "./king-dialog";
@@ -10,11 +12,13 @@ type ProductDetailsProps = {
   locked: boolean;
   storeOpen: boolean;
   onQuantity: (delta: number) => void;
-  onAdd: () => void;
+  onAdd: (extras:string[]) => void;
   onClose: () => void;
 };
 
 export function KingProductDetails({ product, quantity, limit, locked, storeOpen, onQuantity, onAdd, onClose }: ProductDetailsProps) {
+  const [extras,setExtras] = useState<string[]>([]);
+  const extraCost = burgerExtras.reduce((sum,extra)=>extras.includes(extra.id)?sum+extra.price:sum,0);
   const isSide = ["Batatas","Bebidas","Outros","Petiscos","Drinks","Doses"].includes(product.category) || !!product.extraType;
   const isDrink = ["Bebidas","Drinks","Doses"].includes(product.category);
   const isBurger = ["Hambúrgueres","Artesanais","Clássicos","Combos"].includes(product.category);
@@ -41,6 +45,11 @@ export function KingProductDetails({ product, quantity, limit, locked, storeOpen
           <div className="bb-detail-recipe-heading"><h3 id="bb-detail-ingredients-title">{isBurger?"O que vem no seu burger":"Sobre este produto"}</h3><span aria-hidden="true"/></div>
           <ul className="bb-detail-ingredients" role="list" aria-label={isBurger?"Ingredientes":"Descrição do produto"}>{ingredients.map((ingredient, index) => <li key={`${index}-${ingredient}`}><span aria-hidden="true"><Check size={11} strokeWidth={2.5}/></span><span>{ingredient}</span></li>)}</ul>
         </section>
+        {acceptsExtras(product) && <details className="bb-extra-picker"><summary>Escolher adicionais {extras.length>0 && <b>({extras.length})</b>}</summary>
+          <fieldset><legend>Por hambúrguer</legend>{burgerExtras.map(extra=><label key={extra.id}>
+            <input type="checkbox" checked={extras.includes(extra.id)} onChange={()=>setExtras(current=>current.includes(extra.id)?current.filter(id=>id!==extra.id):[...current,extra.id])}/>
+            <span>{extra.name}</span><strong>{extra.price?kingMoney(extra.price):'Grátis'}</strong></label>)}</fieldset>
+        </details>}
       </div>
       <div className="bb-detail-order">
         {status ? <p className="bb-detail-status" role="status">{status}</p> : null}
@@ -52,9 +61,9 @@ export function KingProductDetails({ product, quantity, limit, locked, storeOpen
             <button type="button" aria-label="Aumentar quantidade" disabled={locked || quantity >= limit} onClick={() => onQuantity(1)}><Plus size={17}/></button>
           </div>
           </div>
-          <div className="bb-detail-total" id="bb-detail-total"><span>Total dos itens</span><strong aria-live="polite">{product.priceOnRequest?"A consultar":kingMoney(product.price * quantity)}</strong></div>
+          <div className="bb-detail-total" id="bb-detail-total"><span>Total dos itens</span><strong aria-live="polite">{product.priceOnRequest?"A consultar":kingMoney((product.price + extraCost) * quantity)}</strong></div>
         </div>
-        <button type="button" className="bb-detail-add" aria-describedby="bb-detail-total" disabled={locked || !storeOpen || unavailable} onClick={onAdd}><ShoppingBag size={19} aria-hidden="true"/><span>Adicionar à sacola</span><span className="bb-detail-add-arrow" aria-hidden="true"><ArrowRight size={19}/></span></button></>}
+        <button type="button" className="bb-detail-add" aria-describedby="bb-detail-total" disabled={locked || !storeOpen || unavailable} onClick={()=>onAdd(extras)}><ShoppingBag size={19} aria-hidden="true"/><span>Adicionar à sacola</span><span className="bb-detail-add-arrow" aria-hidden="true"><ArrowRight size={19}/></span></button></>}
       </div>
     </div>
   </KingDialog>;

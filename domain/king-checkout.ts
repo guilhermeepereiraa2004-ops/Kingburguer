@@ -1,4 +1,4 @@
-import type { KingProduct } from "./king-cart.ts";
+import { resolveCartLine, type KingProduct } from "./king-cart.ts";
 import { isKingDeliveryProduct } from './king-delivery.ts';
 
 export const paymentLabels = { credit: "Crédito", debit: "Débito", pix: "Pix", cash: "Dinheiro" } as const;
@@ -8,12 +8,12 @@ export type KingCheckout = {
   complement: string; reference: string; payment: PaymentMethod | ""; needsChange: "yes" | "no" | ""; cashAmount: string;
 };
 export type CheckoutErrors = Partial<Record<keyof KingCheckout, string>>;
-export const emptyCheckout = (): KingCheckout => ({ name: "", phone: "", street: "", number: "", neighborhood: "", city: "", complement: "", reference: "", payment: "", needsChange: "", cashAmount: "" });
+export const emptyCheckout = (): KingCheckout => ({ name: "", phone: "", street: "", number: "", neighborhood: "", city: "Uruçuca", complement: "", reference: "", payment: "", needsChange: "", cashAmount: "" });
 export const orderStatusLabels = { received: "Recebido", preparing: "Em preparo", delivering: "Saiu para entrega", completed: "Concluído", cancelled: "Cancelado" } as const;
 export type OrderStatus = keyof typeof orderStatusLabels;
 export type KingOrder = {
   id: string; requestId: string; trackingToken?: string; number: number; createdAt: string; updatedAt: string; completedAt?: string; status: OrderStatus;
-  items: { id: string; name: string; quantity: number; unitPrice: number; total: number }[];
+  items: { id: string; name: string; quantity: number; unitPrice: number; total: number; key?:string; extras?:{id:string;name:string;price:number}[] }[];
   customer: Pick<KingCheckout, "name" | "phone" | "street" | "number" | "neighborhood" | "city" | "complement" | "reference">;
   payment: { method: PaymentMethod; needsChange: boolean; cashReceived: number | null; change: number | null };
   notes: string; subtotal: number; deliveryFee: number; total: number; reservedStock?: string[];
@@ -34,7 +34,7 @@ export function validateCheckout(checkout: KingCheckout, total: number): Checkou
   const bounds: [keyof KingCheckout, number, number, string][] = [
     ["name", 3, 100, "Informe seu nome."], ["street", 2, 120, "Informe a rua ou avenida."],
     ["number", 1, 20, "Informe o número ou S/N."], ["neighborhood", 2, 80, "Informe o bairro."],
-    ["city", 2, 80, "Informe a cidade."], ["reference", 3, 180, "Informe uma referência para a entrega."],
+    ["reference", 3, 180, "Informe uma referência para a entrega."],
   ];
   for (const [field, min, max, message] of bounds) {
     const length = checkout[field].trim().length;
@@ -66,18 +66,20 @@ export function prepareKingOrder(input: unknown, products: readonly KingProduct[
   if (typeof value.requestId !== "string" || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(value.requestId)) throw new KingOrderError("Reabra a revisão do pedido e tente novamente.");
   if (!value.cart || typeof value.cart !== "object" || Array.isArray(value.cart)) throw new KingOrderError("Sua sacola está vazia.");
   const entries = Object.entries(value.cart);
-  if (!entries.length || entries.length > products.length) throw new KingOrderError("Escolha os itens do pedido.");
-  const items = entries.map(([id, quantity]) => {
-    const product = products.find(item => item.id === id);
-    if (!product || typeof quantity !== "number" || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99) throw new KingOrderError("Confira os itens e quantidades da sacola.");
+  if (!entries.length || entries.length > 250) throw new KingOrderError("Escolha os itens do pedido.");
+  const items = entries.map(([key, count]) => {
+    const line = resolveCartLine(key,count,products);
+    if (!line) throw new KingOrderError("Confira os itens e quantidades da sacola.");
+    const {product,quantity,name,total,unitPrice,extras} = line;
     if (!isKingDeliveryProduct(product)) throw new KingOrderError(`${product.name} não está disponível no delivery.`, 409);
     if(product.priceOnRequest||!Number.isSafeInteger(product.price)||product.price<=0)throw new KingOrderError(`${product.name}: consulte o valor com a loja antes de pedir.`,409);
-    return { id, name: product.name, quantity, unitPrice: product.price, total: product.price * quantity };
+    return { id:product.id, name, quantity, unitPrice, total, ...(extras.length ? {key,extras} : {}) };
   });
   if (value.expectedDeliveryFee !== deliveryFee) throw new KingOrderError("A taxa de entrega mudou. Confira o novo total antes de enviar.", 409, {}, deliveryFee);
   if (!value.checkout || typeof value.checkout !== "object") throw new KingOrderError("Preencha os dados de entrega.");
   const rawCheckout = value.checkout as Record<string, unknown>, checkout = emptyCheckout();
   for (const key of Object.keys(checkout) as (keyof KingCheckout)[]) {
+    if (key === 'city') continue;
     if (typeof rawCheckout[key] !== "string" || rawCheckout[key].length > 500) throw new KingOrderError("Confira os dados de entrega e pagamento.");
     (checkout as Record<string, string>)[key] = rawCheckout[key].trim();
   }

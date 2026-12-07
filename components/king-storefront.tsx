@@ -8,7 +8,8 @@ import type { IntroFont } from "./intro-fonts";
 import { KingProductCard } from "./king-product-card";
 import { KingProductDetails } from "./king-product-details";
 import { KingBag } from "./king-bag";
-import { kingCartLines, kingMoney, kingProductLimit, kingRemaining, changeKingQuantity, type KingCart, type KingProduct } from "@/domain/king-cart";
+import { acceptsExtras, variantKey } from "@/domain/king-extras";
+import { productQuantity, kingCartLines, kingMoney, kingProductLimit, kingRemaining, changeKingQuantity, type KingCart, type KingProduct } from "@/domain/king-cart";
 import menu from "@/data/king-menu.json";
 import { kingDeliveryProducts } from '@/domain/king-delivery';
 import { emptyCheckout, type KingOrder } from "@/domain/king-checkout";
@@ -79,7 +80,7 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
   const [desiredDetailsQuantity, setDetailsQuantity] = useState(1), [announcement, setAnnouncement] = useState("");
   const [submission]=useState(()=>createKingSubmission<OrderDraft,KingOrder>()),[orderPending,setOrderPending]=useState(false);
   const selected=products.find(product=>product.id===selectedId)??null;
-  const detailsLimit=selected?kingRemaining(selected,cart[selected.id]??0):0;
+  const detailsLimit=selected?kingRemaining(selected,productQuantity(cart,selected.id)):0;
   const detailsQuantity=Math.min(desiredDetailsQuantity,detailsLimit);
   useEffect(() => { if (!announcement) return; const timer = window.setTimeout(() => setAnnouncement(""), 2800); return () => window.clearTimeout(timer); }, [announcement]);
   const lines = kingCartLines(cart, products), count = lines.reduce((sum, line) => sum + line.quantity, 0), subtotal = lines.reduce((sum, line) => sum + line.total, 0);
@@ -90,9 +91,9 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
   }
   function change(id: string, delta: number) {
     if(submission.pending){setAnnouncement('Confirme o envio anterior na sacola antes de alterar os itens.');return;}
-    const product=products.find(p=>p.id===id);if(!product)return;
+    const product=products.find(p=>p.id===id.split("+")[0]);if(!product)return;
     if(delta>0&&(!storeOpen||kingProductLimit(product)===0)){setAnnouncement(storeOpen?'Produto indisponível no momento.':'A loja está fechada para novos pedidos.');return;}
-    if(delta>0&&delta>kingRemaining(product,cart[id]??0)){setAnnouncement('A quantidade disponível mudou. Confira o limite do produto.');return;}
+    if(delta>0&&delta>kingRemaining(product,productQuantity(cart,product.id))){setAnnouncement('A quantidade disponível mudou. Confira o limite do produto.');return;}
     setCart(current=>changeKingQuantity(current,id,delta));if(delta>0)setAnnouncement(`${product.name} adicionado ao pedido.`);
   }
   function filter(next: string) { setCategory(next); setSearch(""); }
@@ -111,7 +112,7 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
         <p className="kg-results" role="status">{visible.length} {visible.length===1?'opção para sua fome':'opções para sua fome'}</p>
         {visible.length?<div className="br-product-grid">{groups.map(group =>
           <div className="kg-card-group" key={group[0].id}>
-            {group.map(product => <KingProductCard key={product.id} product={product} locked={orderPending||!storeOpen} quantity={cart[product.id]||0} onChange={delta=>change(product.id,delta)} onDetails={()=>showDetails(product)}/>)}
+            {group.map(product => <KingProductCard key={product.id} product={product} locked={orderPending||!storeOpen} quantity={productQuantity(cart,product.id)} onChange={delta=>delta>0 && acceptsExtras(product) ? showDetails(product) : change(product.id,delta)} onDetails={()=>showDetails(product)}/>)}
           </div>
         )}</div>:<div className="br-no-results"><Search size={33}/><h3>Ainda não encontramos esse sabor.</h3><p>Tente outro nome ou ingrediente.</p><button type="button" className="kg-primary" onClick={()=>filter('Todos')}>Ver todo o cardápio <ArrowRight size={18}/></button></div>}
         <p className="kg-photo-note">Fotos ilustrativas geradas a partir dos ingredientes do cardápio. Valores a consultar precisam de confirmação com a King.</p>
@@ -121,7 +122,7 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
     <footer className="kg-footer"><div className="kg-container"><span>© {new Date().getFullYear()} King Burger Petiscaria.</span><nav aria-label="Links do rodapé"><a href="#cardapio">Voltar ao cardápio <ArrowUpRight size={14}/></a><a href="/admin">Admin <ArrowUpRight size={14}/></a></nav></div></footer>
     {count ? <button type="button" className="br-floating-bag" onClick={() => setBagOpen(true)} aria-label={`Abrir seu pedido com ${count} itens, subtotal ${kingMoney(subtotal)}`}><span className="br-floating-icon"><ShoppingBag size={23}/><b>{count}</b></span><span>Seu pedido<strong>{kingMoney(subtotal)}</strong></span><ArrowRight size={21}/></button> : null}
     <div className={`br-toast${announcement ? " is-visible" : ""}`} role="status" aria-live="polite">{announcement ? <><Check size={17}/>{announcement}</> : null}</div>
-    {selected ? <KingProductDetails product={selected} quantity={detailsQuantity} limit={detailsLimit} locked={orderPending} storeOpen={storeOpen} onQuantity={delta => setDetailsQuantity(value => value + delta)} onClose={() => setSelectedId(null)} onAdd={() => { change(selected.id, detailsQuantity); setSelectedId(null); }}/> : null}
+    {selected ? <KingProductDetails key={selected.id} product={selected} quantity={detailsQuantity} limit={detailsLimit} locked={orderPending} storeOpen={storeOpen} onQuantity={delta => setDetailsQuantity(value => value + delta)} onClose={() => setSelectedId(null)} onAdd={extras => { change(variantKey(selected.id,extras), detailsQuantity); setSelectedId(null); }}/> : null}
     {bagOpen ? <KingBag suggestions={products.filter(p=>p.featured&&p.active!==false&&kingProductLimit(p)>0)} submission={submission} onPending={setOrderPending} storeOpen={storeOpen} lines={lines} notes={notes} onNotes={setNotes} checkout={checkout} onCheckout={setCheckout} onPlaced={() => { setCart({}); setNotes(""); setCheckout(value => ({ ...value, needsChange: "", cashAmount: "" })); }} onChange={change} onRemove={id => setCart(current => { const next = { ...current }; delete next[id]; return next; })} onClose={() => setBagOpen(false)}/> : null}
   </div>;
 }

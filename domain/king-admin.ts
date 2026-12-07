@@ -2,7 +2,7 @@ import type { KingProduct } from './king-cart.ts';
 import { KingOrderError, type KingOrder, type OrderStatus } from './king-checkout.ts';
 
 export type StockMovement = { id: string; productId: string; delta: number; reason: string; createdAt: string };
-export type FinanceEntry = { id: string; type: 'income' | 'expense'; description: string; value: number; date: string; createdAt: string };
+export type FinanceEntry = { id: string; type: 'income' | 'expense'; description: string; value: number; date: string; createdAt: string; sale?:{id:string;name:string;quantity:number;unitPrice:number}[] };
 export type KingDashboard = { orders: KingOrder[]; products: KingProduct[]; deliveryFee: number; storeOpen: boolean; movements: StockMovement[]; finance: FinanceEntry[] };
 export const nextOrderStatus: Partial<Record<OrderStatus, OrderStatus>> = { received: 'preparing', preparing: 'delivering', delivering: 'completed' };
 export const businessDay = (time = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bahia', year: 'numeric', month: '2-digit', day: '2-digit' }).format(time);
@@ -48,7 +48,7 @@ export function customerProfiles(orders: KingOrder[]) {
 }
 export function customerHistory(orders:KingOrder[], phone:string) { return orders.filter(o=>normalizePhone(o.customer.phone)===normalizePhone(phone)).toSorted((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.number-a.number); }
 export function financeRows(orders: KingOrder[], entries: FinanceEntry[]) {
-  return [...orders.filter(o => o.status === 'completed').map(o => ({ id: o.id, date: businessDay(new Date(o.completedAt ?? o.updatedAt)), description: `KB-${String(o.number).padStart(4,'0')} · ${o.customer.name}`, type: 'income' as const, value: o.total, origin: 'Venda concluída' })), ...entries.map(e => ({ ...e, origin: 'Lançamento manual' }))].sort((a,b) => b.date.localeCompare(a.date));
+  return [...orders.filter(o => o.status === 'completed').map(o => ({ id: o.id, date: businessDay(new Date(o.completedAt ?? o.updatedAt)), description: `KB-${String(o.number).padStart(4,'0')} · ${o.customer.name}`, type: 'income' as const, value: o.total, origin: 'Venda concluída' })), ...entries.map(e => ({ ...e, origin: e.sale ? 'Venda avulsa' : 'Lançamento manual' }))].sort((a,b) => b.date.localeCompare(a.date));
 }
 export function periodIncludes(date: string, period: string, today = businessDay()) {
   if (period === 'all') return true;
@@ -60,10 +60,12 @@ export function dashboardReport(data: KingDashboard, today = businessDay()) {
   const rows = financeRows(data.orders, data.finance).filter(row => periodIncludes(row.date, 'month', today));
   const income = rows.filter(r => r.type === 'income').reduce((s,r) => s+r.value,0), expenses = rows.filter(r => r.type === 'expense').reduce((s,r) => s+r.value,0);
   const sales = data.orders.filter(o => o.status === 'completed' && periodIncludes(businessDay(new Date(o.completedAt ?? o.updatedAt)), 'month', today));
+  const saleRows=rows.filter(row=>row.origin==='Venda concluída'||row.origin==='Venda avulsa');
+  const saleTotal=saleRows.reduce((sum,row)=>sum+row.value,0);
   const received = data.orders.filter(o => o.status !== 'cancelled' && periodIncludes(businessDay(new Date(o.createdAt)), 'month', today));
   const weekdays = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(label => ({ label, count: 0 }));
   received.forEach(o => weekdays[new Date(`${businessDay(new Date(o.createdAt))}T12:00:00-03:00`).getUTCDay()].count++);
-  return { income, expenses, balance: income-expenses, average: sales.length ? Math.round(sales.reduce((s,o) => s+o.total,0)/sales.length) : 0, count: received.length, completed: sales.length, weekdays, top: customerProfiles(sales).toSorted((a,b)=>b.spent-a.spent||b.orders.length-a.orders.length||a.name.localeCompare(b.name,'pt-BR'))[0], topTies: (()=>{const profiles=customerProfiles(sales);const peak=Math.max(0,...profiles.map(c=>c.spent));return profiles.filter(c=>c.spent===peak).length;})(), peakDays: weekdays.filter(d=>d.count>0&&d.count===Math.max(...weekdays.map(d=>d.count))).map(d=>d.label) };
+  return { income, expenses, balance: income-expenses, average: saleRows.length ? Math.round(saleTotal/saleRows.length) : 0, count: received.length, completed: saleRows.length, weekdays, top: customerProfiles(sales).toSorted((a,b)=>b.spent-a.spent||b.orders.length-a.orders.length||a.name.localeCompare(b.name,'pt-BR'))[0], topTies: (()=>{const profiles=customerProfiles(sales);const peak=Math.max(0,...profiles.map(c=>c.spent));return profiles.filter(c=>c.spent===peak).length;})(), peakDays: weekdays.filter(d=>d.count>0&&d.count===Math.max(...weekdays.map(d=>d.count))).map(d=>d.label) };
 }
 
 export function financeTrend(data:Pick<KingDashboard,'orders'|'finance'>, today=businessDay()) {

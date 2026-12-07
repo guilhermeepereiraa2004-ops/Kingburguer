@@ -207,3 +207,5 @@ Hero móvel: usuário reportou novo corte do CTA na composição anterior. A alt
 06/12/2026 — Pausa após o pouso corrigida no build de produção local. Na versão e5dc85d, o teste local registrou até 166,6 ms depois do voo. Na versão corrigida, em seis visitas a frio no Chrome emulando 844 × 390, DPR 3, CPU 4×, 4 Mbps e 100 ms, o maior intervalo nos três segundos após o pouso foi 17,0 ms. A primeira pintura do nome ficou entre 0,908 e 2,072 s (mediana 0,946 s). O voo automático completou 2100 ms em todas, com desvio final inferior a 0,017 px. Evidências em work/royal-loader/post-handoff-final/summary.json.
 
 06/12/2026 — Teste de autenticação cobre usuário com espaço, redefinição de senha, revogação da sessão anterior e uso único do link.
+
+Pedido e caixa validados no Chrome com dados de teste isolados. A comanda foi conferida em PDF; a impressão física depende da impressora da loja.

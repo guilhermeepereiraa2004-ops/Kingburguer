@@ -56,7 +56,7 @@ export function KingOrderTracking({token}:{token:string}) {
   return <div className="kt-page">
     <header className="kt-header"><a href="/#inicio" aria-label="King Burger, início"><Image src="/king-burguer/hero-royal/logo-transparent.webp" alt="" width={95} height={84}/></a><a href="/#cardapio"><ArrowLeft size={16}/> Voltar ao cardápio</a></header>
     <main className="kt-main">
-      <div className="kt-heading"><span className="kt-eyebrow">SEU KING, PASSO A PASSO</span><h1>Acompanhe seu pedido<span>.</span></h1><p>Da nossa chapa até você.</p></div>
+      <div className="kt-heading"><span className="kt-eyebrow">KING BURGUER · DELIVERY</span><h1>Seu pedido<span>.</span></h1></div>
       {notFound?<section className="kt-panel kt-empty"><X size={32}/><h2>Link não encontrado.</h2><p>Confira se o endereço foi copiado por inteiro.</p><a href="/#cardapio" className="kt-primary">Ir para o cardápio <ArrowLeft size={16}/></a></section>:<>
         {error&&<p className="kt-error" role="status">{error}{order?' O último status confirmado continua abaixo.':''}</p>}
         {!order?<section className="kt-panel kt-loading" role="status">Consultando seu pedido…</section>:<>
@@ -68,7 +68,7 @@ export function KingOrderTracking({token}:{token:string}) {
             <p className="kt-updated">Última alteração: {date(order.updatedAt)}</p>
           </section>
           <div className="kt-side"><section className="kt-panel kt-summary"><span className="kt-eyebrow">ESCOLHIDO POR VOCÊ</span><h2>Resumo do pedido</h2><ul>{order.items.map((item,index)=><li key={index}><span><b>{item.quantity}×</b> {item.name}</span><strong>{kingMoney(item.total)}</strong></li>)}</ul><dl><div><dt>Produtos</dt><dd>{kingMoney(order.subtotal)}</dd></div><div><dt>Entrega</dt><dd>{kingMoney(order.deliveryFee)}</dd></div><div className="kt-total"><dt>Total</dt><dd>{kingMoney(order.total)}</dd></div></dl></section>
-          <section className="kt-panel kt-share"><h2>Seu link de acompanhamento</h2><p>Guarde este link para voltar quando quiser.</p><label className="kt-link-label" htmlFor="kt-link">Endereço do seu pedido</label><input id="kt-link" readOnly value={url} onFocus={event=>event.currentTarget.select()}/><button className="kt-primary" type="button" onClick={()=>void copy()}><Copy size={17}/>{copied?'Link copiado!':'Copiar link'}</button><p className="kt-copy-status" role="status">{copyError||(copied?'Pronto! O link foi copiado.':'')}</p></section></div>
+          <section className="kt-panel kt-share"><h2>Link do pedido {orderNumber(order.number)}</h2><p>Copie para acompanhar em outro aparelho.</p>{copyError&&<><label className="kt-link-label" htmlFor="kt-link">Endereço do pedido</label><input id="kt-link" readOnly value={url} onFocus={event=>event.currentTarget.select()}/></>}<button className="kt-primary" type="button" onClick={()=>void copy()}><Copy size={17}/>{copied?'Link copiado!':'Copiar link'}</button><p className="kt-copy-status" role="status">{copyError}</p></section></div>
         </>}
       </>}
     </main><footer className="kt-footer">King Burger Petiscaria · Capricho em cada pedido.</footer>

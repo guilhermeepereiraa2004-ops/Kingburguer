@@ -1,7 +1,7 @@
 import type { KingCheckout, CheckoutErrors } from './king-checkout.ts';
 
 export type OrderDraft = { cart: Record<string,number>; checkout: KingCheckout; notes: string; expectedDeliveryFee: number; expectedPrices: Record<string,number>; items: {id:string;name:string;quantity:number;total:number}[]; total:number };
-export type FinanceDraft = { type:'income'|'expense'; date:string; description:string; value:number };
+export type FinanceDraft = { type:'income'|'expense'; date:string; description:string; value:number; sale?:{id:string;quantity:number;unitPrice:number}[] };
 export class KingSendError extends Error {
   status:number; fields:CheckoutErrors; deliveryFee?:number;
   constructor(message:string,status:number,fields:CheckoutErrors={},deliveryFee?:number){super(message);this.status=status;this.fields=fields;this.deliveryFee=deliveryFee;}

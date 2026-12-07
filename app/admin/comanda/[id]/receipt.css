@@ -1,0 +1,6 @@
+.king-receipt {max-width:34rem;margin:auto;padding:1.25rem;color:#161511;background:white;font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.king-receipt nav,.king-receipt li,.king-receipt dl>div {display:flex;justify-content:space-between;gap:1em;align-items:baseline}
+.king-receipt nav {align-items:center}.king-receipt button {background:#ffbe1a;border:0;border-radius:.6em;padding:.8em 1em;color:#17120b;font-weight:700;cursor:pointer}
+.king-receipt article {padding:1em 0}.king-receipt h1 {font-size:1.5em}.king-receipt h2 {font-size:1em;border-top:1px dashed;padding-top:.8em}
+.king-receipt ul {padding:0}.king-receipt li {padding:.4em 0;break-inside:avoid}.king-receipt li b,.king-receipt dd {white-space:nowrap;margin:0}
+@media print {body:has(.king-receipt){background:white;color:black}.king-receipt{font:10pt/1.35 sans-serif;width:auto;max-width:100%;padding:0;margin:0;color:black}.king-receipt nav{display:none}.king-receipt article{padding:0}.king-receipt h2{break-after:avoid}}

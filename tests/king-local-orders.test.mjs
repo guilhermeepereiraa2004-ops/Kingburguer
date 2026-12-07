@@ -33,3 +33,40 @@ test('a changed fee requires a fresh review, while a successful retry keeps the 
  await assert.rejects(store.setDeliveryFee(-1));await assert.rejects(store.setDeliveryFee(3.5));
  await assert.rejects(store.setStatus(first.id,'unknown'));assert.equal((await store.read()).orders.length,1);
 });
+
+
+test('custom burgers share stock, preserve extras and use local delivery without a city field', async t=>{
+ const {store}=await fixture(t);
+ const product={...(await store.read()).products[0],category:'Hambúrgueres',price:2000};
+ await store.manage({kind:'product',...product});
+ await store.manage({kind:'stock',id:product.id,stock:3,lowStock:1,reason:'Teste'});
+ const input=request();
+ delete input.checkout.city;
+ input.checkout.payment='pix';
+ const custom=product.id+'+bacon+blend+geleia-amora';
+ input.cart={[product.id]:1,[custom]:2};
+ await assert.rejects(store.create({...input,cart:{[product.id]:2,[custom]:2}}),e=>e.status===409);
+ await assert.rejects(store.create({...input,cart:{[product.id+'+segredo']:1}}));
+ const order=await store.create(input);
+ assert.equal(order.customer.city,'Uruçuca');
+ assert.equal(order.subtotal,7900);
+ assert.equal(order.items[1].unitPrice,2950);
+ assert.deepEqual(order.items[1].extras.map(e=>e.price),[600,350,0]);
+ assert.match((await store.track(order.trackingToken)).items[1].name,/Geleia de amora/);
+ assert.equal((await store.read()).products.find(p=>p.id===product.id).stock,0);
+ await store.setStatus(order.id,'cancelled');
+ assert.equal((await store.read()).products.find(p=>p.id===product.id).stock,3);
+});
+test('counter sales use catalog prices, preserve item snapshots and debit stock exactly once',async t=>{
+ const {store}=await fixture(t);
+ const product=products[0], id=randomUUID();
+ await store.manage({kind:'stock',id:product.id,stock:3,lowStock:0,reason:'Teste'});
+ const sale={kind:'sale',id,sale:[{id:product.id,quantity:2,unitPrice:product.price}]};
+ await assert.rejects(store.manage({...sale,sale:[{...sale.sale[0],unitPrice:1}]}),e=>e.status===409);
+ await Promise.all([store.manage(sale),store.manage(sale)]);
+ await assert.rejects(store.manage({...sale,sale:[{...sale.sale[0],quantity:1}]}),e=>e.status===409);
+ const state=await store.read();
+ assert.equal(state.finance.length,1);assert.equal(state.finance[0].sale[0].name,product.name);
+ assert.equal(state.finance[0].value,2*product.price);assert.equal(state.orders.length,0);
+ assert.equal(state.products.find(p=>p.id===product.id).stock,1);
+});

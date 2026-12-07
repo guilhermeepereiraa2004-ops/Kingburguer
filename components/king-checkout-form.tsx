@@ -5,11 +5,10 @@ import { parseKingAmount, paymentLabels, type KingCheckout, type CheckoutErrors,
 
 const fields = [
   { key: "name", label: "Nome completo", autoComplete: "name", max: 100, wide: true },
-  { key: "phone", label: "Telefone com DDD", autoComplete: "tel", max: 20, type: "tel", placeholder: "(77) 99999-9999" },
+  { key: "phone", label: "Telefone com DDD", autoComplete: "tel", max: 20, type: "tel", placeholder: "(73) 99999-9999" },
   { key: "street", label: "Rua ou avenida", autoComplete: "address-line1", max: 120, wide: true },
   { key: "number", label: "Número", max: 20, placeholder: "Número ou S/N" },
   { key: "neighborhood", label: "Bairro", autoComplete: "address-level3", max: 80 },
-  { key: "city", label: "Cidade", autoComplete: "address-level2", max: 80 },
   { key: "complement", label: "Complemento (opcional)", autoComplete: "address-line2", max: 100 },
   { key: "reference", label: "Ponto de referência", max: 180, wide: true, placeholder: "Ex.: ao lado da padaria, portão azul" },
 ] as const;

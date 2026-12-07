@@ -25,7 +25,7 @@ test('all four payment methods work and only cash with change records tendered m
 });
 test('recipient, phone and reference are required and arbitrary payment keys are rejected',()=>{
  const data=emptyCheckout(),errors=validateCheckout(data,1500);
- for(const field of ['name','phone','street','number','neighborhood','city','reference','payment'])assert.ok(errors[field]);
+ for(const field of ['name','phone','street','number','neighborhood','reference','payment'])assert.ok(errors[field]);
  const input=payload();input.checkout.payment='constructor';assert.throws(()=>prepareKingOrder(input,products,300),error=>Boolean(error.fields.payment));
  const valid=validCheckout(); valid.number='S/N'; valid.payment='pix'; assert.deepEqual(validateCheckout(valid,1500),{});
 });
