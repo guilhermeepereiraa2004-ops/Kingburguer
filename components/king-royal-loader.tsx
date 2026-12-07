@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {kingBunContact, kingCrownBackdrop} from './king-reference-art';
 import {KingEntranceReady} from './king-entrance-ready';
 import '@/app/king-royal-loader.css';
@@ -44,8 +44,16 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
   const reflection = useRef<HTMLSpanElement>(null);
   const returnScroll = useRef(0);
 
+  useLayoutEffect(() => {
+    if (done) return;
+    const content = page.current!;
+    content.inert = true;
+    return () => { content.inert = false; };
+  }, [done]);
+
   useEffect(() => {
     if (done) {
+      entrance.release();
       // Resolve deep links after the catalog has its final layout.
       const anchor = document.getElementById(location.hash.slice(1));
       if (anchor) anchor.scrollIntoView({behavior: 'instant'});
@@ -57,9 +65,6 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
     const title = name.current!;
     const metal = crown.current!;
     const light = reflection.current!;
-    const root = document.documentElement;
-    const previousOverflow = root.style.overflow;
-    const previousGutter = root.style.scrollbarGutter;
     const cues: {animation: Animation; offset: number}[] = [];
     returnScroll.current = window.scrollY;
     let stopped = false;
@@ -71,12 +76,7 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
     function finish() {
       if (stopped) return;
       stopped = true;
-      content.dataset.sceneVisible = '';
-      content.inert = false;
-      root.style.overflow = previousOverflow;
-      root.style.scrollbarGutter = previousGutter;
       setDone(true);
-      entrance.release();
     }
 
     function resized() {
@@ -88,9 +88,7 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
     }
 
     async function run() {
-      content.inert = true;
-      root.style.scrollbarGutter = 'stable';
-      root.style.overflow = 'hidden';
+      content.dataset.sceneVisible = '';
       if (window.scrollY) window.scrollTo({top: 0, behavior: 'instant'});
       async function decodeHero() {
         const visible = () => Array.from(content.querySelectorAll<HTMLImageElement>('.ka-photo-source'))
@@ -128,7 +126,7 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
         const focusX = target.left + target.width / 2;
         const focusY = target.bottom;
         const origin = bounds ? `${focusX - bounds.left}px ${focusY - bounds.top}px` : 'center';
-        camera?.style.setProperty('--kr-camera-origin', origin);
+        if (camera) camera.style.transformOrigin = origin;
         vignette.current!.style.setProperty('--kr-focus-x', `${focusX}px`);
         vignette.current!.style.setProperty('--kr-focus-y', `${focusY}px`);
         Object.assign(metal.style, {position: 'fixed', left: `${target.left}px`, top: `${target.top}px`,
@@ -151,7 +149,6 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
         }
         flight = next;
       };
-      content.dataset.sceneVisible = '';
       await assetsReady;
       if (stopped) return;
       if (!flight) { finish(); return; }
@@ -231,15 +228,12 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
       cues.forEach(({animation}) => animation.cancel());
       if (camera) {
         for (const property of ['position', 'left', 'top', 'width', 'transform']) metal.style.removeProperty(property);
-        camera?.style.removeProperty('--kr-camera-origin');
+        camera.style.removeProperty('transform-origin');
       }
       window.removeEventListener('resize', resized);
       content.removeAttribute('data-coronating');
       delete content.dataset.sceneVisible;
       delete content.dataset.landingReady;
-      content.inert = false;
-      root.style.scrollbarGutter = previousGutter;
-      root.style.overflow = previousOverflow;
     };
   }, [done, entrance]);
 

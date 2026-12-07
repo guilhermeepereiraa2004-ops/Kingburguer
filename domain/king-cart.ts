@@ -4,7 +4,8 @@ export const kingProductLimit = (product: KingProduct) => !isKingDeliveryProduct
 export const kingRemaining = (product:KingProduct, inCart:number) => Math.max(0,kingProductLimit(product)-inCart);
 export type KingCart = Record<string, number>;
 export type KingCartLine = { product: KingProduct; quantity: number; total: number };
-export const kingMoney = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value / 100);
+const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+export const kingMoney = (value: number) => reais.format(value / 100);
 export function changeKingQuantity(cart: KingCart, id: string, delta: number): KingCart {
   if (!Number.isSafeInteger(delta)) return cart;
   const next = { ...cart }, quantity = Math.max(0, Math.min(99, (cart[id] || 0) + delta));

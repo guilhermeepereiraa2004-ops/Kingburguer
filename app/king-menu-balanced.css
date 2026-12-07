@@ -17,13 +17,21 @@
 .kg-menu--balanced .br-search { border-radius: 40px; background: transparent; }
 .kg-menu--balanced .kg-results { margin-block: 19px 22px; }
 .kg-site .kg-menu--balanced .br-product-grid {
+  contain: layout;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
-.kg-site .kg-menu--balanced .br-product {
+.kg-card-group {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: inherit;
+  gap: inherit;
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 320px;
+  contain-intrinsic-block-size: auto 664px;
+}
+.kg-card-group:first-child, .kg-card-group:last-child { content-visibility: visible; }
+.kg-site .kg-menu--balanced .br-product {
   display: grid;
   grid-template-columns: 48% minmax(0, 1fr) !important;
   min-height: 320px !important;
@@ -105,6 +113,7 @@
 .kg-site .kg-menu--balanced .br-quantity button { width: 32px; min-height: 44px; padding: 7px; }
 .kg-site .kg-menu--balanced .br-quantity output { min-width: 20px; }
 @media (min-width: 1800px) {
+  .kg-card-group { contain-intrinsic-block-size: auto 744px; }
   .kg-site .kg-menu--balanced .br-product,
   .kg-site .kg-menu--balanced .br-product-photo { min-height: 360px !important; }
   .kg-site .kg-menu--balanced .br-product-copy { padding: 34px !important; }
@@ -113,6 +122,7 @@
   .kg-site .kg-menu--balanced .br-add { font-size: 12px !important; }
 }
 @media (min-width: 601px) and (max-width: 1000px) {
+  .kg-card-group { contain-intrinsic-block-size: auto 1160px; }
   .kg-site .kg-menu--balanced .br-product { grid-template-columns: minmax(0, 1fr) !important; }
   .kg-site .kg-menu--balanced .br-product-photo { height: 290px !important; min-height: 290px !important; }
   .kg-site .kg-menu--balanced .br-product-copy { padding: 23px !important; }
@@ -128,7 +138,7 @@
   .kg-site .kg-menu--balanced .br-product-grid { gap: 20px; }
 }
 @media (max-width: 600px) {
-  .kg-site .kg-menu--balanced .br-product { contain-intrinsic-block-size: auto 520px; }
+  .kg-card-group { contain-intrinsic-block-size: auto 2140px; }
   .kg-site .kg-menu--balanced .br-product-grid { grid-template-columns: minmax(0, 1fr); }
   .kg-site .kg-menu--balanced .br-product { grid-template-columns: minmax(0, 1fr) !important; min-height: 0 !important; }
   .kg-site .kg-menu--balanced .br-product-photo { height: clamp(270px, 85vw, 360px) !important; min-height: 0 !important; }

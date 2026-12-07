@@ -1,5 +1,6 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useContext,useEffect,useRef,useState} from 'react';
+import {KingEntranceReady} from './king-entrance-ready';
 
 const source='/king-burguer/hero-royal/vapor-fino-natural.mp4';
 
@@ -9,6 +10,7 @@ export function KingVaporVideo(){
  const [requested,setRequested]=useState(false);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
  const playing=visible&&!failed;
+ const entranceReady=useContext(KingEntranceReady);
  useEffect(()=>{
   let intersects=false;
   const update=()=>{
@@ -17,10 +19,14 @@ export function KingVaporVideo(){
    setVisible(inView);
   };
   const observer=new IntersectionObserver(([entry])=>{intersects=entry.isIntersecting;update();});
-  if(layer.current)observer.observe(layer.current);
-  document.addEventListener('visibilitychange',update);
-  return()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);};
- },[]);
+  let mounted=true;
+  void Promise.resolve(entranceReady).then(()=>{
+   if(!mounted || !layer.current)return;
+   observer.observe(layer.current);
+   document.addEventListener('visibilitychange',update);
+  });
+  return()=>{mounted=false;observer.disconnect();document.removeEventListener('visibilitychange',update);};
+ },[entranceReady]);
  useEffect(()=>{
   const media=video.current;if(!media)return;
   if(media.readyState>=2)setReady(true);

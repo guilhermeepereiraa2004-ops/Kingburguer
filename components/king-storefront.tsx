@@ -31,9 +31,23 @@ import "@/app/king-menu-balanced.css";
 
 
 const searchable = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const cardsPerGroup = 4;
+// The static menu omits optional fields which are explicit in the live catalog.
+const initialCatalog = kingDeliveryProducts(menu).map(product => ({
+  priceOnRequest: false, extraType: '', productName: '', flavor: '', size: '', featured: false,
+  active: true, stock: null, lowStock: 5, maxQty: 99, ...product,
+}));
+
+function sameCatalog(current: KingProduct[], next: KingProduct[]) {
+  return current.length === next.length && next.every((product, index) => {
+    const previous = current[index];
+    const keys = Object.keys(product) as (keyof KingProduct)[];
+    return keys.length === Object.keys(previous).length && keys.every(key => previous[key] === product[key]);
+  });
+}
 
 export default function KingStorefront({ introPreview = false, introFont = "anton" }: { introPreview?: boolean; introFont?: IntroFont }) {
-  const [products,setProducts] = useState<KingProduct[]>(() => kingDeliveryProducts(menu)), [storeOpen,setStoreOpen] = useState(true);
+  const [products,setProducts] = useState<KingProduct[]>(initialCatalog), [storeOpen,setStoreOpen] = useState(true);
   const categories = ['Todos', ...new Set(products.map(p => p.category))];
   const entranceReady = useContext(KingEntranceReady);
   useEffect(() => { const controller = new AbortController(); let pending = false;
@@ -47,8 +61,9 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
         if (controller.signal.aborted) return;
         const data = await response.json() as {products:KingProduct[]; orderingEnabled:boolean};
         if (!controller.signal.aborted) {
+          const next = kingDeliveryProducts(data.products);
           startTransition(() => {
-            setProducts(kingDeliveryProducts(data.products));
+            setProducts(current => sameCatalog(current, next) ? current : next);
             setStoreOpen(data.orderingEnabled);
           });
         }
@@ -69,6 +84,10 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
   useEffect(() => { if (!announcement) return; const timer = window.setTimeout(() => setAnnouncement(""), 2800); return () => window.clearTimeout(timer); }, [announcement]);
   const lines = kingCartLines(cart, products), count = lines.reduce((sum, line) => sum + line.quantity, 0), subtotal = lines.reduce((sum, line) => sum + line.total, 0);
   const visible = products.filter(product => (category === "Todos" || product.category === category) && searchable(`${product.name} ${product.ingredients}`).includes(searchable(search.trim())));
+  const groups = [];
+  for (let index = 0; index < visible.length; index += cardsPerGroup) {
+    groups.push(visible.slice(index, index + cardsPerGroup));
+  }
   function change(id: string, delta: number) {
     if(submission.pending){setAnnouncement('Confirme o envio anterior na sacola antes de alterar os itens.');return;}
     const product=products.find(p=>p.id===id);if(!product)return;
@@ -90,7 +109,11 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
         {!storeOpen&&<p className="bb-store-closed" role="status">A loja está fechada para novos pedidos no momento. Você pode continuar conhecendo o cardápio.</p>}
         <div className="kg-menu-toolbar"><div className="kg-filters" role="group" aria-label="Filtrar cardápio">{categories.map(name=><button type="button" key={name} aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}<small>{name==='Todos'?products.length:products.filter(p=>p.category===name).length}</small></button>)}</div><div className="br-search"><Search size={18} aria-hidden="true"/><label className="br-sr-only" htmlFor="br-product-search">Buscar no cardápio</label><input id="br-product-search" type="search" placeholder="Qual é a sua vontade?" value={search} onChange={event=>setSearch(event.target.value)}/>{search&&<button type="button" aria-label="Limpar busca" onClick={()=>setSearch('')}><X size={17}/></button>}</div></div>
         <p className="kg-results" role="status">{visible.length} {visible.length===1?'opção para sua fome':'opções para sua fome'}</p>
-        {visible.length?<div className="br-product-grid">{visible.map(product=><KingProductCard key={product.id} product={product} locked={orderPending||!storeOpen} quantity={cart[product.id]||0} onChange={delta=>change(product.id,delta)} onDetails={()=>showDetails(product)}/>)}</div>:<div className="br-no-results"><Search size={33}/><h3>Ainda não encontramos esse sabor.</h3><p>Tente outro nome ou ingrediente.</p><button type="button" className="kg-primary" onClick={()=>filter('Todos')}>Ver todo o cardápio <ArrowRight size={18}/></button></div>}
+        {visible.length?<div className="br-product-grid">{groups.map(group =>
+          <div className="kg-card-group" key={group[0].id}>
+            {group.map(product => <KingProductCard key={product.id} product={product} locked={orderPending||!storeOpen} quantity={cart[product.id]||0} onChange={delta=>change(product.id,delta)} onDetails={()=>showDetails(product)}/>)}
+          </div>
+        )}</div>:<div className="br-no-results"><Search size={33}/><h3>Ainda não encontramos esse sabor.</h3><p>Tente outro nome ou ingrediente.</p><button type="button" className="kg-primary" onClick={()=>filter('Todos')}>Ver todo o cardápio <ArrowRight size={18}/></button></div>}
         <p className="kg-photo-note">Fotos ilustrativas geradas a partir dos ingredientes do cardápio. Valores a consultar precisam de confirmação com a King.</p>
       </div></section>
       <KingAbout/>

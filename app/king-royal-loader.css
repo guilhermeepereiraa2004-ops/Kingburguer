@@ -138,22 +138,26 @@
   background: linear-gradient(110deg, transparent 41%, #ffc77a36 47%, #fff0beae 50%, #ffda8e36 53%, transparent 59%);
 }
 .ka-crown-backdrop { visibility: hidden; pointer-events: none; }
-.ka-bun-contact { display: none; transform-origin: 0 420px; pointer-events: none; }
-.kr-page[data-landing-ready]:not([data-finished]) .ka-bun-contact { display: inline; transform: scaleY(1.04); }
+.ka-bun-contact { visibility: hidden; transform-origin: 0 420px; pointer-events: none; }
+.kr-page[data-landing-ready]:not([data-finished]) .ka-bun-contact { visibility: visible; transform: scaleY(1.04); }
 .kr-page[data-landing-ready]:not([data-finished]) .ka-crown-backdrop { visibility: visible; }
-.kr-page[data-landing-ready]:not([data-finished]) .ka-hero {
-  scale: 1.105;
-  transform-origin: var(--kr-camera-origin);
+.kr-page .ka-hero {
+  contain: layout paint;
   will-change: scale;
 }
+.kr-page[data-landing-ready]:not([data-finished]) .ka-hero {
+  scale: 1.105;
+}
 .ka-rim-shadow { opacity: 0; }
-html:has(.kr-loader) { background: #100c09; }
 @media (scripting: enabled) {
+  html:has(.kr-entrance) { background: #100c09; scrollbar-gutter: stable; }
+  html:has(.kr-loader) { overflow: hidden; }
   /* The first paint only needs the wordmark. Keep layout boxes for anchor
      navigation and measure the landing before revealing the hero's layers. */
   .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) { visibility:hidden; }
-  .kr-entrance[data-phase="opening"] .ka-vapor-layer { display: none; }
-  /* The catalog is already in the HTML. Its cards need layout only once the
-     storefront is interactive, after the crown has landed. */
-  .kr-entrance[data-phase="opening"] .kg-menu--balanced .br-product-grid { display: none; }
+  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .ka-hero { content-visibility: hidden; }
+  /* Keep the grid's footprint throughout the flight. Lay out the two lead
+     rows early and let the browser render later cards near the viewport. */
+  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .br-product-grid { display: none; }
+  .kr-entrance[data-phase="opening"] .kg-card-group:not(:first-child):not(:last-child) > .br-product { content-visibility: hidden; }
 }
