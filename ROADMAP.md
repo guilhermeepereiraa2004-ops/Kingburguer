@@ -190,3 +190,5 @@ Critérios e evidências: `docs/acceptance.json` e `docs/checklist-paridade.md`.
 06/12/2026 — Abertura automática validada no build local. A marca aparece na primeira pintura e o voo de 2100 ms começa no relógio de animação do navegador. A prévia e a loja usam a mesma sequência. Evidências em work/royal-loader/auto-flight-final e auto-flight-visual.
 
 06/12/2026 — Transição do pouso para a loja validada na prévia local. Grupos de quatro cartões preservam o layout, o vídeo começa com a vitrine liberada e os produtos só são atualizados quando os dados mudam. Os testes a frio e de interação estão em work/royal-loader/post-handoff-*. A publicação está pendente.
+
+06/12/2026 — O proprietário pode definir a senha do usuário King Burguer por link privado de uso único.

@@ -38,7 +38,7 @@ for(const database of ['king_burguer','king_burguer_test']){
   const existing=await pool.query('SELECT id FROM king_auth_user WHERE email=$1',[process.env.KING_ADMIN_EMAIL]);
   if(!existing.rowCount){
    const auth=createKingAuth(pool,secrets[database==='king_burguer'?'production':'preview'],{provision:true,secure:false,baseURL:'http://127.0.0.1:5192'});
-   await auth.api.signUpEmail({body:{email:process.env.KING_ADMIN_EMAIL,password:secrets.password,name:'Guilherme Pereira',username:'guilhermee.p2004'}});
+   await auth.api.signUpEmail({body:{email:process.env.KING_ADMIN_EMAIL,password:secrets.password,name:'Guilherme Pereira',username:'King Burguer'}});
    await pool.query('UPDATE king_auth_user SET "emailVerified"=true WHERE email=$1',[process.env.KING_ADMIN_EMAIL]);
   }
   const saved=await createKingPostgresStore(pool).read();
