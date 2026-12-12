@@ -1,9 +1,10 @@
 'use client';
 import {ArrowDown,ArrowRight} from 'lucide-react';
-import {KingReferenceArt,kingHeroSources,kingHeroSizes,kingSceneLayers} from './king-reference-art';
+import {KingReferenceArt,kingHeroSources,kingHeroSizes,kingSceneLayers,kingMobilePhoto,kingMobileMedia} from './king-reference-art';
 export function KingHeroMain(){
  return <section className="ka-hero" aria-labelledby="kg-hero-title">
-  <link rel="preload" as="image" imageSrcSet={kingHeroSources} imageSizes={kingHeroSizes} fetchPriority="high"/>
+  <link rel="preload" as="image" href={kingMobilePhoto} media={kingMobileMedia} fetchPriority="high"/>
+  <link rel="preload" as="image" imageSrcSet={kingHeroSources} imageSizes={kingHeroSizes} media="(min-width: 1025px)" fetchPriority="high"/>
   <div className="ka-scene-bleed" aria-hidden="true"><div className="ka-scene-origin">
    {['left','right','top','bottom','floor-left','floor-right'].map(edge=>{
     const floor=edge.startsWith('floor-');

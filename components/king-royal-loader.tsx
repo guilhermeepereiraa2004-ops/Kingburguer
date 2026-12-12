@@ -10,6 +10,22 @@ const revealDuration = 1720;
 const landingDuration = 2100;
 const firstContact = .8;
 const settleEase = 'cubic-bezier(.18,.65,.32,1)';
+// Runs before the overlay is painted, while the browser can still restore the page.
+const entrancePosition = `(() => {
+  const key = 'king-entrance-position';
+  const path = location.pathname + location.search;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  let previous;
+  try { previous = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch {}
+  const restoring = navigation && ['reload', 'back_forward'].includes(navigation.type);
+  const section = !restoring && location.hash && location.hash !== '#inicio';
+  const away = scrollY > 8 || (restoring && previous?.path === path && previous.top > 8);
+  if (section || away) document.documentElement.dataset.kingIntro = 'skip';
+  else delete document.documentElement.dataset.kingIntro;
+  addEventListener('pagehide', () => {
+    try { sessionStorage.setItem(key, JSON.stringify({path, top: scrollY})); } catch {}
+  }, {once: true});
+})();`;
 
 function crownFlight(start: DOMRect, target: DOMRect): Keyframe[] {
   const startScale = start.width / target.width;
@@ -42,10 +58,9 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
   const crown = useRef<HTMLSpanElement>(null);
   const photo = useRef<HTMLImageElement>(null);
   const reflection = useRef<HTMLSpanElement>(null);
-  const returnScroll = useRef(0);
 
   useLayoutEffect(() => {
-    if (done) return;
+    if (done || document.documentElement.dataset.kingIntro === 'skip') return;
     const content = page.current!;
     content.inert = true;
     return () => { content.inert = false; };
@@ -54,10 +69,15 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
   useEffect(() => {
     if (done) {
       entrance.release();
-      // Resolve deep links after the catalog has its final layout.
-      const anchor = document.getElementById(location.hash.slice(1));
-      if (anchor) anchor.scrollIntoView({behavior: 'instant'});
-      else if (returnScroll.current) window.scrollTo({top: returnScroll.current, behavior: 'instant'});
+      // Follow an incoming section link, but don't replay an old fragment on reload.
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      if (location.hash && navigation?.type !== 'reload') {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+      }
+      return;
+    }
+    if (document.documentElement.dataset.kingIntro === 'skip' || window.scrollY > 8) {
+      queueMicrotask(() => setDone(true));
       return;
     }
     const content = page.current!;
@@ -66,7 +86,6 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
     const metal = crown.current!;
     const light = reflection.current!;
     const cues: {animation: Animation; offset: number}[] = [];
-    returnScroll.current = window.scrollY;
     let stopped = false;
     let camera: HTMLElement | null = null;
     let restage: (() => void) | undefined;
@@ -89,7 +108,6 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
 
     async function run() {
       content.dataset.sceneVisible = '';
-      if (window.scrollY) window.scrollTo({top: 0, behavior: 'instant'});
       async function decodeHero() {
         const visible = () => Array.from(content.querySelectorAll<HTMLImageElement>('.ka-photo-source'))
           .find(image => image.getClientRects().length);
@@ -184,12 +202,12 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
           {transform: 'scaleY(1)'},
         ], landingDuration, 'linear');
         cue(shadow, [
-          {opacity: 0, strokeWidth: '22px', transform: 'translateY(8px)'},
-          {offset: .2, opacity: 0, strokeWidth: '22px', transform: 'translateY(8px)'},
-          {offset: .5, opacity: .12, strokeWidth: '22px', transform: 'translateY(8px)'},
-          {offset: firstContact, opacity: .43, strokeWidth: '12px', transform: 'translateY(3px)'},
+          {opacity: 0},
+          {offset: .2, opacity: 0},
+          {offset: .5, opacity: .12},
+          {offset: firstContact, opacity: .43},
           // The original food photo already contains the final contact shadow.
-          {opacity: 0, strokeWidth: '6px', transform: 'translateY(0px)'},
+          {opacity: 0},
         ], landingDuration, 'linear');
       }
       trajectory = cue(metal, path, landingDuration, 'linear');
@@ -238,6 +256,7 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
   }, [done, entrance]);
 
   return <div className="kr-entrance" data-phase={done ? 'done' : 'opening'}>
+    <script dangerouslySetInnerHTML={{__html: entrancePosition}}/>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins/king-loader-v1.woff2" crossOrigin="anonymous"/>
     {!done && <div className="kr-loader">
       <div className="kr-lens" aria-hidden="true" ref={vignette}/>

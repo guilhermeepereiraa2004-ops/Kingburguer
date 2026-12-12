@@ -143,21 +143,25 @@
 .kr-page[data-landing-ready]:not([data-finished]) .ka-crown-backdrop { visibility: visible; }
 .kr-page .ka-hero {
   contain: layout paint;
-  will-change: scale;
 }
+.kr-page:not([data-finished]) .ka-hero { will-change: scale; }
 .kr-page[data-landing-ready]:not([data-finished]) .ka-hero {
   scale: 1.105;
 }
 .ka-rim-shadow { opacity: 0; }
 @media (scripting: enabled) {
   html:has(.kr-entrance) { background: #100c09; scrollbar-gutter: stable; }
-  html:has(.kr-loader) { overflow: hidden; }
+  html:not([data-king-intro="skip"]):has(.kr-loader) { overflow: hidden; }
+  /* Keep the document at the hero while the browser restores navigation history. */
+  html:not([data-king-intro="skip"]) .kr-entrance[data-phase="opening"] { height: 100dvh; overflow: clip; }
   /* The first paint only needs the wordmark. Keep layout boxes for anchor
      navigation and measure the landing before revealing the hero's layers. */
-  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) { visibility:hidden; }
-  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .ka-hero { content-visibility: hidden; }
+  html:not([data-king-intro="skip"]) .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) { visibility:hidden; }
+  html:not([data-king-intro="skip"]) .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .ka-hero { content-visibility: hidden; }
   /* Keep the grid's footprint throughout the flight. Lay out the two lead
      rows early and let the browser render later cards near the viewport. */
-  .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .br-product-grid { display: none; }
-  .kr-entrance[data-phase="opening"] .kg-card-group:not(:first-child):not(:last-child) > .br-product { content-visibility: hidden; }
+  html:not([data-king-intro="skip"]) .kr-entrance[data-phase="opening"] .kr-page:not([data-scene-visible]) .br-product-grid { display: none; }
+  html:not([data-king-intro="skip"]) .kr-entrance[data-phase="opening"] .kg-card-group:not(:first-child):not(:last-child) > .br-product { content-visibility: hidden; }
 }
+
+html[data-king-intro="skip"] .kr-loader { display: none; }

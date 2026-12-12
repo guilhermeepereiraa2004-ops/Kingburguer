@@ -1,8 +1,9 @@
 'use client';
 import {useId} from 'react';
-import {KingVaporVideo} from './king-vapor-video';
 
 export const kingHeroPhoto='/king-burguer/hero-royal/burger-crown-juicy-v4-2x.webp';
+export const kingMobilePhoto='/king-burguer/hero-royal/burger-crown-v5-2400.webp';
+export const kingMobileMedia='(max-width: 1024px)';
 export const kingHeroSources=[
  '/king-burguer/hero-royal/burger-crown-v5-1672.webp 1672w',
  '/king-burguer/hero-royal/burger-crown-v5-2400.webp 2400w',
@@ -17,11 +18,13 @@ const bunRim='M633.3 304.2C674 274.2 729.3 258.2 806 258.8C883.3 258.2 987.3 276
 
 export function KingReferenceArt({foodOnly=false}:{foodOnly?:boolean}){
  const id=useId().replace(/[^a-zA-Z0-9]/g,'');
- return <div className={`ka-art-shell${foodOnly?' ka-art-shell--food':''}`} data-motion="selected-video" data-photo="juicy-photo-v4-2x">
+ return <div className={`ka-art-shell${foodOnly?' ka-art-shell--food':''}`} data-photo="juicy-photo-v4-2x">
   <div className="ka-photo-plane" aria-hidden="true"><div className="ka-photo-fit">
+   <picture><source media={kingMobileMedia} srcSet={kingMobilePhoto}/>
    {/* eslint-disable-next-line @next/next/no-img-element */}
    <img className="ka-photo-source" src={kingHeroPhoto} srcSet={kingHeroSources} sizes={kingHeroSizes}
     width="1672" height="941" alt="" decoding="async" fetchPriority="high"/>
+   </picture>
   </div></div>
   <svg className="ka-art" viewBox={foodOnly?'480 0 710 860':'0 0 1672 941'} fill="none" aria-hidden="true">
    {foodOnly&&<defs>
@@ -37,7 +40,6 @@ export function KingReferenceArt({foodOnly=false}:{foodOnly?:boolean}){
     <image className="ka-crown-backdrop" href={kingCrownBackdrop} x="600" y="67.5" width="480" height="275" aria-hidden="true"/>
    </g>
   </svg>
-  <KingVaporVideo/>
   <svg className="ka-art ka-foreground" viewBox={foodOnly?'480 0 710 860':'0 0 1672 941'} fill="none" aria-hidden="true">
    <defs>
     <clipPath id={`${id}bun`} clipPathUnits="userSpaceOnUse">
@@ -56,7 +58,7 @@ export function KingReferenceArt({foodOnly=false}:{foodOnly?:boolean}){
     <g className="ka-bun-contact" clipPath={`url(#${id}bun-top)`}>
      <g clipPath={`url(#${id}bun)`}>
       <image href={kingBunContact} x="500" y="220" width="670" height="200"/>
-      <path className="ka-rim-shadow" d={bunRim} stroke={`url(#${id}rim-ink)`} filter={`url(#${id}rim-soft)`} fill="none"/>
+      <path className="ka-rim-shadow" d={bunRim} stroke={`url(#${id}rim-ink)`} strokeWidth="12" filter={`url(#${id}rim-soft)`} fill="none"/>
      </g>
     </g>
    </g>

@@ -1,13 +1,12 @@
 "use client";
 import { startTransition, useContext, useEffect, useState } from "react";
+import dynamic from 'next/dynamic';
 import { KingEntranceReady } from "./king-entrance-ready";
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check, Crown, GlassWater, Search, ShoppingBag, X } from "lucide-react";
 import { KingAbout } from "./king-about";
 import type { IntroFont } from "./intro-fonts";
 import { KingProductCard } from "./king-product-card";
-import { KingProductDetails } from "./king-product-details";
-import { KingBag } from "./king-bag";
 import { acceptsExtras, variantKey } from "@/domain/king-extras";
 import { productQuantity, kingCartLines, kingMoney, kingProductLimit, kingRemaining, changeKingQuantity, type KingCart, type KingProduct } from "@/domain/king-cart";
 import menu from "@/data/king-menu.json";
@@ -33,6 +32,8 @@ import "@/app/king-menu-balanced.css";
 
 const searchable = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const cardsPerGroup = 4;
+const KingProductDetails = dynamic(() => import('./king-product-details').then(module => module.KingProductDetails));
+const KingBag = dynamic(() => import('./king-bag').then(module => module.KingBag));
 // The static menu omits optional fields which are explicit in the live catalog.
 const initialCatalog = kingDeliveryProducts(menu).map(product => ({
   priceOnRequest: false, extraType: '', productName: '', flavor: '', size: '', featured: false,
