@@ -129,6 +129,7 @@
   .kg-site .kg-menu--balanced .br-product-copy > p { min-height: 87px; }
 }
 @media (max-width: 760px) {
+  .kg-site .kg-menu--balanced .br-product-photo { height: clamp(180px, 55vw, 220px) !important; min-height: 0 !important; }
   .kg-site .kg-menu--balanced { padding-block: 46px; }
   .kg-menu--balanced .kg-menu-heading h2 { font-size: clamp(31px, 7.7vw, 40px); }
   .kg-menu--balanced .kg-menu-heading > p { font-size: 11px; margin-top: 16px; }
@@ -138,10 +139,9 @@
   .kg-site .kg-menu--balanced .br-product-grid { gap: 20px; }
 }
 @media (max-width: 600px) {
-  .kg-card-group { contain-intrinsic-block-size: auto 2140px; }
+  .kg-card-group { contain-intrinsic-block-size: auto 1680px; }
   .kg-site .kg-menu--balanced .br-product-grid { grid-template-columns: minmax(0, 1fr); }
   .kg-site .kg-menu--balanced .br-product { grid-template-columns: minmax(0, 1fr) !important; min-height: 0 !important; }
-  .kg-site .kg-menu--balanced .br-product-photo { height: clamp(270px, 85vw, 360px) !important; min-height: 0 !important; }
   .kg-site .kg-menu--balanced .br-product-copy { padding: 23px 22px !important; }
   .kg-site .kg-menu--balanced .br-product-copy h3 { font-size: 25px !important; }
   .kg-site .kg-menu--balanced .br-product-copy > p { font-size: 12px !important; margin-bottom: 24px !important; }

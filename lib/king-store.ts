@@ -1,12 +1,14 @@
 import { KING_PUSH_TTL, type KingPushEvent } from '../domain/king-push.ts';
 import { randomUUID, randomBytes } from 'node:crypto';
+import { createKingTables } from './king-tables.ts';
+import type { KingTable, KingWaiterCall } from '../domain/king-tables.ts';
 import { publicKingOrder, validTrackingToken } from '../domain/king-tracking.ts';
 import { KingOrderError, orderStatusLabels, prepareKingOrder, type KingOrder, type OrderStatus } from '../domain/king-checkout.ts';
 import type { KingProduct } from '../domain/king-cart.ts';
 import { kingProductLimit } from '../domain/king-cart.ts';
 import { adminInteger, adminText, businessDay, nextOrderStatus, validateProduct, type FinanceEntry, type StockMovement } from '../domain/king-admin.ts';
 
-export type KingState = { version: 1; pushEvents?: KingPushEvent[]; deliveryFee: number; nextNumber: number; orders: KingOrder[]; products: KingProduct[]; storeOpen: boolean; finance: FinanceEntry[]; movements: StockMovement[] };
+export type KingState = { version: 1; tables?:KingTable[]; deletedTableIds?:string[]; waiterCalls?:KingWaiterCall[]; pushEvents?: KingPushEvent[]; deliveryFee: number; nextNumber: number; orders: KingOrder[]; products: KingProduct[]; storeOpen: boolean; finance: FinanceEntry[]; movements: StockMovement[] };
 export type KingSession = { read: () => Promise<KingState>; write: (state: KingState) => Promise<void> };
 export type KingPersistence = { read: () => Promise<KingState>; transaction: <T>(action: (session: KingSession) => Promise<T>) => Promise<T> };
 export function initialKingState(products: readonly KingProduct[]): KingState {
@@ -17,6 +19,7 @@ export function createKingStore(persistence: KingPersistence) {
   const read = persistence.read;
   return {
     read,
+    ...createKingTables(persistence),
     async track(token: unknown) {
       if (!validTrackingToken(token)) throw new KingOrderError('Link de acompanhamento não encontrado.',404);
       const order = (await read()).orders.find(order=>order.trackingToken===token);

@@ -1,9 +1,10 @@
+import type { KingTable, KingWaiterCall } from './king-tables.ts';
 import type { KingProduct } from './king-cart.ts';
 import { KingOrderError, type KingOrder, type OrderStatus } from './king-checkout.ts';
 
 export type StockMovement = { id: string; productId: string; delta: number; reason: string; createdAt: string };
 export type FinanceEntry = { id: string; type: 'income' | 'expense'; description: string; value: number; date: string; createdAt: string; sale?:{id:string;name:string;quantity:number;unitPrice:number}[] };
-export type KingDashboard = { orders: KingOrder[]; products: KingProduct[]; deliveryFee: number; storeOpen: boolean; movements: StockMovement[]; finance: FinanceEntry[] };
+export type KingDashboard = { tables?:KingTable[]; waiterCalls?:KingWaiterCall[]; orders: KingOrder[]; products: KingProduct[]; deliveryFee: number; storeOpen: boolean; movements: StockMovement[]; finance: FinanceEntry[] };
 export const nextOrderStatus: Partial<Record<OrderStatus, OrderStatus>> = { received: 'preparing', preparing: 'delivering', delivering: 'completed' };
 export const businessDay = (time = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bahia', year: 'numeric', month: '2-digit', day: '2-digit' }).format(time);
 export const normalizeSearch = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim().replace(/\s+/g, ' ');

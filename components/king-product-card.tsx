@@ -6,7 +6,7 @@ export function KingProductCard({ product, quantity, onChange, onDetails, locked
   return <article className={`br-product${quantity ? " has-selection" : ""}${product.priceOnRequest?" is-consult":""}`} data-product-kind={["Batatas","Petiscos"].includes(product.category) ? "side" : "burger"}>
     <button type="button" className="br-product-photo" aria-label={`Ver ingredientes de ${product.name}`} onClick={onDetails}>
       <span className="br-product-category">{product.category === "Batatas" ? "PRA ACOMPANHAR" : product.category === "Artesanais" ? "ARTESANAL" : product.category.toLocaleUpperCase("pt-BR")}</span>
-      <KingProductImage product={product} width={1254} height={1254} quality={90} sizes="(max-width: 600px) calc(100vw - 38px), (max-width: 1000px) 44vw, (max-width: 1800px) 23vw, 420px" alt=""/>
+      <KingProductImage product={product} width={1254} height={1254} quality={90} sizes="(max-width: 760px) 220px, (max-width: 1000px) 44vw, (max-width: 1800px) 23vw, 420px" alt=""/>
       <span className="br-photo-more" aria-hidden="true"><ArrowUpRight size={19}/></span>
     </button>
     <div className="br-product-copy"><h3>{product.name}</h3><p>{product.ingredients}</p><div className="br-product-bottom"><strong>{product.priceOnRequest?"A consultar":kingMoney(product.price)}</strong>

@@ -70,5 +70,5 @@ test('King service worker displays own notices and opens only own admin',async()
  const source=await readFile(new URL('../public/king-admin-notifications-sw.js',import.meta.url),'utf8');const listeners={},shown=[],opened=[];
  const self={location:{origin:'http://127.0.0.1:5190'},addEventListener:(type,fn)=>listeners[type]=fn,registration:{showNotification:async(title,options)=>shown.push({title,options})},clients:{matchAll:async()=>[],openWindow:async url=>opened.push(url)}};
  vm.runInNewContext(source,{self,URL});let work;listeners.push({data:{json:()=>({code:'KB0001',tag:'king-test'})},waitUntil:promise=>work=promise});await work;assert.equal(shown.length,1);assert.match(shown[0].title,/King/);assert.match(shown[0].options.body,/KB0001/);
- listeners.notificationclick({notification:{close(){}},waitUntil:promise=>work=promise});await work;assert.deepEqual(opened,['http://127.0.0.1:5190/admin?section=pedidos']);assert.ok(!source.includes('point-do-hamburguer'));assert.ok(!source.includes('fetch('));
+ listeners.notificationclick({notification:{close(){}},waitUntil:promise=>work=promise});await work;assert.deepEqual(opened,['http://127.0.0.1:5190/admin?section=pedidos']);assert.ok(!source.includes('point-do-hamburguer'));assert.ok(!/fetch\(['"]https?:/.test(source));
 });

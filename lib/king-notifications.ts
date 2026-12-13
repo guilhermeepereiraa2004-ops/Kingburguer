@@ -59,7 +59,7 @@ function operations(session:KingDocumentSession<State>,{generateKeys,send}:Optio
   dispatch:(event:KingPushEvent)=>serial(async()=>{
    const state=await read(),delivered=[...event.delivered];
    const eligible=state.devices.filter(d=>d.createdAt<=event.createdAt&&!delivered.includes(d.id));
-   for(const device of eligible){try{await send(device.target,{code:event.code,tag:`king-order-${event.id}`},state);delivered.push(device.id);}catch(error){if(await removeIfExpired(state,device,error))delivered.push(device.id);}}
+   for(const device of eligible){try{await send(device.target,event.kind?{kind:event.kind,callId:event.callId,code:event.code,tag:`king-waiter-${event.callId}`}:{code:event.code,tag:`king-order-${event.id}`},state);delivered.push(device.id);}catch(error){if(await removeIfExpired(state,device,error))delivered.push(device.id);}}
    return {delivered,done:eligible.every(d=>delivered.includes(d.id))};
   }),
  };

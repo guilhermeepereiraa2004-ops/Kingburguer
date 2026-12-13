@@ -1,0 +1,55 @@
+.kw-page,.kw-print-page {min-height:100dvh;padding:30px 20px;background:radial-gradient(ellipse at top,#fff0bc,transparent 65%),#f7f3e9;color:#242018;font-family:Poppins,sans-serif}
+.kw-page {display:grid;place-items:center}
+.kw-card {width:min(100%,460px);text-align:center;padding:32px 26px;border:1px solid #e3d9c2;border-radius:26px;background:#fffdf8;box-shadow:0 22px 70px #4432120d}
+.kw-card>img,.kw-print-card>img {display:block;object-fit:contain;margin:0 auto 22px}
+.kw-table {display:inline-block;padding:8px 18px;border:1px solid #d9b95f;border-radius:30px;color:#75571c;font-size:15px;font-weight:650}
+.kw-table,.ba-table-card h2,.ba-waiter-call strong {max-width:100%;overflow-wrap:anywhere}
+.kw-card h1 {font-size:clamp(28px,7vw,38px);line-height:1.16;letter-spacing:-.045em;margin:25px 0 18px}
+.kw-card p {font-size:14px;line-height:1.7;color:#716859}
+.kw-call {display:flex;justify-content:center;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:26px;padding:16px;border:0;border-radius:16px;background:#ffc000;color:#211b0b;font:700 16px Poppins,sans-serif;cursor:pointer}
+.kw-call:disabled {background:#ede5d2;color:#706348;cursor:default}
+.kw-status {min-height:24px;font-size:12px!important}
+.kw-card>a {color:#75571c;font-size:13px;text-underline-offset:5px}
+.kw-card :focus-visible,.kw-print-page :focus-visible {outline:3px solid #99721c;outline-offset:4px}
+.ba-table-create {display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+.ba-table-create label {display:grid;gap:8px;flex:1 1 220px;font-size:13px}
+.ba-table-create input {height:46px;border:1px solid #d8cdb8;border-radius:9px;background:#fffcf5;padding:10px 12px;color:#28231a;font:16px Poppins,sans-serif;width:100%;min-width:0}
+.ba-table-create p {flex-basis:100%}
+.ba-table-card {text-align:center}
+.ba-table-card>img {display:block;background:white;width:190px;height:190px;margin:12px auto}
+.ba-table-link {display:block;font-size:13px;margin:12px 0;color:#856318;overflow-wrap:anywhere}
+.ba-table-actions {display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ba-table-actions a,.ba-table-actions button {display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
+.ba-waiter-call {display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #decfae}
+.ba-waiter-call:last-child {border:0}
+.ba-waiter-call>svg {color:#b9800b}
+.ba-waiter-call>div {flex:1;min-width:120px}
+.ba-waiter-call small {display:block;font-size:11px;color:#8c7a5c;margin-top:5px}
+.ba-waiter-call button {display:flex;align-items:center;gap:7px;min-height:44px}
+.ba-waiter-alert {border:1px solid #d8ac40!important;background:#fff5d6!important}
+.kw-print-page>nav {max-width:460px;margin:0 auto 25px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.kw-print-page>nav button {border:0;border-radius:12px;background:#ffc000;color:#211b0b;padding:13px 18px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.kw-print-page>nav a {color:#75571c;font-size:12px}
+.kw-print-card {max-width:400px;margin:auto;padding:30px 26px;text-align:center;background:#fffdf7;border:2px solid #d9b95f;border-radius:24px;color:#242018}
+.kw-print-card h1 {font-size:32px;line-height:1.1;letter-spacing:-.04em;margin:22px 0 8px}
+.kw-print-invite {font-size:25px;font-weight:700;color:#8e6513;margin:0 0 16px}
+.kw-qr {max-width:245px;margin:auto;background:white;border-radius:16px;padding:6px}
+.kw-qr svg {display:block;width:100%;height:auto}
+.kw-print-card p {font-size:12px;line-height:1.7}
+.kw-print-card .kw-print-invite {font-size:25px;line-height:1.2}
+.kw-print-brand {display:block;padding-top:18px;margin-top:20px;border-top:1px solid #e9d6a1;font-size:11px;letter-spacing:.18em;font-weight:700}
+@media(max-width:400px) {.kw-card{padding:26px 20px}.kw-call{font-size:14px}.kw-print-card{padding:22px 16px}}
+@media print {
+ @page {size:105mm 148mm;margin:7mm}
+ body:has(.kw-print-page){background:white}
+ .kw-print-page {min-height:0;padding:0;background:white}
+ .kw-print-page>nav {display:none}
+ .kw-print-card {width:100%;max-width:none;box-sizing:border-box;border:1pt solid #a47b20;border-radius:5mm;padding:4mm;break-inside:avoid}
+ .kw-print-card>img {width:18mm;height:16mm;margin-bottom:2mm}
+ .kw-print-card .kw-table {padding:1mm 4mm;font-size:11pt}
+ .kw-print-card h1 {font-size:18pt;margin:3mm 0 2mm}
+ .kw-print-card .kw-print-invite {font-size:15pt;margin-bottom:2mm}
+ .kw-qr {width:42mm;padding:0}
+ .kw-print-card p {font-size:8pt;margin:2mm 0}
+ .kw-print-brand {font-size:8pt;margin-top:2mm;padding-top:2mm}
+}

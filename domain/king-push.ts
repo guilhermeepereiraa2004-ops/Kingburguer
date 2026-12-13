@@ -1,7 +1,7 @@
 import { KingOrderError } from './king-checkout.ts';
 export type KingPushTarget={endpoint:string;keys:{p256dh:string;auth:string}};
 export type KingPushDevice={id:string;label:string;updatedAt:number};
-export type KingPushEvent={id:string;code:string;createdAt:number;delivered:string[];attempts:number;nextAttemptAt:number};
+export type KingPushEvent={kind?:'waiter'|'waiter-ack';callId?:string;id:string;code:string;createdAt:number;delivered:string[];attempts:number;nextAttemptAt:number};
 export const KING_PUSH_TTL=24*60*60*1000;
 export function pushDeviceName(value:unknown){
  if(typeof value!=='string'||!value.trim()||value.trim().length>60||/[\u0000-\u001f\u007f]/.test(value))throw new KingOrderError('Use um nome de aparelho entre 1 e 60 caracteres.');
