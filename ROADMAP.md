@@ -205,3 +205,7 @@ Checkout local, personalização dos hambúrgueres, comanda e vendas avulsas imp
 14/12/2026 — Auditoria de chamados em perfis móveis concluída. Próximos ajustes: reconhecimento recuperável em falha, supressão local de aviso antigo, instalação de iPhone, compatibilidade de push de encerramento no Safari e recuperação de fila. Som contínuo com painel fechado exige validação física por sistema; POCO X7 confirmado pelo usuário. Relatório local em work/table-push-audit/relatorio.md.
 
 14/12/2026 — Correções de chamados implementadas e validadas localmente com 68 testes, build e nove perfis móveis simulados. Prontas para publicação; fila Vercel e iOS físico devem ser conferidos depois do deploy. Sineta original preservada. Evidências work/table-push-fixed/correcoes.md.
+
+14/12/2026 — Faixas das fotos do cardápio corrigidas localmente, mantendo a área menor no mobile e as fotos originais. Gate 68 e oito larguras verificadas. Prévia 5190; publicação pendente.
+
+14/12/2026 — Substituído o preenchimento com recorte, rejeitado pelo usuário, por fotos inteiras com fundo integrado às cores da própria imagem. 55 produtos e oito larguras conferidos; gate 68 aprovado. Prévia 5190, publicação pendente.

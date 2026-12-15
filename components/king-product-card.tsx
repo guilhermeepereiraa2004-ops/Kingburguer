@@ -1,12 +1,15 @@
 import { acceptsExtras } from '@/domain/king-extras';
+import type {CSSProperties} from 'react';
+import photoBackgrounds from '@/data/king-photo-backgrounds.json';
 import { KingProductImage } from "./king-product-image";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { kingMoney, kingProductLimit, type KingProduct } from "@/domain/king-cart";
 export function KingProductCard({ product, quantity, onChange, onDetails, locked = false }: { product: KingProduct; quantity: number; locked?:boolean; onChange: (delta: number) => void; onDetails: () => void }) {
+  const background=(photoBackgrounds as Record<string,string>)[product.image??''];
   return <article className={`br-product${quantity ? " has-selection" : ""}${product.priceOnRequest?" is-consult":""}`} data-product-kind={["Batatas","Petiscos"].includes(product.category) ? "side" : "burger"}>
-    <button type="button" className="br-product-photo" aria-label={`Ver ingredientes de ${product.name}`} onClick={onDetails}>
+    <button type="button" className="br-product-photo" style={background?{'--king-photo-background':background} as CSSProperties:undefined} aria-label={`Ver ingredientes de ${product.name}`} onClick={onDetails}>
       <span className="br-product-category">{product.category === "Batatas" ? "PRA ACOMPANHAR" : product.category === "Artesanais" ? "ARTESANAL" : product.category.toLocaleUpperCase("pt-BR")}</span>
-      <KingProductImage product={product} width={1254} height={1254} quality={90} sizes="(max-width: 760px) 220px, (max-width: 1000px) 44vw, (max-width: 1800px) 23vw, 420px" alt=""/>
+      <KingProductImage product={product} width={1254} height={1254} quality={90} sizes="(max-width: 760px) 220px, (max-width: 1000px) 290px, (max-width: 1800px) 23vw, 420px" alt=""/>
       <span className="br-photo-more" aria-hidden="true"><ArrowUpRight size={19}/></span>
     </button>
     <div className="br-product-copy"><h3>{product.name}</h3><p>{product.ingredients}</p><div className="br-product-bottom"><strong>{product.priceOnRequest?"A consultar":kingMoney(product.price)}</strong>
