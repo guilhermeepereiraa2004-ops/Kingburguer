@@ -7,6 +7,7 @@ import {getKingPool,kingUsesNeon} from './king-cloud';
 import {kingQueue} from './king-queue';
 import { kingLocalOrders } from './king-order-service';
 import { KING_PUSH_TTL } from '@/domain/king-push';
+import {publishKingPush} from './king-push-publish';
 
 const processState=globalThis as typeof globalThis&{kingNotifications?:ReturnType<typeof createKingNotifications>;kingPushRunning?:boolean;kingPushTimer?:ReturnType<typeof setInterval>};
 const notificationOptions={
@@ -22,6 +23,12 @@ export async function deliverKingPush(eventId:string){
  const result=await kingNotifications.dispatch(event);await kingLocalOrders.settlePush(event.id,result.delivered,result.done);
  if(!result.done)throw new Error('Avisos pendentes; repetir entrega.');
 }
+/** The private recovery message is retried by the broker until the outbox drains. */
+export async function recoverKingPush(){
+ const events=(await kingLocalOrders.read()).pushEvents??[];let failed=false;
+ for(const event of events.slice(0,20)){try{await deliverKingPush(event.id);}catch{failed=true;}}
+ if(failed||events.length>20)throw new Error('Fila de avisos aguardando recuperação.');
+}
 /** Durable event queue in the same commit as the order. One dispatcher per local process. */
 export async function flushKingPush(){
  if(processState.kingPushRunning)return;
@@ -29,7 +36,8 @@ export async function flushKingPush(){
  try{
   const events=await kingLocalOrders.pendingPush();
   if(process.env.VERCEL){
-   for(const event of events.slice(0,20))await kingQueue.send('king-push',{eventId:event.id},{idempotencyKey:event.id,retentionSeconds:86400});
+   const result=await publishKingPush(events.slice(0,20),{send:(message,options)=>kingQueue.send('king-push',message,options),deliver:deliverKingPush});
+   if(result.pending&&!result.recoveryScheduled)throw new Error('Provedor e fila temporariamente indisponíveis.');
    return;
   }
   for(const event of events){

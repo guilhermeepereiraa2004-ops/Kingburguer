@@ -96,16 +96,17 @@ test('service worker closes a recognized table notice and acknowledgement sends 
  const self={
   location:{origin:'https://king.example'},
   addEventListener:(type,handler)=>listeners[type]=handler,
-  registration:{getNotifications:async()=>[{close:()=>closed++}]},
+  registration:{getNotifications:async()=>[{close:()=>closed++}],showNotification:async()=>{}},
   clients:{matchAll:async()=>[{url:'https://king.example/admin',postMessage:m=>messages.push(m)}]},
  };
- vm.runInNewContext(source,{self,URL,fetch:async(...args)=>{requests.push(args);return {ok:true};}});
+ vm.runInNewContext(source,{self,URL,AbortController,setTimeout,clearTimeout,fetch:async(...args)=>{requests.push(args);return {ok:true};}});
  let pending;
  listeners.push({data:{json:()=>({kind:'waiter-ack',callId:id})},waitUntil:p=>pending=p});
  await pending;assert.equal(closed,1);assert.equal(messages[0].type,'KING_WAITER_CALL');
- listeners.notificationclick({action:'acknowledge',notification:{data:{kind:'waiter',callId:id},close:()=>closed++},waitUntil:p=>pending=p});
+ const nextId=randomUUID();
+ listeners.notificationclick({action:'acknowledge',notification:{data:{kind:'waiter',callId:nextId},close:()=>closed++},waitUntil:p=>pending=p});
  await pending;
  assert.equal(requests[0][0],'/api/king/admin/tables');
  assert.equal(requests[0][1].credentials,'same-origin');
- assert.equal(JSON.parse(requests[0][1].body).id,id);
+ assert.equal(JSON.parse(requests[0][1].body).id,nextId);
 });

@@ -9,6 +9,7 @@ import { KingPushNotifications } from './king-push-notifications';
 import { KingAdminOrders } from './king-admin-orders';
 import { AdminOverview, AdminStock, AdminPrices, AdminCustomers, AdminFinance } from './king-admin-views';
 import { useKingOrderSound } from './use-king-order-sound';
+import { kingWaiterWorkerMessage } from './king-waiter-worker';
 import { orderNumber, type KingOrder, type OrderStatus } from '@/domain/king-checkout';
 import { orderDate, type KingDashboard } from '@/domain/king-admin';
 import { createKingSubmission, type FinanceDraft } from '@/domain/king-submission';
@@ -36,10 +37,11 @@ export function KingAdmin({canLogout=false}:{canLogout?:boolean}){
  },[]);
  useEffect(()=>{const controller=new AbortController();void load(controller.signal);const timer=setInterval(()=>void load(controller.signal),3000);const refresh=()=>{if(document.visibilityState==='visible')void load(controller.signal);};window.addEventListener('focus',refresh);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);const pushRefresh=(event:MessageEvent)=>{if(['KING_NEW_ORDER','KING_WAITER_CALL'].includes(event.data?.type))void load(controller.signal);};navigator.serviceWorker?.addEventListener('message',pushRefresh);try{const ids=JSON.parse(localStorage.getItem('king-ack-v1')||'[]');if(Array.isArray(ids))setAck(ids.filter(id=>typeof id==='string'));}catch{}return()=>{controller.abort();clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh);document.removeEventListener('visibilitychange',refresh);navigator.serviceWorker?.removeEventListener('message',pushRefresh);};},[load]);
  useEffect(()=>{const section=new URLSearchParams(location.search).get('section');if(section&&Object.hasOwn(sections,section))setTab(section as Section);},[]);
+ useEffect(()=>{const retry=()=>{if(document.visibilityState==='visible')kingWaiterWorkerMessage({type:'KING_RETRY_WAITER_ACKS'});};retry();window.addEventListener('online',retry);window.addEventListener('focus',retry);document.addEventListener('visibilitychange',retry);return()=>{window.removeEventListener('online',retry);window.removeEventListener('focus',retry);document.removeEventListener('visibilitychange',retry);};},[]);
  function acknowledge(ids:string[]){setAck(current=>{const next=[...new Set([...current,...ids])].slice(-2000);try{localStorage.setItem('king-ack-v1',JSON.stringify(next));}catch{}return next;});}
  async function write(url:string,method:string,input:Record<string,unknown>){if(mutating.current)return false;mutating.current=true;generation.current++;setBusy(true);setError('');setNotice('');let ok=false;try{const response=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}),payload=await response.json() as {error?:string};if(!response.ok)throw new Error(payload.error||'Não foi possível salvar.');setNotice('Alteração salva.');ok=true;}catch(reason){setError(reason instanceof Error?reason.message:'Não foi possível salvar.');}finally{mutating.current=false;setBusy(false);await load();}return ok;}
  const mutate:AdminMutation=input=>write('/api/king/admin','POST',input);
- const tableMutation:AdminMutation=input=>write('/api/king/admin/tables','POST',input);
+ const tableMutation:AdminMutation=async input=>{const ok=await write('/api/king/admin/tables','POST',input);if(ok&&input.action==='acknowledge'&&typeof input.id==='string')kingWaiterWorkerMessage({type:'KING_WAITER_CONFIRMED',callId:input.id});return ok;};
  async function status(id:string,status:OrderStatus){const ok=await write(`/api/king/admin/orders/${id}`,'PATCH',{status});if(ok)acknowledge([id]);return ok;}
  function navigate(section:Section){setTab(section);setNotice('');history.replaceState(null,'',`/admin?section=${section}`);window.scrollTo({top:0});requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}
  const active=data?.orders.filter(o=>!['completed','cancelled'].includes(o.status)).length??0;
