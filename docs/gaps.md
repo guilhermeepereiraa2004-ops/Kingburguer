@@ -224,3 +224,10 @@ Pedido e caixa validados no Chrome com dados de teste isolados. A comanda foi co
 14/12/2026 — Resolvidas localmente faixas laterais/superiores das fotos: cover, enquadramento a 45%, hover sem deslocamento e sizes mobile compatível com a largura real. Oito larguras verificadas. Preenchimento usa recorte proporcional; arquivos e área mobile preservados. Publicação pendente.
 
 14/12/2026 — Resolvido o corte dos produtos: contain com proporção natural e sem zoom, transição suave e fundo de tons das bordas originais. Preservar fotos inteiras e altura mobile atual; não voltar a cover para remover faixas. Gate 68 e todos os 55 produtos verificados. Publicação pendente.
+
+15/12/2026 — Login redesenhado e responsivo, removido cartão único alto no desktop. Campos e ação principal acessíveis em mobile, incluindo paisagem com rolagem natural. Fluxo de autenticação preservado e testado por simulação; senha real não utilizada. Gate68 aprovado; publicação pendente.
+
+15/12/2026 — Corrigida apresentação dos chamados: indicadores e confirmação em Mesas e chamados, contador de Pedidos restrito a pedidos ativos. Testado sem pedidos e com pedidos/chamados simultâneos; contagem de mesas zera ao reconhecer sem alterar pedidos. Publicação pendente.
+
+
+15/12/2026 — Kanban organizado com WhatsApp direto e blocos claros de itens, entrega e pagamento. Secao Estoque removida. Financeiro com horarios e forma de pagamento; dashboard com ranking e totais de Dinheiro, Pix e Cartao. Novas vendas avulsas registram pagamento; historico desconhecido permanece Nao informado. Gate73 e QA PC/mobile aprovados. Previa 5190, publicacao pendente.

@@ -16,6 +16,10 @@
 .ba-table-create input {height:46px;border:1px solid #d8cdb8;border-radius:9px;background:#fffcf5;padding:10px 12px;color:#28231a;font:16px Poppins,sans-serif;width:100%;min-width:0}
 .ba-table-create p {flex-basis:100%}
 .ba-table-card {text-align:center}
+.ba-table-card.is-calling {border-color:#dcaa38;background:#fffcf2}
+.ba-table-card-header {display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.ba-table-card-header h2 {margin:0}
+.ba-table-status {display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;background:#fff0bb;color:#805a12;font-size:11px;font-weight:600}
 .ba-table-card>img {display:block;background:white;width:190px;height:190px;margin:12px auto}
 .ba-table-link {display:block;font-size:13px;margin:12px 0;color:#856318;overflow-wrap:anywhere}
 .ba-table-actions {display:flex;gap:10px;justify-content:center;flex-wrap:wrap}

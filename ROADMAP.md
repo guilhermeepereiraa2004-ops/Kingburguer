@@ -209,3 +209,10 @@ Checkout local, personalização dos hambúrgueres, comanda e vendas avulsas imp
 14/12/2026 — Faixas das fotos do cardápio corrigidas localmente, mantendo a área menor no mobile e as fotos originais. Gate 68 e oito larguras verificadas. Prévia 5190; publicação pendente.
 
 14/12/2026 — Substituído o preenchimento com recorte, rejeitado pelo usuário, por fotos inteiras com fundo integrado às cores da própria imagem. 55 produtos e oito larguras conferidos; gate 68 aprovado. Prévia 5190, publicação pendente.
+
+15/12/2026 — Novo login premium implementado e validado em sete formatos com Poppins, identidade King e formulário claro. Gate68 e estados de login conferidos com respostas simuladas. Prévia 5190/admin/login; publicação pendente.
+
+15/12/2026 — Mesas tem sino/contador próprio na navegação e destaque no cartão; chamados deixaram a tela de Pedidos. Atalho Mesas direto no mobile. Gate68 e cenários de contadores independentes/reconhecimento aprovados na prévia 5190. Publicação pendente.
+
+
+15/12/2026 — Kanban organizado com WhatsApp direto e blocos claros de itens, entrega e pagamento. Secao Estoque removida. Financeiro com horarios e forma de pagamento; dashboard com ranking e totais de Dinheiro, Pix e Cartao. Novas vendas avulsas registram pagamento; historico desconhecido permanece Nao informado. Gate73 e QA PC/mobile aprovados. Previa 5190, publicacao pendente.

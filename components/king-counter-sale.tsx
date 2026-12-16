@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { KingDialog } from './king-dialog';
 import { kingMoney, type KingProduct } from '@/domain/king-cart';
-import { parseKingAmount } from '@/domain/king-checkout';
+import { parseKingAmount, paymentLabels, type PaymentMethod } from '@/domain/king-checkout';
 import { businessDay } from '@/domain/king-admin';
 import { postKingMutation, KingSendError, type FinanceDraft, type KingSubmission } from '@/domain/king-submission';
 
@@ -11,6 +11,7 @@ type Line = {id:string; name:string; quantity:number; unitPrice:number};
 export function KingCounterSale({products,submission,onClose,onRefresh}:Props) {
   const catalog = products.filter(p=>p.active!==false && (p.stock??1)>0);
   const [selected,setSelected] = useState('');
+  const [method,setMethod] = useState<PaymentMethod|''>('');
   const [qty,setQty] = useState('1'), [quoted,setQuoted] = useState('');
   const [lines,setLines] = useState<Line[]>([]), [error,setError] = useState(''), [sending,setSending] = useState(false);
   const product = catalog.find(p=>p.id===selected);
@@ -27,9 +28,10 @@ export function KingCounterSale({products,submission,onClose,onRefresh}:Props) {
   }
   async function save() {
     if(sending || (!submission.pending && !lines.length)) return;
+    if(!submission.pending&&!method){setError('Escolha a forma de pagamento.');return;}
     setSending(true);setError('');
     try {
-      await submission.send({type:'income',date:businessDay(),description:'Venda avulsa',value:total,sale:lines.map(({id,quantity,unitPrice})=>({id,quantity,unitPrice}))},async({id,input})=>{
+      await submission.send({type:'income',date:businessDay(),description:'Venda avulsa',value:total,paymentMethod:method||undefined,sale:lines.map(({id,quantity,unitPrice})=>({id,quantity,unitPrice}))},async({id,input})=>{
         const result=await postKingMutation<{ok:boolean}>('/api/king/admin',{kind:'sale',id,...input});
         if(result.ok!==true) throw new Error();
         return result;
@@ -49,6 +51,7 @@ export function KingCounterSale({products,submission,onClose,onRefresh}:Props) {
     </fieldset></form>
     <ul className="ba-sale-items">{lines.map(line=><li key={line.id}><span>{line.quantity}× {line.name}<small>{kingMoney(line.unitPrice*line.quantity)}</small></span><button disabled={locked} onClick={()=>setLines(lines.filter(l=>l.id!==line.id))} aria-label={'Retirar '+line.name}>Retirar</button></li>)}</ul>
     <p>Total <strong>{kingMoney(total)}</strong></p>
+    <div className="ba-sale-payment"><label htmlFor="ba-sale-payment">Forma de pagamento</label><select id="ba-sale-payment" required disabled={locked} value={submission.pending?.input.paymentMethod??method} onChange={event=>setMethod(event.target.value as PaymentMethod)}><option value="">Selecione o pagamento</option>{Object.entries(paymentLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></div>
     {error&&<p role="alert">{error}</p>}<button className="ba-primary" disabled={sending||!lines.length} onClick={()=>void save()}>{sending?'Registrando…':submission.pending?'Confirmar venda anterior':'Registrar venda'}</button>
   </KingDialog>;
 }

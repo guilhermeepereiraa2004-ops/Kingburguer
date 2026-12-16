@@ -61,7 +61,7 @@ test('counter sales use catalog prices, preserve item snapshots and debit stock 
  const {store}=await fixture(t);
  const product=products[0], id=randomUUID();
  await store.manage({kind:'stock',id:product.id,stock:3,lowStock:0,reason:'Teste'});
- const sale={kind:'sale',id,sale:[{id:product.id,quantity:2,unitPrice:product.price}]};
+ const sale={kind:'sale',id,paymentMethod:'pix',sale:[{id:product.id,quantity:2,unitPrice:product.price}]};
  await assert.rejects(store.manage({...sale,sale:[{...sale.sale[0],unitPrice:1}]}),e=>e.status===409);
  await Promise.all([store.manage(sale),store.manage(sale)]);
  await assert.rejects(store.manage({...sale,sale:[{...sale.sale[0],quantity:1}]}),e=>e.status===409);

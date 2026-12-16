@@ -39,8 +39,8 @@ export function KingAdminTables({tables,calls,busy,mutate,submission,onRefresh}:
   </form>
   <p className="ba-muted">O QR Code é permanente. Renomear a mesa mantém o mesmo código. A exclusão desativa o QR impresso.</p>
   {calls.length>0&&<section className="ba-panel"><h2>Chamados aguardando</h2>{calls.map(call=><div className="ba-waiter-call" key={call.id}><BellRing size={24}/><div><strong>{call.tableName}</strong><small>{orderDate(call.createdAt)}</small></div><button className="ba-primary" disabled={locked} onClick={()=>void mutate({action:'acknowledge',id:call.id})}><Check size={16}/>Estou ciente</button></div>)}</section>}
-  <div className="ba-grid">{tables.map(table=><article className="ba-panel ba-table-card" key={table.id}>
-   <h2>{table.name}</h2>
+  <div className="ba-grid">{tables.map(table=><article className={`ba-panel ba-table-card${calls.some(call=>call.tableId===table.id)?' is-calling':''}`} key={table.id}>
+   <header className="ba-table-card-header"><h2>{table.name}</h2>{calls.some(call=>call.tableId===table.id)&&<span className="ba-table-status" role="status"><BellRing size={15}/>Chamando</span>}</header>
    {/* eslint-disable-next-line @next/next/no-img-element */}
    <img src={'/api/king/admin/tables/qr?id='+table.id} width="190" height="190" alt={'QR Code de atendimento da '+table.name}/>
    <a className="ba-table-link" href={tablePath(table.token)} target="_blank" rel="noreferrer">Abrir página da mesa ↗</a>

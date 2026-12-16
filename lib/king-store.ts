@@ -6,6 +6,7 @@ import { publicKingOrder, validTrackingToken } from '../domain/king-tracking.ts'
 import { KingOrderError, orderStatusLabels, prepareKingOrder, type KingOrder, type OrderStatus } from '../domain/king-checkout.ts';
 import type { KingProduct } from '../domain/king-cart.ts';
 import { kingProductLimit } from '../domain/king-cart.ts';
+import { paymentMethod } from '../domain/king-payments.ts';
 import { adminInteger, adminText, businessDay, nextOrderStatus, validateProduct, type FinanceEntry, type StockMovement } from '../domain/king-admin.ts';
 
 export type KingState = { version: 1; tables?:KingTable[]; deletedTableIds?:string[]; waiterCalls?:KingWaiterCall[]; pushEvents?: KingPushEvent[]; deliveryFee: number; nextNumber: number; orders: KingOrder[]; products: KingProduct[]; storeOpen: boolean; finance: FinanceEntry[]; movements: StockMovement[] };
@@ -129,13 +130,15 @@ export function createKingStore(persistence: KingPersistence) {
         if (!/^[a-f\d-]{36}$/i.test(id) || !Array.isArray(body.sale) || !body.sale.length || body.sale.length>200) throw new KingOrderError('Confira os produtos da venda.');
         const previous = state.finance.find(entry=>entry.id===id);
         if(previous){
-          const same = previous.sale && previous.sale.length===body.sale.length && previous.sale.every((line,index)=>{
+          const same = previous.paymentMethod===body.paymentMethod && previous.sale && previous.sale.length===body.sale.length && previous.sale.every((line,index)=>{
             const request=(body.sale as Record<string,unknown>[])[index];
             return request && line.id===request.id && line.quantity===request.quantity && line.unitPrice===request.unitPrice;
           });
           if(!same) throw new KingOrderError('Este registro já pertence a outra venda.',409);
           return state;
         }
+        const method=paymentMethod(body.paymentMethod);
+        if(!method) throw new KingOrderError('Escolha a forma de pagamento da venda.');
         const seen = new Set<string>();
         const sale = body.sale.map(raw=>{
           if(!raw || typeof raw!=='object' || seen.has(raw.id)) throw new KingOrderError('Confira os itens da venda.');
@@ -155,17 +158,19 @@ export function createKingStore(persistence: KingPersistence) {
             state.movements.unshift({id:randomUUID(),productId:line.id,delta:-line.quantity,reason:'Venda avulsa',createdAt:now});
           }
         }
-        state.finance.unshift({id,type:'income',description:sale.map(item=>item.quantity+'× '+item.name).join(', '),sale,value,date:businessDay(new Date(now)),createdAt:now});
+        state.finance.unshift({id,type:'income',description:sale.map(item=>item.quantity+'× '+item.name).join(', '),sale,value,paymentMethod:method,date:businessDay(new Date(now)),createdAt:now});
       } else if (body.kind === 'finance') {
         const id = adminText(body.id,'o identificador',80);
         if (!/^[a-f\d-]{36}$/i.test(id)) throw new KingOrderError('Identificador inválido.');
         if (body.type !== 'income' && body.type !== 'expense') throw new KingOrderError('Tipo de lançamento inválido.');
         const date = adminText(body.date,'a data',10);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < '2000-01-01' || date > businessDay() || !Number.isFinite(Date.parse(`${date}T12:00:00-03:00`)) || businessDay(new Date(`${date}T12:00:00-03:00`)) !== date) throw new KingOrderError('Informe uma data válida até hoje.');
-        const entry:FinanceEntry={id,type:body.type,description:adminText(body.description,'a descrição',200,3),value:adminInteger(body.value,'o valor',1),date,createdAt:now};
+        const method=paymentMethod(body.paymentMethod);
+        if(body.paymentMethod!==undefined&&!method) throw new KingOrderError('Forma de pagamento inválida.');
+        const entry:FinanceEntry={id,type:body.type,description:adminText(body.description,'a descrição',200,3),value:adminInteger(body.value,'o valor',1),date,createdAt:now,...(method?{paymentMethod:method}:{})};
         const previous=state.finance.find(e=>e.id===id);
         if(previous){
-          if(previous.type!==entry.type||previous.description!==entry.description||previous.value!==entry.value||previous.date!==entry.date)throw new KingOrderError('Este lançamento já foi registrado com outros dados. Confira o caixa antes de lançar outro valor.',409);
+          if(previous.type!==entry.type||previous.description!==entry.description||previous.value!==entry.value||previous.date!==entry.date||previous.paymentMethod!==entry.paymentMethod)throw new KingOrderError('Este lançamento já foi registrado com outros dados. Confira o caixa antes de lançar outro valor.',409);
           return state;
         }
         state.finance.unshift(entry);
