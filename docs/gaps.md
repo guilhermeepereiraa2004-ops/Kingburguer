@@ -2,14 +2,15 @@
 
 | Prioridade | Item | Estado | Evidência |
 |---|---|---|---|
-| 1 | Login administrativo | Implementado online; local sem login | Better Auth, APIs protegidas e login/logout HTTPS conferidos |
-| 2 | Cardápio e preços oficiais | Importado | PDF agosto2026:76 itens,20 preços a consultar aguardam confirmação |
-| 3 | Logo original em alta resolução | Pendente | Arquivo público do perfil tem 150 × 150 pixels |
-| 4 | Banco e publicação | Implementado | Neon exclusivo e Vercel na conta confirmada, sem migrar pedidos locais |
-| 5 | CI remoto | Build Git conectado | GitHub/main gera deploy automático; gate45 testes executado localmente |
-| 6 | Novas fotos enviadas pelo admin | Fora da paridade inicial | O painel herdado seleciona fotos locais cadastradas |
+| 1 | Salto no fim do loader | Corrigido localmente; publicar | Retorno com fragmento antigo: antes805px, depois0px;82 testes/21 cenários |
+| 2 | Preços de20 bebidas | Pendente de confirmação da loja | Catálogo público16/12:55 produtos,20 a consultar |
+| 3 | Dependências | Corrigidas localmente; publicar | Auditoria completa20→0 e produção8→0; instalação limpa/build82/QA aprovados; detalhes em DEPENDENCIAS-2026-12-16.md |
+| 4 | Testes no deploy | Automatizar | Vercel roda build; gate completo executado localmente |
+| 5 | Indexação pública | Noindex ativo; decisão de divulgação | Home publicada envia noindex,nofollow |
+| 6 | Aparelhos e impressora | Validação física parcial | POCO X7 confirmado; demais aparelhos/impressora pendentes |
+| 7 | Novas fotos pelo admin | Melhoria opcional | Seleção de imagens locais já cadastradas |
 
-Atualizado: 05/12/2026.
+Atualizado:16/12/2026. Detalhes em [revisão atual](REVISAO-2026-12-16.md). Login, Neon, Vercel, mesas/chamados, impressão e financeiro já estão implementados. As entradas abaixo são histórico e não uma lista de pendências atuais.
 
 Fotografia da hero: seis faixas duplicadas removidas e contorno superior do pão corrigido após o usuário apontar emendas. Uma imagem opaca por composição; movimento atual é do burger inteiro. Não retomar sobreposições para simular ingredientes individuais.
 

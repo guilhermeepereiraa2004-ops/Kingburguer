@@ -19,6 +19,8 @@ const entrancePosition = `(() => {
   try { previous = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch {}
   const restoring = navigation && ['reload', 'back_forward'].includes(navigation.type);
   const section = !restoring && location.hash && location.hash !== '#inicio';
+  if (section) document.documentElement.dataset.kingIntroAnchor = location.hash.slice(1);
+  else delete document.documentElement.dataset.kingIntroAnchor;
   const away = scrollY > 8 || (restoring && previous?.path === path && previous.top > 8);
   if (section || away) document.documentElement.dataset.kingIntro = 'skip';
   else delete document.documentElement.dataset.kingIntro;
@@ -69,10 +71,13 @@ export function KingRoyalEntrance({children}: {children: ReactNode}) {
   useEffect(() => {
     if (done) {
       entrance.release();
-      // Follow an incoming section link, but don't replay an old fragment on reload.
-      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-      if (location.hash && navigation?.type !== 'reload') {
-        document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+      // Only an explicit incoming section link may scroll after skipping the intro.
+      // History/reload fragments belong to the browser's restored position, and
+      // a completed crown flight must leave the customer at the hero.
+      const anchor = document.documentElement.dataset.kingIntroAnchor;
+      delete document.documentElement.dataset.kingIntroAnchor;
+      if (document.documentElement.dataset.kingIntro === 'skip' && anchor && location.hash === '#' + anchor) {
+        document.getElementById(anchor)?.scrollIntoView({behavior: 'instant'});
       }
       return;
     }
