@@ -1,6 +1,7 @@
 import 'server-only';
 import {getKingPool} from './king-cloud';
 import {createKingAuth} from './king-auth-config';
+import {readKingAdminSession} from './king-admin-session';
 import {kingAllowedHosts,kingHostConfig} from './king-request-policy';
 const runtime=globalThis as typeof globalThis&{kingAdminAuth?:ReturnType<typeof createKingAuth>};
 export function getKingAuth(){
@@ -12,7 +13,6 @@ export function getKingAuth(){
   return runtime.kingAdminAuth=createKingAuth(getKingPool(),secret,{baseURL:process.env.KING_APP_URL||undefined,trustedOrigins:origins,secure:!!process.env.VERCEL});
 }
 export async function kingAdminSession(headers:Headers){
-  const session=await getKingAuth().api.getSession({headers});
-  if(!session||session.user.email.toLowerCase()!==process.env.KING_ADMIN_EMAIL?.toLowerCase()||!session.user.emailVerified)return null;
-  return session;
+  return (await readKingAdminSession(getKingAuth(),headers,process.env.KING_ADMIN_EMAIL)).session;
 }
+export function kingAdminAuthorization(headers:Headers){return readKingAdminSession(getKingAuth(),headers,process.env.KING_ADMIN_EMAIL,true);}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createKingPool} from '../lib/king-postgres-store.ts';
-import {kingAuthOptions} from '../lib/king-auth-config.ts';
+import {kingAuthOptions,kingSessionLifetime} from '../lib/king-auth-config.ts';
 import {kingRequestPolicy} from '../lib/king-request-policy.ts';
 import {betterAuth} from 'better-auth';
 import {memoryAdapter} from 'better-auth/adapters/memory';
@@ -37,5 +37,5 @@ test('production requests expose only checkout/catalog/tracking and require sess
  assert.deepEqual(policy('/api/king/admin'),{allowed:true,local:false,admin:true});
  for(const path of ['/api/catalog','/api/king/settings',`/api/king/tracking/${'a'.repeat(64)}`])assert.equal(policy(path).admin,false);
  assert.equal(policy('/api/king/orders','POST').admin,false);assert.equal(policy('/api/king/admin','POST','https://evil.example').allowed,false);
- const options=kingAuthOptions({},'s'.repeat(48));assert.equal(options.emailAndPassword.disableSignUp,true);assert.equal(options.emailAndPassword.minPasswordLength,12);assert.equal(options.advanced.useSecureCookies,true);assert.equal(options.session.expiresIn,43200);assert.equal(options.rateLimit.storage,'database');
+ const options=kingAuthOptions({},'s'.repeat(48));assert.equal(options.emailAndPassword.disableSignUp,true);assert.equal(options.emailAndPassword.minPasswordLength,12);assert.equal(options.advanced.useSecureCookies,true);assert.equal(options.session.expiresIn,kingSessionLifetime);assert.equal(options.rateLimit.storage,'database');
 });

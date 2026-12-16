@@ -9,7 +9,7 @@ export function KingAdminLogin(){
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();if(busy)return;const form=new FormData(event.currentTarget);setBusy(true);setError('');
     try{
-      const response=await fetch('/api/king/auth/sign-in/username',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:form.get('username'),password:form.get('password')})});
+      const response=await fetch('/api/king/auth/sign-in/username',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:form.get('username'),password:form.get('password'),rememberMe:true})});
       if(!response.ok){setError(response.status===429?'Muitas tentativas. Aguarde um minuto e tente novamente.':'Usuário ou senha inválidos.');return;}
       window.location.assign('/admin');
     }catch{setError('Não foi possível entrar. Confira sua conexão e tente novamente.');}finally{setBusy(false);}

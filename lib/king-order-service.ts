@@ -4,7 +4,8 @@ import products from "@/data/king-menu.json";
 import { createKingLocalStore } from "./king-local-store";
 import {createKingPostgresStore} from './king-postgres-store';
 import {getKingPool,kingUsesNeon} from './king-cloud';
-import {kingAdminSession} from './king-auth';
+import {kingAdminAuthorization} from './king-auth';
+import {withKingSessionCookies} from './king-admin-session';
 
 import { KingOrderError } from "@/domain/king-checkout";
 import { kingRequestPolicy } from './king-request-policy';
@@ -26,13 +27,19 @@ export async function orderBody(request: Request): Promise<unknown> {
 export async function localOrderRequest(request: Request, action: () => Promise<Response>) {
   const policy=kingRequestPolicy(request);
   if(!policy.allowed)return orderJson({error:'Origem não permitida.'},403);
+  let sessionHeaders=new Headers();
+  const respond=(response:Response)=>withKingSessionCookies(response,sessionHeaders);
   try {
-    if(policy.admin&&!policy.local&&!await kingAdminSession(request.headers))return orderJson({error:'Entre no painel para continuar.'},401);
-    return await action();
+    if(policy.admin&&!policy.local){
+      const authorization=await kingAdminAuthorization(request.headers);
+      if(!authorization.session)return orderJson({error:'Entre no painel para continuar.'},401);
+      sessionHeaders=authorization.headers;
+    }
+    return respond(await action());
   }
   catch (error) {
-    if (error instanceof KingOrderError) return orderJson({ error: error.message, fields: error.fields, deliveryFee: error.deliveryFee }, error.status);
+    if (error instanceof KingOrderError) return respond(orderJson({ error: error.message, fields: error.fields, deliveryFee: error.deliveryFee }, error.status));
     console.error('Falha no armazenamento da King Burger.', error && typeof error==='object' && 'code' in error ? String(error.code) : 'falha interna');
-    return orderJson({ error: "Não foi possível acessar os pedidos. Tente novamente." }, 500);
+    return respond(orderJson({ error: "Não foi possível acessar os pedidos. Tente novamente." }, 500));
   }
 }
