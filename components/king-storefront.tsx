@@ -21,6 +21,8 @@ import "@/app/king-hero-cinematic.css";
 import "@/app/king-navbar.css";
 import "@/app/king-menu-refinement.css";
 import "@/app/king-wide.css";
+import {InstallApp} from './install-app';
+import {KingPWARegistration} from './king-pwa-registration';
 import { KingHeroMain } from "./king-hero-main";
 import "@/app/king-theme.css";
 import "@/app/king-product-details.css";
@@ -100,6 +102,7 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
   function filter(next: string) { setCategory(next); setSearch(""); }
   function showDetails(product: KingProduct) { setSelectedId(product.id); setDetailsQuantity(1); }
   return <div className="storefront king-storefront kg-site kg-site--royal kg-site--exact">
+    <KingPWARegistration/>
     <a className="br-skip" href="#cardapio">Pular para o cardápio</a>
     <header className="kg-header"><div className="kg-container kg-header-inner"><a href="#inicio" className="kg-brand" aria-label="King Burger, início"><Image className="king-logo" src="/king-burguer/hero-royal/logo-transparent.webp" alt="" width={1328} height={1174} sizes="(max-width:760px) 80px, 190px" preload/></a><nav aria-label="Navegação principal"><a href="#cardapio" onClick={()=>filter('Todos')}>Cardápio</a><a href="#sobre">A King</a><a href="#contato">Contato</a></nav><button type="button" className="kg-bag" data-count={count} aria-label={`Ver seu pedido, ${count} ${count===1?'item':'itens'}`} onClick={()=>setBagOpen(true)}><ShoppingBag size={19}/><span>Meu pedido</span><b>{count}</b></button></div></header>
     <main id="inicio">
@@ -120,7 +123,7 @@ export default function KingStorefront({ introPreview = false, introFont = "anto
       </div></section>
       <KingAbout/>
     </main>
-    <footer className="kg-footer"><div className="kg-container"><span>© {new Date().getFullYear()} King Burger Petiscaria.</span><nav aria-label="Links do rodapé"><a href="#cardapio">Voltar ao cardápio <ArrowUpRight size={14}/></a><a href="/admin">Admin <ArrowUpRight size={14}/></a></nav></div></footer>
+    <footer className="kg-footer"><div className="kg-container"><span>© {new Date().getFullYear()} King Burger Petiscaria.</span><nav aria-label="Links do rodapé"><a href="#cardapio">Voltar ao cardápio <ArrowUpRight size={14}/></a><a href="/admin">Admin <ArrowUpRight size={14}/></a><InstallApp compact/></nav></div></footer>
     {count ? <button type="button" className="br-floating-bag" onClick={() => setBagOpen(true)} aria-label={`Abrir seu pedido com ${count} itens, subtotal ${kingMoney(subtotal)}`}><span className="br-floating-icon"><ShoppingBag size={23}/><b>{count}</b></span><span>Seu pedido<strong>{kingMoney(subtotal)}</strong></span><ArrowRight size={21}/></button> : null}
     <div className={`br-toast${announcement ? " is-visible" : ""}`} role="status" aria-live="polite">{announcement ? <><Check size={17}/>{announcement}</> : null}</div>
     {selected ? <KingProductDetails key={selected.id} product={selected} quantity={detailsQuantity} limit={detailsLimit} locked={orderPending} storeOpen={storeOpen} onQuantity={delta => setDetailsQuantity(value => value + delta)} onClose={() => setSelectedId(null)} onAdd={extras => { change(variantKey(selected.id,extras), detailsQuantity); setSelectedId(null); }}/> : null}

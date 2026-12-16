@@ -1,4 +1,5 @@
 'use client';
+import {kingWorkerReady} from '@/lib/king-worker-ready';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { BellRing, MonitorSmartphone, Pencil, Trash2 } from 'lucide-react';
 import { KingDialog } from './king-dialog';
@@ -20,7 +21,7 @@ export function KingPushNotifications(){
    if(ios&&!matchMedia('(display-mode: standalone)').matches){setSupport('No iPhone ou iPad, adicione o painel à Tela de Início pelo menu Compartilhar e abra o ícone para ativar os avisos.');return;}
    if(!window.isSecureContext||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){setSupport('Este navegador não oferece Web Push. Use um navegador atualizado com notificações habilitadas.');return;}
    const worker=await navigator.serviceWorker.register('/king-admin-notifications-sw.js',{scope:'/admin',updateViaCache:'none'});await worker.update();
-   if(!worker.active)await navigator.serviceWorker.ready;
+   await kingWorkerReady(worker);
    if(signal?.aborted)return;registration.current=worker;kingWaiterWorkerMessage({type:'KING_RETRY_WAITER_ACKS'});const subscription=await worker.pushManager.getSubscription();
    if(subscription){const status=await request({action:'status',endpoint:subscription.endpoint},signal);if(signal?.aborted)return;setCurrent(status.enabled&&Notification.permission==='granted'?status.deviceId??null:null);setConfig(status);}else setCurrent(null);
    setSupport(Notification.permission==='denied'?'Os avisos estão bloqueados. Libere as notificações nas configurações deste site e tente novamente.':'');setReady(true);
