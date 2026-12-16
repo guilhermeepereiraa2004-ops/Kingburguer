@@ -5,8 +5,15 @@
 .ba-order-card{padding:18px;border-radius:13px;overflow-wrap:break-word;box-shadow:0 3px 12px #30201404}
 .ba-order-card>header strong{font-size:13px}.ba-order-card small{font-size:10px;color:#827266;line-height:1.5}
 .ba-order-card h3{font-size:17px;margin:16px 0 10px;overflow-wrap:anywhere}
-.ba-app .ba-order-whatsapp{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 10px;border:1px solid #c9dfcf;border-radius:9px;color:#27643e;background:#f0f8f2;font-size:12px;font-weight:600}
-.ba-order-whatsapp svg{flex-shrink:0}.ba-order-whatsapp svg:last-child{margin-left:auto}
+.ba-order-contact{margin:12px 0 0;min-width:0}
+.ba-contact-phone{padding:0 0 10px}.ba-contact-caption{display:block;color:#8b7967;font-size:10px;line-height:1.6;min-height:16px}
+.ba-contact-number-row{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}.ba-contact-number{font-size:13px;font-weight:500;color:#4b3e32;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text;white-space:nowrap}
+.ba-app .ba-contact-copy{display:grid;place-items:center;flex-shrink:0;min-width:40px;min-height:40px;background:transparent;border:1px solid #e8dfd2;border-radius:9px;color:#8d713f;padding:0;transition:background .18s,border-color .18s}.ba-app .ba-contact-copy:hover{background:#f6eddb;border-color:#cfb988}.ba-app .ba-contact-copy:active{background:#eee0c6}
+.ba-order-card .ba-contact-copy-error{font-size:11px;color:#9a552e;margin:0 0 10px;line-height:1.6}
+.ba-app .ba-order-contact .ba-order-whatsapp{display:flex;align-items:center;gap:9px;min-height:54px;padding:9px 10px;border:1px solid #30392c;border-radius:10px;color:#fffdf5;background:linear-gradient(120deg,#273024,#1e241c);font-size:12px;font-weight:500;box-shadow:0 3px 6px #2430200c;transition:background .18s,border-color .18s,box-shadow .18s}
+.ba-order-whatsapp svg{flex-shrink:0}.ba-whatsapp-symbol{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:9px;background:#ffffff0d;color:#96d3a0}.ba-whatsapp-text{display:grid;gap:1px;min-width:0}.ba-whatsapp-text b{font-size:12px;font-weight:600;line-height:1.3}.ba-order-card .ba-whatsapp-text small{font-size:9px;color:#c5d0c0;margin:0;line-height:1.4;white-space:nowrap}.ba-whatsapp-arrow{margin-left:auto;color:#dfc27b}
+.ba-app .ba-order-contact .ba-order-whatsapp:hover{background:#34452d;border-color:#577449;box-shadow:0 4px 10px #24302015}.ba-app .ba-order-contact .ba-order-whatsapp:active{background:#1d2c1b}
+@media(prefers-reduced-motion:reduce){.ba-app .ba-contact-copy,.ba-app .ba-order-contact .ba-order-whatsapp{transition:none}}
 .ba-order-price{flex-wrap:nowrap;margin-top:17px;align-items:start;color:#66554a;font-size:12px}.ba-order-price>b{font-size:21px;white-space:nowrap;color:#342820;font-variant-numeric:tabular-nums}.ba-order-price small{margin-top:1px}
 .ba-order-card .ba-change{margin:10px 0 0;padding:8px 10px;background:#fff2cd;border-radius:7px;color:#74500b;font-size:11px}
 .ba-order-card details{margin:15px 0}.ba-order-card summary{font-size:12px;font-weight:600;padding:12px 0;border-block:1px solid #ece5d9;color:#604c3f;min-height:44px}

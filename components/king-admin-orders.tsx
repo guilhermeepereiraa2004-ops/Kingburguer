@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ArrowRight, GripVertical, ShoppingBag, MessageCircle, MapPin, Printer, ExternalLink } from 'lucide-react';
-import { customerWhatsApp } from '@/domain/king-payments';
+import { ArrowRight, GripVertical, ShoppingBag, MapPin, Printer, ExternalLink } from 'lucide-react';
+import { KingOrderContact } from './king-order-contact';
 import { trackingPath } from '@/domain/king-tracking';
 import { kingMoney } from '@/domain/king-cart';
 import { orderNumber, orderStatusLabels, paymentLabels, type KingOrder, type OrderStatus } from '@/domain/king-checkout';
@@ -29,10 +29,10 @@ export function KingAdminOrders({orders,busy,onStatus,onCancel}:{orders:KingOrde
  function startDrag(event:PointerEvent<HTMLButtonElement>,order:KingOrder){if(busy||event.button!==0||event.pointerType==='touch'||!nextOrderStatus[order.status])return;event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);gesture.current={id:order.id,pointer:event.pointerId,x:event.clientX,y:event.clientY,moving:false};}
  function moveDrag(event:PointerEvent<HTMLButtonElement>){const current=gesture.current;if(!current||current.pointer!==event.pointerId)return;if(!current.moving){if(Math.hypot(event.clientX-current.x,event.clientY-current.y)<6)return;current.moving=true;setDrag(current.id);}if(preview.current)preview.current.style.transform=`translate(${event.clientX+14}px,${event.clientY+14}px)`;}
  async function finishDrag(event:PointerEvent<HTMLButtonElement>){const current=gesture.current;const destination=document.elementFromPoint(event.clientX,event.clientY)?.closest<HTMLElement>('.ba-column')?.dataset.stage as OrderStatus|undefined;cancelDrag();if(!current?.moving||busy||current.pointer!==event.pointerId)return;const order=orders.find(o=>o.id===current.id);if(order&&destination&&nextOrderStatus[order.status]===destination&&await onStatus(order.id,destination))setStage(destination);}
- function card(order:KingOrder){const whatsapp=customerWhatsApp(order.customer.phone);return <article className={`ba-order-card${drag===order.id?" is-dragging":""}`} key={order.id} aria-label={`Pedido ${orderNumber(order.number)}`}>
+ function card(order:KingOrder){return <article className={`ba-order-card${drag===order.id?" is-dragging":""}`} key={order.id} aria-label={`Pedido ${orderNumber(order.number)}`}>
    <header><div><strong>{orderNumber(order.number)}</strong><small>{orderDate(order.createdAt)}</small></div>{nextOrderStatus[order.status]&&<button type="button" className="ba-grip" onPointerDown={event=>startDrag(event,order)} onPointerMove={moveDrag} onPointerUp={event=>void finishDrag(event)} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag} aria-label={`Arrastar ${orderNumber(order.number)} para a próxima etapa`} title="Arraste para a próxima etapa"><GripVertical size={18}/></button>}</header>
    <h3>{order.customer.name}</h3>
-   {whatsapp?<a className="ba-order-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label={`Falar com ${order.customer.name} no WhatsApp`}><MessageCircle size={16}/>Falar no WhatsApp<ExternalLink size={13}/></a>:<a className="ba-order-whatsapp" href={`tel:${order.customer.phone.replace(/\D/g,'')}`}>Ligar para o cliente</a>}
+   <KingOrderContact name={order.customer.name} phone={order.customer.phone}/>
    <div className="ba-order-price"><span>{paymentLabels[order.payment.method]}<small>{order.items.reduce((sum,item)=>sum+item.quantity,0)} itens</small></span><b>{kingMoney(order.total)}</b></div>
    {order.payment.needsChange&&<p className="ba-change">Levar {kingMoney(order.payment.change??0)} de troco</p>}
    <details><summary>Ver itens e entrega</summary><AdminOrderDetails order={order}/></details>

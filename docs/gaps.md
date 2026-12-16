@@ -231,3 +231,6 @@ Pedido e caixa validados no Chrome com dados de teste isolados. A comanda foi co
 
 
 15/12/2026 — Kanban organizado com WhatsApp direto e blocos claros de itens, entrega e pagamento. Secao Estoque removida. Financeiro com horarios e forma de pagamento; dashboard com ranking e totais de Dinheiro, Pix e Cartao. Novas vendas avulsas registram pagamento; historico desconhecido permanece Nao informado. Gate73 e QA PC/mobile aprovados. Previa 5190, publicacao pendente.
+
+
+15/12/2026 — Telefone do cliente visivel com botao Copiar no kanban; WhatsApp redesenhado com acabamento escuro e detalhes verdes/dourados. Gate73 e seis larguras aprovados, incluindo teste de copia e fallback. Previa5190; publicacao pendente.
